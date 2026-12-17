@@ -1,0 +1,19 @@
+{
+  "metric_primary": "конверсия в заказ",
+  "metric_secondary": "средний чек",
+  "metric_guard": "доля ошибок оплаты",
+  "primary_two_sided": true,
+  "secondary_family_size": 1,
+  "p_base": 0.08,
+  "mde_abs": 0.01,
+  "share_b": 0.5,
+  "alpha": 0.05,
+  "power": 0.8,
+  "ni_margin": 0.0005,
+  "srm_threshold": 0.001,
+  "users_per_day": 1500,
+  "days": 28,
+  "start_date": "2026-10-05",
+  "decision_rule": "rollout, если по основной метрике двусторонний p-value ниже alpha и нижняя граница интервала уровня 1 − alpha выше нуля, а по контрольной метрике неухудшение доказано: верхняя граница одностороннего интервала не выше ni_margin; иначе hold",
+  "srm_rule": "p-value критерия хи-квадрат против сплита плана ниже srm_threshold — эффекты не считаются"
+}

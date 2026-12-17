@@ -1,0 +1,530 @@
+{
+ "slug": "l08",
+ "lesson": "08. Графическое Тестирование",
+ "notebook_sha256": "d9a5a495fa7c03fad8bcaf119d88cfe601fca6a9a5d5d9e02e796695cab5d769",
+ "requirements_sha256": "cc94c7c285d2541e9f73cae760871c5adfba781fbbcdd82854a23f26b188c008",
+ "tool_sha256": "534c61491adf86fe064fec10d2b761bd05fcd2b34b12f56f0680fd32267bdede",
+ "docker_image_id": "sha256:b42878a2ac6556eb5e4995576c89e364487d7529d0b577089d215c3ac49de905",
+ "figures": [
+  {
+   "cell": "gen017",
+   "light": "gen017-light.svg",
+   "light_sha256": "b3985e077ade4d11f6cb1b2611c6ad44ab6d8f81b60f85d7d83135c39d386ab1",
+   "dark": "gen017-dark.svg",
+   "dark_sha256": "901a667b72f523167eb3a0de9d24cce27a7fb871b32c75c3d7c2dcd2b8044c96"
+  },
+  {
+   "cell": "Y1zw5LXDk46D",
+   "light": "Y1zw5LXDk46D-light.svg",
+   "light_sha256": "3b460a30f38fed3d0e3accd7a179121388190400f19d4de8a9cf61df6af55964",
+   "dark": "Y1zw5LXDk46D-dark.svg",
+   "dark_sha256": "52f7e320f7fc8898a74d2ac6867385eb61a3715528c2082c4426f5670ff0ad07"
+  },
+  {
+   "cell": "gen035",
+   "light": "gen035-light.svg",
+   "light_sha256": "1b12377c516942e050f9426395704ce780061dab11d0c0578e2e7dd3fddb67bf",
+   "dark": "gen035-dark.svg",
+   "dark_sha256": "2822cab617fbcecb806a476aec198e51cff383aedb8f0d60c9f07d2afd74ed7c"
+  },
+  {
+   "cell": "gen042",
+   "light": "gen042-light.svg",
+   "light_sha256": "6f1f7acfef7a00f8f7f28d04db8cb92093d94a709d265700d9b7df76fe9199bf",
+   "dark": "gen042-dark.svg",
+   "dark_sha256": "d5de80a35a531d724e65b6d1144aa56c4023f53b075d695042e036eb95f2f314"
+  },
+  {
+   "cell": "gen049",
+   "light": "gen049-light.svg",
+   "light_sha256": "05738321846e69c027b484209745251091b4de4ca3c9ffba8da1c8dceab67f09",
+   "dark": "gen049-dark.svg",
+   "dark_sha256": "4ecb8dfaa4d4aca683cffa8466c40f25cfae64e202b3552b422a2398ddc0b588"
+  },
+  {
+   "cell": "1LG56Kw_mIZq",
+   "light": "1LG56Kw_mIZq-light.svg",
+   "light_sha256": "a2d43d52e91d3622bfff77c0b117c54d1113bc0b04de89256bef01cfebf779aa",
+   "dark": "1LG56Kw_mIZq-dark.svg",
+   "dark_sha256": "2bc143cbc7d529db0e674204c4939785e82f9f6b1f939dd8c9e4c10df2141fb2"
+  },
+  {
+   "cell": "gen054",
+   "light": "gen054-light.svg",
+   "light_sha256": "a5366a2c45cc8c072f55e85839da38694d3491a214a92fe8cb00c8a14d6efe9a",
+   "dark": "gen054-dark.svg",
+   "dark_sha256": "abf5a608215162fd3a4936cd4d33f0ad4a3f647df157b748047d8070b1b0fa9b"
+  },
+  {
+   "cell": "f3H3PL65mlmG",
+   "light": "f3H3PL65mlmG-light.svg",
+   "light_sha256": "a645325d1b5428349d9316d887cded931a4bbb245bb45d32c28b08f1f5057168",
+   "dark": "f3H3PL65mlmG-dark.svg",
+   "dark_sha256": "f8aca7dd1e2cf1ff443b93deac472aef182e8b96a688b30fd526108f794cded0"
+  },
+  {
+   "cell": "gen058",
+   "light": "gen058-light.svg",
+   "light_sha256": "44b96e6b9959677bb8eee744f40f33fa5f69c5a73cedd38135cb7c36f2f2100c",
+   "dark": "gen058-dark.svg",
+   "dark_sha256": "701731a1bbedc4fc715d00a47c260ec4a032e86c3a1c9b79e37dcf23032681e1"
+  },
+  {
+   "cell": "gen062",
+   "light": "gen062-light.svg",
+   "light_sha256": "c62c667a64866ac75e88719fb958ca4e925a708d58f295bf483799b42c5e9e4e",
+   "dark": "gen062-dark.svg",
+   "dark_sha256": "3667443e19923c344e871ffacbd83295f9542b42072d4c65711cfc6cce422c24"
+  },
+  {
+   "cell": "IVjyDivJnJeg",
+   "light": "IVjyDivJnJeg-light.svg",
+   "light_sha256": "8555565be633f551109a046665a81f1745922c054d2829b43cbdbb1f41667b3c",
+   "dark": "IVjyDivJnJeg-dark.svg",
+   "dark_sha256": "e2c6d442e30e6955e85e6bcbcf4f61e1c32c4387536e61f2ac14f91dd5e363b7"
+  },
+  {
+   "cell": "XUiwjxHrsb2c",
+   "light": "XUiwjxHrsb2c-light.svg",
+   "light_sha256": "4c488efd09d22fa961a04aa130d25b675788d30a95303c7a7790fd41e7c3bc7d",
+   "dark": "XUiwjxHrsb2c-dark.svg",
+   "dark_sha256": "e0c9e1da8475cf885012a679155a8647ee50361ff4d849372e663410220b8408"
+  },
+  {
+   "cell": "gen119",
+   "light": "gen119-light.svg",
+   "light_sha256": "50afba7eb02bfc7823388f89ae8d8a2cd2c13bad573623d7780f674956e73ec2",
+   "dark": "gen119-dark.svg",
+   "dark_sha256": "4cd7b67dbc55e1cf39b46c1584e903f1983e1553cfedcf60261090dc84482c03"
+  },
+  {
+   "cell": "gen100",
+   "light": "gen100-light.svg",
+   "light_sha256": "cd9be6ec133df574e38c06d48ec9da64a587a748e0ea889ee311694a6096aae7",
+   "dark": "gen100-dark.svg",
+   "dark_sha256": "1bdcbe2fddb9124b53c4938b71b0a378a6dc9af45f8cde559ad50c7fc0a166ff"
+  },
+  {
+   "cell": "gen102",
+   "light": "gen102-1-light.svg",
+   "light_sha256": "4dedcf9e3deb707dc104a08d9002a52c2120c01392cc73f513a5dda3c89adf4b",
+   "dark": "gen102-1-dark.svg",
+   "dark_sha256": "773605ab5a33c8ad9221c55aace967fff73f1c3d22a8fe2a29a32dfd870673ff"
+  },
+  {
+   "cell": "gen102",
+   "light": "gen102-2-light.svg",
+   "light_sha256": "9e3eebcd5b6a2b5a6ee867bd5010acf9bc6636dd4742c5a47569127bc13be7aa",
+   "dark": "gen102-2-dark.svg",
+   "dark_sha256": "79368df01d17ed080eb3102fe8ac7fb48f0d8cc12aa4c13b26db455dbe1cf6da"
+  },
+  {
+   "cell": "gen115",
+   "light": "gen115-light.svg",
+   "light_sha256": "a99c4899e310da1ff31cdd83b9fb661838dbd22d353b9559fcc795947c24bc80",
+   "dark": "gen115-dark.svg",
+   "dark_sha256": "ad3992f4b05af1b3a6eefe5041f0255d273565b44c783f5b5b7b9d8263cdb707"
+  }
+ ],
+ "interact": [
+  {
+   "cell": "gen069",
+   "call": 1,
+   "status": "ok",
+   "reason": null,
+   "axis": {
+    "name": "scheme",
+    "type": "Dropdown",
+    "default": "Гейткипинг",
+    "default_index": 2,
+    "options": [
+     [
+      "Бонферрони",
+      "Бонферрони"
+     ],
+     [
+      "Холм",
+      "Холм"
+     ],
+     [
+      "Гейткипинг",
+      "Гейткипинг"
+     ],
+     [
+      "Гейткипинг с ε-рёбрами",
+      "Гейткипинг с ε-рёбрами"
+     ],
+     [
+      "Фиксированная последовательность",
+      "Фиксированная последовательность"
+     ]
+    ]
+   },
+   "grid": [
+    {
+     "index": 0,
+     "value": "Бонферрони",
+     "label": "Бонферрони"
+    },
+    {
+     "index": 1,
+     "value": "Холм",
+     "label": "Холм"
+    },
+    {
+     "index": 2,
+     "value": "Гейткипинг",
+     "label": "Гейткипинг"
+    },
+    {
+     "index": 3,
+     "value": "Гейткипинг с ε-рёбрами",
+     "label": "Гейткипинг с ε-рёбрами"
+    },
+    {
+     "index": 4,
+     "value": "Фиксированная последовательность",
+     "label": "Фиксированная последовательность"
+    }
+   ],
+   "fixed": [
+    {
+     "name": "p1",
+     "type": "FloatSlider",
+     "value": 0.02
+    },
+    {
+     "name": "p2",
+     "type": "FloatSlider",
+     "value": 0.04
+    },
+    {
+     "name": "p3",
+     "type": "FloatSlider",
+     "value": 0.01
+    },
+    {
+     "name": "p4",
+     "type": "FloatSlider",
+     "value": 0.015
+    },
+    {
+     "name": "step",
+     "type": "IntSlider",
+     "value": 1
+    }
+   ],
+   "frames": [
+    {
+     "index": 0,
+     "value": "Бонферрони",
+     "default": false,
+     "kind": "svg",
+     "text": "",
+     "bytes": 12231,
+     "files": {
+      "light": "interact/gen069__scheme__0-light.svg",
+      "dark": "interact/gen069__scheme__0-dark.svg"
+     },
+     "sha256": {
+      "light": "dd8599ba2220bd4c8f48b596c6a40549d55606e0e69e0d189c589ee2fd151923",
+      "dark": "f8ac4abd30e0eb5cfed674572512f6803e063c834ddf70f8697471b974a2f3db"
+     }
+    },
+    {
+     "index": 1,
+     "value": "Холм",
+     "default": false,
+     "kind": "svg",
+     "text": "",
+     "bytes": 32991,
+     "files": {
+      "light": "interact/gen069__scheme__1-light.svg",
+      "dark": "interact/gen069__scheme__1-dark.svg"
+     },
+     "sha256": {
+      "light": "cc19622cd694b7ebc2d21d7663bbe4a522bab0edb68afa2086999a012fd14c65",
+      "dark": "1d623c9962aecd16c10c0acf9f53da00f32aa44cfc65554ad5a270b29f112dc9"
+     }
+    },
+    {
+     "index": 2,
+     "value": "Гейткипинг",
+     "default": true,
+     "kind": "svg",
+     "text": "",
+     "bytes": 22653,
+     "files": {
+      "light": "interact/gen069__scheme__2-light.svg",
+      "dark": "interact/gen069__scheme__2-dark.svg"
+     },
+     "sha256": {
+      "light": "5366f8e1b3668737e4566d0cd09840e87e77a8fed9083a3402a3453e450debd4",
+      "dark": "f80214942663ca37d40420207f8ce9223ee3a6959dbf610be1bc8256a31712c8"
+     }
+    },
+    {
+     "index": 3,
+     "value": "Гейткипинг с ε-рёбрами",
+     "default": false,
+     "kind": "svg",
+     "text": "",
+     "bytes": 29619,
+     "files": {
+      "light": "interact/gen069__scheme__3-light.svg",
+      "dark": "interact/gen069__scheme__3-dark.svg"
+     },
+     "sha256": {
+      "light": "f3d4a35ea9086cdda675f76192b8abce0d1feab20b24c8d4f2c78c15fd770b4d",
+      "dark": "cd2444b88027c8b92f813096daca84ec377805d60d8de8121844de99ab0a76a6"
+     }
+    },
+    {
+     "index": 4,
+     "value": "Фиксированная последовательность",
+     "default": false,
+     "kind": "svg",
+     "text": "",
+     "bytes": 17405,
+     "files": {
+      "light": "interact/gen069__scheme__4-light.svg",
+      "dark": "interact/gen069__scheme__4-dark.svg"
+     },
+     "sha256": {
+      "light": "9afb6c1d417a066bd69b77e55397b688f6f504d790ea8e53931b893074e91156",
+      "dark": "19f751780e17efa11d2ae8de4911746858d97a7c8d8367d959418d20597757af"
+     }
+    }
+   ],
+   "ref": {
+    "light": "interact/gen069__scheme__ref-light.svg",
+    "dark": "interact/gen069__scheme__ref-dark.svg",
+    "sha256": {
+     "light": "5366f8e1b3668737e4566d0cd09840e87e77a8fed9083a3402a3453e450debd4",
+     "dark": "f80214942663ca37d40420207f8ce9223ee3a6959dbf610be1bc8256a31712c8"
+    }
+   },
+   "first_text": "",
+   "t_first": 0.35843128799751867,
+   "t_frames": 0.7707974279983318,
+   "params": [
+    {
+     "name": "scheme",
+     "type": "Dropdown",
+     "value": "Гейткипинг",
+     "axis": true
+    },
+    {
+     "name": "p1",
+     "type": "FloatSlider",
+     "value": 0.02,
+     "axis": false
+    },
+    {
+     "name": "p2",
+     "type": "FloatSlider",
+     "value": 0.04,
+     "axis": false
+    },
+    {
+     "name": "p3",
+     "type": "FloatSlider",
+     "value": 0.01,
+     "axis": false
+    },
+    {
+     "name": "p4",
+     "type": "FloatSlider",
+     "value": 0.015,
+     "axis": false
+    },
+    {
+     "name": "step",
+     "type": "IntSlider",
+     "value": 1,
+     "axis": false
+    }
+   ],
+   "default_matches_ref": true
+  },
+  {
+   "cell": "gen105",
+   "call": 1,
+   "status": "ok",
+   "reason": null,
+   "axis": {
+    "name": "k",
+    "type": "IntSlider",
+    "default": 3,
+    "default_index": 2,
+    "min": 1,
+    "max": 6,
+    "step": 1
+   },
+   "grid": [
+    {
+     "index": 0,
+     "value": 1,
+     "label": "1"
+    },
+    {
+     "index": 1,
+     "value": 2,
+     "label": "2"
+    },
+    {
+     "index": 2,
+     "value": 3,
+     "label": "3"
+    },
+    {
+     "index": 3,
+     "value": 4,
+     "label": "4"
+    },
+    {
+     "index": 4,
+     "value": 5,
+     "label": "5"
+    },
+    {
+     "index": 5,
+     "value": 6,
+     "label": "6"
+    }
+   ],
+   "fixed": [
+    {
+     "name": "delta",
+     "type": "FloatSlider",
+     "value": 1.0
+    }
+   ],
+   "frames": [
+    {
+     "index": 0,
+     "value": 1,
+     "default": false,
+     "kind": "svg",
+     "text": "",
+     "bytes": 22031,
+     "files": {
+      "light": "interact/gen105__k__0-light.svg",
+      "dark": "interact/gen105__k__0-dark.svg"
+     },
+     "sha256": {
+      "light": "8a36779084f13ca0b28651f5da669906e71e2c9051e5f4b013a1a7ca20cfedf4",
+      "dark": "ee1713e792bc06366761158ccaba43d59a0a9dbb87f3947463a78b77a0384f3a"
+     }
+    },
+    {
+     "index": 1,
+     "value": 2,
+     "default": false,
+     "kind": "svg",
+     "text": "",
+     "bytes": 22102,
+     "files": {
+      "light": "interact/gen105__k__1-light.svg",
+      "dark": "interact/gen105__k__1-dark.svg"
+     },
+     "sha256": {
+      "light": "15bbe4a7e4335e72d5e8a89f952aba5b05f85ea76226483c8eaeec6438afd668",
+      "dark": "a602fc4e23d79249b7ecb232ee86d5eacc49167863d3bdcb9261318c627d1d36"
+     }
+    },
+    {
+     "index": 2,
+     "value": 3,
+     "default": true,
+     "kind": "svg",
+     "text": "",
+     "bytes": 22077,
+     "files": {
+      "light": "interact/gen105__k__2-light.svg",
+      "dark": "interact/gen105__k__2-dark.svg"
+     },
+     "sha256": {
+      "light": "647f270581e16635ec7c0a6afe71547b7639c9b7757a7c73895294b4ff985910",
+      "dark": "abbd0eed5b4ccafb4504406d6772dce42c909ffa81ac73b03c90496a5b397b56"
+     }
+    },
+    {
+     "index": 3,
+     "value": 4,
+     "default": false,
+     "kind": "svg",
+     "text": "",
+     "bytes": 22108,
+     "files": {
+      "light": "interact/gen105__k__3-light.svg",
+      "dark": "interact/gen105__k__3-dark.svg"
+     },
+     "sha256": {
+      "light": "ec14cb24241346ed647a9b393491386662c03db06f429ae9a749c03118c39eb4",
+      "dark": "59fec2da7dbb5300f2f66a63c8a9b4262e0162139e3f5b22fb8cb6912ce24289"
+     }
+    },
+    {
+     "index": 4,
+     "value": 5,
+     "default": false,
+     "kind": "svg",
+     "text": "",
+     "bytes": 22107,
+     "files": {
+      "light": "interact/gen105__k__4-light.svg",
+      "dark": "interact/gen105__k__4-dark.svg"
+     },
+     "sha256": {
+      "light": "821357d105d138de71e1430adcf86bab8568cdaba0d49c6230f04112b810ae81",
+      "dark": "3171e6b3636ea9b7fe1baa6e7e0fdbb260626805b4576c3c6c7669834894a614"
+     }
+    },
+    {
+     "index": 5,
+     "value": 6,
+     "default": false,
+     "kind": "svg",
+     "text": "",
+     "bytes": 22107,
+     "files": {
+      "light": "interact/gen105__k__5-light.svg",
+      "dark": "interact/gen105__k__5-dark.svg"
+     },
+     "sha256": {
+      "light": "821357d105d138de71e1430adcf86bab8568cdaba0d49c6230f04112b810ae81",
+      "dark": "3171e6b3636ea9b7fe1baa6e7e0fdbb260626805b4576c3c6c7669834894a614"
+     }
+    }
+   ],
+   "ref": {
+    "light": "interact/gen105__k__ref-light.svg",
+    "dark": "interact/gen105__k__ref-dark.svg",
+    "sha256": {
+     "light": "647f270581e16635ec7c0a6afe71547b7639c9b7757a7c73895294b4ff985910",
+     "dark": "abbd0eed5b4ccafb4504406d6772dce42c909ffa81ac73b03c90496a5b397b56"
+    }
+   },
+   "first_text": "",
+   "t_first": 0.27423520099546295,
+   "t_frames": 0.8304254520044196,
+   "params": [
+    {
+     "name": "k",
+     "type": "IntSlider",
+     "value": 3,
+     "axis": true
+    },
+    {
+     "name": "delta",
+     "type": "FloatSlider",
+     "value": 1.0,
+     "axis": false
+    }
+   ],
+   "default_matches_ref": true
+  }
+ ],
+ "cache_key": "3bcc52e47d58737db82a2bff295dfe9f564a85edcfc153f86f9cc91c4de06b1a"
+}
