@@ -1,0 +1,1947 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Два курса — дизайн и анализ экспериментов, причинно-следственный анализ">
+      
+      
+      
+        <link rel="canonical" href="https://alberelloo.github.io/Hypothesis-Testing-Course/course-1/bank/05-p3-trust-clusters/">
+      
+      
+        <link rel="prev" href="../04-p4-sequential/">
+      
+      
+        <link rel="next" href="../05a-p5-clusters/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Разминки · Разминка к П3: доверие к тесту, CUPED, кластеры - Hypothesis Testing Course</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#разминка-к-п3-доверие-к-тесту-cuped-кластеры" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../../.." title="Hypothesis Testing Course" class="md-header__button md-logo" aria-label="Hypothesis Testing Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Hypothesis Testing Course
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Разминки · Разминка к П3: доверие к тесту, CUPED, кластеры
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Тёмная тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Тёмная тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Светлая тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Светлая тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Alberelloo/Hypothesis-Testing-Course" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Alberelloo/Hypothesis-Testing-Course
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Hypothesis Testing Course" class="md-nav__button md-logo" aria-label="Hypothesis Testing Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Hypothesis Testing Course
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Alberelloo/Hypothesis-Testing-Course" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Alberelloo/Hypothesis-Testing-Course
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Курс 1. # Дизайн и анализ экспериментов
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Курс 1. # Дизайн и анализ экспериментов
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор курса
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Банк разминок к семинарам
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-p1-inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Разминка к П1: p-value, доверительный интервал, бутстреп, ЦПТ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-p2-multiplicity-guardrail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Разминка к П2: множественность и защитные метрики
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-p2-power/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Разминка к П2: мощность, MDE, ошибки S и M
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-p4-sequential/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Разминка к П4: подглядывание, последовательные тесты, futility
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Разминка к П3: доверие к тесту, CUPED, кластеры
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Разминка к П3: доверие к тесту, CUPED, кластеры
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-1-сплит-разошёлся-с-планом" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 1. Сплит разошёлся с планом
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-2-средний-чек-при-рандомизации-по-пользователям" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 2. Средний чек при рандомизации по пользователям
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-3-cuped-с-ковариатой-до-теста" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 3. CUPED с ковариатой до теста
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-4-рандомизация-по-городам-анализ-по-пользователям" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 4. Рандомизация по городам, анализ по пользователям
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-5-пилот-в-магазинах-которые-выбрал-директор" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 5. Пилот в магазинах, которые выбрал директор
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05a-p5-clusters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Разминка к П5: мощность и анализ кластерных тестов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05b-p6-bayes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Разминка к П6: что даёт байесовский A/B-тест
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-p7-decision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Разминки · Разминка к П7: решение по совокупности данных
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.01. Статистика в Python. Бутстреп
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.02. Введение в тестирование гипотез и дизайн A/B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.03. Метрики и доверие к тесту
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.04. Множественное тестирование гипотез
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.05. Методы ускорения A/B тестов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.06. Подбор уровня значимости и размера выборки теста
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.07. Опасность малой мощности. Ошибки S и M типов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.08. Графическое тестирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.09. Последовательное тестирование (Sequential Testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.10. Futility-анализ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.11. Switchback тестирование (Switchback Testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.12. Кластерные A/B тесты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.13. Байесовские A/B тесты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.14. Многорукие бандиты (MAB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.15. Interleaving тестирование
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.16. Мета-анализ A/B тестов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.17. A/B тесты в компаниях
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l17-playbook/design-doc-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.17 · Шаблон дизайн-документа A/B-теста
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l17-playbook/gray-result-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.17 · Протокол «серого» результата
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l17-playbook/lifecycle-and-roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.17 · Процесс эксперимента: жизненный цикл и роли
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l17-playbook/process-infrastructure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.17 · Инфраструктура процесса: календарь, отчёты, платформа
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../l17-playbook/srm-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.17 · Runbook: что делать, если сработал SRM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../p1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.П1. ЦПТ. Дельта метод. Построение оценок и доверительных интервалов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../p2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.П2. Тестирование новой страницы чекаута. A/B тест на z-тесте
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../p3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.П3. Тестирование в оффлайн
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../p4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.П4. Последовательное тестирование (Sequential Testing)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../p5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.П5. Кластерные AB тесты на практике
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../p6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.П6. Байесовские AB тесты
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../p7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.П7. Финальный кейс
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-1-сплит-разошёлся-с-планом" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 1. Сплит разошёлся с планом
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-2-средний-чек-при-рандомизации-по-пользователям" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 2. Средний чек при рандомизации по пользователям
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-3-cuped-с-ковариатой-до-теста" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 3. CUPED с ковариатой до теста
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-4-рандомизация-по-городам-анализ-по-пользователям" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 4. Рандомизация по городам, анализ по пользователям
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#вопрос-5-пилот-в-магазинах-которые-выбрал-директор" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вопрос 5. Пилот в магазинах, которые выбрал директор
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="разминка-к-п3-доверие-к-тесту-cuped-кластеры">Разминка к П3: доверие к тесту, CUPED, кластеры<a class="headerlink" href="#разминка-к-п3-доверие-к-тесту-cuped-кластеры" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Семинар:</strong> <a href="../../p3/">П3</a> · <strong>Занятия:</strong> 02, 03, 05, 12, П1, П2 · <strong>Время:</strong> 10–12 минут</p>
+</blockquote>
+<p><a href="../">← Банк разминок</a></p>
+<h2 id="вопрос-1-сплит-разошёлся-с-планом">Вопрос 1. Сплит разошёлся с планом<a class="headerlink" href="#вопрос-1-сплит-разошёлся-с-планом" title="Permanent link">&para;</a></h2>
+<p>Сплит 50/50 по пользователям. В группах оказалось 50 600 и 49 400 пользователей. Аналитик хочет сразу считать эффект. Что делать?</p>
+<ul>
+<li><strong>A.</strong> Расхождение мелкое, значит, случайное: можно анализировать.</li>
+<li><strong>B.</strong> Удалить случайных пользователей из большей группы, чтобы выровнять размеры, и анализировать.</li>
+<li><strong>C.</strong> Сначала очистить данные (боты, дубликаты) и только потом проверить SRM.</li>
+<li><strong>D.</strong> Это сигнал SRM: соотношение групп проверяют критерием χ² согласия с порогом из дизайна; пока причина не найдена, эффект не интерпретируют.</li>
+</ul>
+<details>
+<summary>Ответ и разбор</summary>
+<p><strong>Правильный ответ: D.</strong> При исправном сплите доли групп отличаются от плановых только случайно, а на таких размерах групп даже небольшая относительная разница бывает крайне маловероятна; решает χ²-критерий, а не впечатление. Порог проверки — тот, что принят в курсе (см. <a href="../../l02/">занятие 02</a> и <a href="../../p2/">семинар П2</a>): строже обычного уровня значимости, потому что это проверка исправности и её повторяют. <strong>Условия:</strong> считаются единицы рандомизации (пользователи, а не события), плановые доли постоянны на проверяемом периоде, ожидаемые числа в группах велики. Если SRM есть, группы несопоставимы по составу, и разница метрики может объясняться тем, кого потеряли, а не воздействием.</p>
+<ul>
+<li><strong>A — неверно.</strong> Относительная разница выглядит малой, но при исправном сплите и таких размерах групп она крайне маловероятна. <em>Заблуждение:</em> расхождение «мелкое, значит, случайное». <em>Источник:</em> ADR 0013 02·4. <em>ID:</em> <code>MC-trust-1a</code></li>
+<li><strong>B — неверно.</strong> Удаление пользователей выравнивает только счётчики, а причину перекоса (кто потерялся в меньшей группе) оставляет: группы остаются несопоставимыми. Сначала ищут причину. <em>Заблуждение:</em> выровнять группы, исключив часть пользователей. <em>Источник:</em> CONSOLIDATED §7, 02; stats-review §2. <em>ID:</em> <code>MC-trust-1b</code></li>
+<li><strong>C — неверно.</strong> SRM проверяют на сыром журнале назначений и после каждого шага обработки: проверка только после очистки не покажет, на каком шаге появился перекос, а перекос, внесённый самой очисткой, спутает с поломкой сплита. <em>Заблуждение:</em> SRM проверяется только после очистки. <em>Источник:</em> CONSOLIDATED §7, П2. <em>ID:</em> <code>MC-trust-1c</code></li>
+</ul>
+<p><strong>Где разобрано:</strong> <a href="../../l02/">занятие 02</a>, <a href="../../p2/">семинар П2</a></p>
+</details>
+<h2 id="вопрос-2-средний-чек-при-рандомизации-по-пользователям">Вопрос 2. Средний чек при рандомизации по пользователям<a class="headerlink" href="#вопрос-2-средний-чек-при-рандомизации-по-пользователям" title="Permanent link">&para;</a></h2>
+<p>Метрика — средний чек: суммарная выручка, делённая на число заказов. Рандомизация по пользователям, у пользователя может быть несколько заказов. Как получить стандартную ошибку разности средних чеков?</p>
+<ul>
+<li><strong>A.</strong> Как для обычного среднего по заказам: каждый заказ — независимое наблюдение.</li>
+<li><strong>B.</strong> Дельта-методом для отношения сумм по пользователям или бутстрепом по пользователям; отдельно проверить, не сдвинуло ли воздействие сам знаменатель — число заказов.</li>
+<li><strong>C.</strong> Посчитать средний чек каждого пользователя и сравнить средние этих отношений: это та же метрика, только проще.</li>
+<li><strong>D.</strong> Знаменатель проверять не нужно: при рандомизации число заказов в группах не сдвигается.</li>
+</ul>
+<details>
+<summary>Ответ и разбор</summary>
+<p><strong>Правильный ответ: B.</strong> Единица анализа (заказ) не совпадает с единицей рандомизации (пользователь): заказы одного пользователя зависимы, поэтому дисперсию отношения сумм считают по пользователям — дельта-методом или бутстрепом пользователей. Отдельно проверяют знаменатель: если фича меняет число заказов, средний чек сравнивает разные наборы заказов. <strong>Условия:</strong> пользователи независимы между собой, их достаточно много для нормального приближения (дельта-метод — асимптотический результат), среднее число заказов на пользователя не близко к нулю. При малом числе пользователей или тяжёлых хвостах покрытие проверяют на A/A.</p>
+<ul>
+<li><strong>A — неверно.</strong> Заказы одного пользователя зависимы; формула для независимых наблюдений при положительной связи заказов внутри пользователя занижает стандартную ошибку, и интервал выходит слишком узким. <em>Заблуждение:</em> заказы одного пользователя как независимые наблюдения. <em>Источник:</em> ADR 0013 01·2; CONSOLIDATED §7, П1. <em>ID:</em> <code>MC-trust-2a</code></li>
+<li><strong>C — неверно.</strong> Среднее пользовательских отношений — другая оцениваемая величина: каждый пользователь весит одинаково независимо от числа заказов, и такая метрика может двигаться иначе, чем отношение сумм. <em>Заблуждение:</em> среднее отношений и отношение сумм — одна метрика. <em>Источник:</em> CONSOLIDATED §7, 03. <em>ID:</em> <code>MC-trust-2c</code></li>
+<li><strong>D — неверно.</strong> Рандомизация уравнивает группы до воздействия, а число заказов — исход: фича может его изменить, и тогда сравнение среднего чека смещено составом заказов. <em>Заблуждение:</em> знаменатель ratio-метрики не может сдвинуться. <em>Источник:</em> занятие 03, «Ratio-метрики: числитель и знаменатель по отдельности». <em>ID:</em> <code>MC-trust-2d</code></li>
+</ul>
+<p><strong>Где разобрано:</strong> <a href="../../p1/">семинар П1</a>, <a href="../../l03/">занятие 03</a></p>
+</details>
+<h2 id="вопрос-3-cuped-с-ковариатой-до-теста">Вопрос 3. CUPED с ковариатой до теста<a class="headerlink" href="#вопрос-3-cuped-с-ковариатой-до-теста" title="Permanent link">&para;</a></h2>
+<p>В тесте применяют CUPED: ковариата — та же метрика пользователя за месяц до теста, её корреляция с метрикой в тесте ρ = 0.5. Что верно?</p>
+<ul>
+<li><strong>A.</strong> CUPED-метрика станет нулём: из метрики вычитается её предсказание по прошлому.</li>
+<li><strong>B.</strong> Коэффициент CUPED нельзя оценивать на данных самого теста, иначе оценка эффекта смещена; нужна отдельная выборка.</li>
+<li><strong>C.</strong> При оптимальном коэффициенте дисперсия оценки эффекта умножается на 1 − 0.5², а оценка остаётся несмещённой, потому что ковариата измерена до назначения групп.</li>
+<li><strong>D.</strong> Ковариату можно взять и за период теста: корреляция там ещё выше, значит, и выигрыш больше.</li>
+</ul>
+<details>
+<summary>Ответ и разбор</summary>
+<p><strong>Правильный ответ: C.</strong> CUPED вычитает из метрики Y величину κ·(X − среднее X); при оптимальном κ = Cov(X, Y) / Var(X) дисперсия скорректированной метрики равна Var(Y)·(1 − ρ²), то есть при ρ = 0.5 множитель равен 1 − 0.5². Ковариата до теста не зависит от назначения, поэтому поправка не сдвигает разность средних в ожидании. <strong>Условия:</strong> множитель 1 − ρ² точен при известном оптимальном κ; при κ, оценённом на тех же данных, он выполняется асимптотически, на больших выборках. Ковариата должна быть измерена до назначения групп; если она зависит от воздействия, оценка эффекта смещена. Здесь κ — коэффициент CUPED (обозначение лекции 05), а не эффект.</p>
+<ul>
+<li><strong>A — неверно.</strong> Вычитается κ·(X − среднее X), и даже при идеальной корреляции результат — константа, равная общему среднему, а не ноль; при ρ = 0.5 разброс остаётся заметным. <em>Заблуждение:</em> «CUPED-метрика станет нулём». <em>Источник:</em> stats-review §2; CONSOLIDATED §7, 05. <em>ID:</em> <code>MC-trust-3a</code></li>
+<li><strong>B — неверно.</strong> Для линейного CUPED, как и для ANCOVA, оценивать коэффициент на данных самого теста можно: возникающее смещение исчезает с ростом выборки. Запрет «обучать и применять на одних данных» нужен для гибких моделей без кросс-фитинга. <em>Заблуждение:</em> κ нельзя оценивать на тех же данных. <em>Источник:</em> stats-review §2; CONSOLIDATED §7, 05. <em>ID:</em> <code>MC-trust-3b</code></li>
+<li><strong>D — неверно.</strong> Ковариата за период теста может зависеть от воздействия (пост-тритмент): поправка вычтет часть эффекта, и оценка будет смещена. <em>Заблуждение:</em> ковариата за период теста. <em>Источник:</em> stats-review §2. <em>ID:</em> <code>MC-trust-3d</code></li>
+</ul>
+<p><strong>Где разобрано:</strong> <a href="../../l05/">занятие 05</a></p>
+</details>
+<h2 id="вопрос-4-рандомизация-по-городам-анализ-по-пользователям">Вопрос 4. Рандомизация по городам, анализ по пользователям<a class="headerlink" href="#вопрос-4-рандомизация-по-городам-анализ-по-пользователям" title="Permanent link">&para;</a></h2>
+<p>Новую доставку включили в 10 из 20 городов (рандомизация по городам), а эффект оценивают t-тестом по пользователям. Что не так?</p>
+<ul>
+<li><strong>A.</strong> Ничего: пользователей миллионы, поэтому точность высокая.</li>
+<li><strong>B.</strong> Ничего, если подставить в дизайн-эффект ICC недельной метрики: ICC от горизонта теста не зависит.</li>
+<li><strong>C.</strong> Ничего, если взять пары похожих городов: парный дизайн всегда сужает интервал.</li>
+<li><strong>D.</strong> Стандартная ошибка занижена: пользователи одного города коррелированы. Анализ ведут на уровне кластеров (агрегация до городов, CR2, дикий бутстреп, перестановки); дисперсия растёт примерно в 1 + (m − 1)·ICC раз, где m — число пользователей в городе.</li>
+</ul>
+<details>
+<summary>Ответ и разбор</summary>
+<p><strong>Правильный ответ: D.</strong> Независимых единиц здесь столько, сколько городов, а не пользователей: общие для города факторы делают пользователей одного города похожими, и t-тест по пользователям считает одну и ту же информацию многократно. Анализ должен соответствовать дизайну: единица анализа — город. <strong>Условия:</strong> формула 1 + (m − 1)·ICC верна для кластеров равного размера; при разных размерах городов это приближение, и реальный дизайн-эффект больше (для этого есть поправка на разброс размеров кластеров). ICC и метрика берутся на одном горизонте. При малом числе кластеров методы различаются точностью уровня, их проверяют A/A.</p>
+<ul>
+<li><strong>A — неверно.</strong> Точность определяется числом независимых единиц — городов — и ICC; при заметном ICC миллионы пользователей мало что добавляют. <em>Заблуждение:</em> число пользователей как мера точности при кластерной рандомизации. <em>Источник:</em> занятие 12, «Внутриклассовая корреляция». <em>ID:</em> <code>MC-trust-4a</code></li>
+<li><strong>B — неверно.</strong> ICC зависит от метрики и горизонта: на другом горизонте доля разброса между городами другая, и дизайн-эффект выходит неверным. <em>Заблуждение:</em> ICC недельной метрики для другого горизонта. <em>Источник:</em> stats-review §2; CONSOLIDATED §7, П3. <em>ID:</em> <code>MC-trust-4b</code></li>
+<li><strong>C — неверно.</strong> Пары помогают, только если показатель до теста сильно связан с исходом; при слабой связи выигрыша почти нет, а анализ, не учитывающий пары, ещё и искажает уровень ошибки. <em>Заблуждение:</em> пары кластеров всегда сужают интервал. <em>Источник:</em> CONSOLIDATED §4; занятие 12, «Сценарий: готовые группы». <em>ID:</em> <code>MC-trust-4c</code></li>
+</ul>
+<p><strong>Где разобрано:</strong> <a href="../../l12/">занятие 12</a></p>
+</details>
+<h2 id="вопрос-5-пилот-в-магазинах-которые-выбрал-директор">Вопрос 5. Пилот в магазинах, которые выбрал директор<a class="headerlink" href="#вопрос-5-пилот-в-магазинах-которые-выбрал-директор" title="Permanent link">&para;</a></h2>
+<p>Директор сам выбрал магазины для пилота: те, что каждый год обгоняют сеть летом. Пилот стартовал в начале лета. Аналитик сравнивает изменение выручки пилотных магазинов (лето против недель перед стартом) с таким же изменением остальных магазинов — разность разностей (DiD). Что верно?</p>
+<ul>
+<li><strong>A.</strong> Оценка смещена: магазины отобраны по летнему пику, и разность их сезонного подъёма с остальными войдёт в DiD как эффект. Лучше вычесть ту же разность на тех же неделях год назад — при условии, что сезонный профиль магазинов повторяется из года в год, а базовый год не тот, по которому их отбирали.</li>
+<li><strong>B.</strong> Оценка несмещённая: DiD вычитает изменение контроля, а контроль переживает тот же сезон.</li>
+<li><strong>C.</strong> Плацебо на прошлогодних неделях, близкое к нулю, доказывает параллельность трендов, после чего DiD можно принимать.</li>
+<li><strong>D.</strong> Смещение уйдёт, если добавить в пилот больше таких же магазинов: с ростом выборки оценка сходится к эффекту.</li>
+</ul>
+<details>
+<summary>Ответ и разбор</summary>
+<p><strong>Правильный ответ: A.</strong> DiD несмещён, если без пилота группы менялись бы одинаково (параллельность трендов). Когда магазины выбраны по сезонному признаку, это неверно: у пилотных свой летний подъём, и DiD приписывает его пилоту. Поправка на прошлый год вычитает этот подъём, измеренный год назад. <strong>Условия:</strong> сезонный профиль магазинов устойчив между годами; базовый год не участвовал в отборе — иначе магазины с случайно высоким пиком базового года дают возврат к среднему, и поправка переборщит. При случайном выборе магазинов параллельность выполняется в среднем по построению, и DiD несмещён.</p>
+<ul>
+<li><strong>B — неверно.</strong> Контроль переживает общий сезон, но не сезонный подъём, по которому отобраны пилотные магазины; разность подъёмов остаётся в оценке. <em>Заблуждение:</em> при отборе магазинов по сезонному признаку DiD с базой перед стартом несмещён, потому что контроль переживает тот же сезон. <em>Источник:</em> занятие П3, раздел 6 «Вторая волна: магазины выбрал бизнес». <em>ID:</em> <code>MC-trust-5b</code></li>
+<li><strong>C — неверно.</strong> Плацебо на прошлых датах может опровергнуть параллельность, но не доказать её: тренды после старта не наблюдаются. <em>Заблуждение:</em> плацебо около нуля доказывает параллельность трендов. <em>Источник:</em> занятие П3, «Случайное назначение и выбор бизнеса». <em>ID:</em> <code>MC-trust-5c</code></li>
+<li><strong>D — неверно.</strong> Смещение от непараллельных трендов — систематическое: новые магазины, отобранные по тому же признаку, несут тот же сезонный подъём, и с ростом выборки сужается интервал вокруг смещённого значения, а не смещение. <em>Заблуждение:</em> смещение из-за отбора уменьшается с ростом выборки. <em>Источник:</em> занятие П3, раздел 6 «Вторая волна: магазины выбрал бизнес». <em>ID:</em> <code>MC-trust-5d</code></li>
+</ul>
+<p><strong>Где разобрано:</strong> <a href="../../p3/">семинар П3</a></p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
+        
+          
+          <a href="../04-p4-sequential/" class="md-footer__link md-footer__link--prev" aria-label="Назад: Разминки · Разминка к П4: подглядывание, последовательные тесты, futility">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                Разминки · Разминка к П4: подглядывание, последовательные тесты, futility
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05a-p5-clusters/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Разминки · Разминка к П5: мощность и анализ кластерных тестов">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Вперед
+              </span>
+              <div class="md-ellipsis">
+                Разминки · Разминка к П5: мощность и анализ кластерных тестов
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>

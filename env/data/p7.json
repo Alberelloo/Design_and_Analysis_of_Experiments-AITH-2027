@@ -1,0 +1,1645 @@
+{
+ "schema_version": 2,
+ "lesson": "1.П7",
+ "cells": [
+  {
+   "i": 0,
+   "id": "cell-000",
+   "type": "markdown",
+   "slide": 0,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "# П7. Финальный кейс\n\n> **Курс:** Дизайн и анализ экспериментов · **Тип:** семинар · **Время:** 3 ч · **Опирается на:** 02, 03, 04, 05, 06, П2 · **Статус:** ✅ готово\n\nМаркетплейс две недели тестирует новую главную страницу приложения. Продакт ждёт ответа «катим или нет». В этом семинаре вы один раз проходите весь цикл A/B-теста на сырых логах: очистка, план до данных, расчёт длительности, A/A, SRM и поиск поломки, анализ с CUPED, спорная контрольная метрика и письменное решение. Аппарат взят из прошлых занятий: тесты и доверительные интервалы — лекция 02, SRM и доверие к тесту — лекция 03, non-inferiority — лекция 04, CUPED — лекция 05, размер выборки — лекция 06, протокол полного цикла — семинар П2.\n\n**Данные синтетические, сценарий задан заранее.** Генератор `data/generate_data.py` зашивает истинные эффекты и проверяет, что сценарий получился таким, как задуман (зерно `SEED` подобрано под эти условия). Поэтому выводы семинара — о методе на этом сценарии, а не о реальном продукте.\n\n**Как работать с ноутбуком**\n\n* Ячейки с заданиями содержат `# ВАШ КОД`: впишите свой код вместо `raise NotImplementedError`.\n* Сразу под заданием лежит свёрнутая ячейка **«Решение»**. В Colab она раскрывается кликом по заголовку, в Jupyter и VS Code — кликом по свёрнутой ячейке.\n* После решения идёт ячейка **«Проверка»** с `assert`.\n* «Run all» перезапишет ваши функции решениями, поэтому ноутбук всегда исполняется до конца. Чтобы проверить свой код, запускайте ячейку задания и сразу ячейку проверки, пропуская решение.\n\n| Блок | Время |\n|---|---|\n| 1. Грязные логи | 30 мин |\n| 2. Гипотеза и роли метрик | 15 мин |\n| 3. MDE и длительность | 25 мин |\n| 4. A/A | 15 мин |\n| 5. SRM и поломка | 20 мин |\n| 6. Анализ с CUPED | 25 мин |\n| 7. Спорный guardrail | 20 мин |\n| 8. Письменное решение | 30 мин |\n| **Итого** | **3 ч** |",
+   "outputs": []
+  },
+  {
+   "i": 1,
+   "id": "cell-001",
+   "type": "markdown",
+   "slide": 1,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## Подготовка",
+   "outputs": []
+  },
+  {
+   "i": 2,
+   "id": "cell-002",
+   "type": "code",
+   "slide": 1,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": "g1",
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "SEED = 2026  # сид занятия (константа курса, ADR 0036 D5)\nfrom pathlib import Path\nfrom urllib.parse import quote\n\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nimport seaborn as sns\nfrom scipy import stats\n\nsns.set_theme(style=\"whitegrid\", font_scale=1.1)\nplt.rcParams[\"figure.facecolor\"] = \"white\"\nBLUE, RED, GREEN, GRAY = \"#4C72B0\", \"#C44E52\", \"#55A868\", \"#7F7F7F\"",
+   "outputs": []
+  },
+  {
+   "i": 3,
+   "id": "cell-003",
+   "type": "code",
+   "slide": 1,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": "g1",
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "RAW = \"https://raw.githubusercontent.com/Alberelloo/Hypothesis-Testing-Course/main/\"\n\n\ndef load(local_path: Path, repo_path: str) -> pd.DataFrame:\n    \"\"\"Читает файл из папки семинара, а если его нет (Colab) — из репозитория.\"\"\"\n    return pd.read_csv(local_path if local_path.exists() else RAW + quote(repo_path))\n\n\nLOCAL_PATH = Path(\"data/assignments.csv\")\nREPO_PATH = \"1. Дизайн и анализ экспериментов/П7. Финальный кейс/data/assignments.csv\"\nDATA_URL = RAW + quote(REPO_PATH)\nassignments_raw = load(LOCAL_PATH, REPO_PATH)\n\nLOCAL_PATH = Path(\"data/events.csv\")\nREPO_PATH = \"1. Дизайн и анализ экспериментов/П7. Финальный кейс/data/events.csv\"\nDATA_URL = RAW + quote(REPO_PATH)\nevents_raw = load(LOCAL_PATH, REPO_PATH)\n\nLOCAL_PATH = Path(\"data/pre_period.csv\")\nREPO_PATH = \"1. Дизайн и анализ экспериментов/П7. Финальный кейс/data/pre_period.csv\"\nDATA_URL = RAW + quote(REPO_PATH)\npre_period = load(LOCAL_PATH, REPO_PATH)\n\nTEST_START = pd.Timestamp(\"2026-10-05\")\nTEST_DAYS = 14\nTEST_END = TEST_START + pd.Timedelta(days=TEST_DAYS)   # граница не включается\nfor name, df in [(\"assignments\", assignments_raw), (\"events\", events_raw), (\"pre_period\", pre_period)]:\n    print(f\"{name}: {df.shape[0]:,} строк, столбцы: {', '.join(df.columns)}\")",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "assignments: 40,649 строк, столбцы: user_id, group, date, platform, app_version, user_agent\nevents: 143,743 строк, столбцы: user_id, ts, event, amount_rub\npre_period: 40,559 строк, столбцы: user_id, pre_revenue_rub_1, pre_revenue_rub_2\n"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "id": "cell-004",
+   "type": "markdown",
+   "slide": 2,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## 1. Грязные логи\n\nСырые логи никогда не готовы к анализу. В этих данных четыре известных типа грязи:\n\n1. точные дубли строк в `events` (событие записано дважды);\n2. боты: `user_agent` содержит `bot`;\n3. пользователи в обеих группах: в `assignments` у одного `user_id` две строки с разными `group`;\n4. события вне окна теста: до старта (тестовые прогоны) и после окончания.\n\n**Почему такие критерии допустимы.** Удалять наблюдения можно только по признакам, которые не зависят от воздействия. `user_agent` известен до назначения группы. Дубли и события вне окна — свойство логирования, оно одинаково в обеих группах. Пользователей «в обеих группах» удаляем целиком и из обеих групп сразу: правило симметрично. Если же доля таких пользователей заметно различается между группами, это само по себе сигнал поломки назначения, и его надо разбирать, а не вычищать. Фильтр по поведению после назначения («только купившие», «только увидевшие экран») запрещён: он отбирает разных людей в разных группах и ломает рандомизацию.\n\n### Задание 1. Очистка\n\nРеализуйте `clean_logs(assignments, events, start, end)`: функция возвращает очищенные `assignments` (одна строка на пользователя), очищенные `events` (только пользователи из очищенных `assignments`) и словарь счётчиков удалённого по типам.",
+   "outputs": []
+  },
+  {
+   "i": 5,
+   "id": "cell-005",
+   "type": "code",
+   "slide": 2,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "def clean_logs(assignments: pd.DataFrame, events: pd.DataFrame,\n               start: pd.Timestamp, end: pd.Timestamp) -> tuple[pd.DataFrame, pd.DataFrame, dict]:\n    # ВАШ КОД\n    raise NotImplementedError",
+   "outputs": []
+  },
+  {
+   "i": 6,
+   "id": "cell-006",
+   "type": "code",
+   "slide": 2,
+   "role": "content",
+   "solution": true,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# @title Решение (нажмите, чтобы раскрыть)\ndef clean_logs(assignments: pd.DataFrame, events: pd.DataFrame,\n               start: pd.Timestamp, end: pd.Timestamp) -> tuple[pd.DataFrame, pd.DataFrame, dict]:\n    counts = {}\n    is_bot = assignments[\"user_agent\"].str.contains(\"bot\", case=False)\n    counts[\"боты, пользователей\"] = assignments.loc[is_bot, \"user_id\"].nunique()\n    a = assignments[~is_bot]\n\n    n_groups = a.groupby(\"user_id\")[\"group\"].nunique()\n    both = n_groups.index[n_groups > 1]\n    counts[\"в обеих группах, пользователей\"] = len(both)\n    a = a[~a[\"user_id\"].isin(both)].drop_duplicates(\"user_id\").reset_index(drop=True)\n\n    counts[\"дубли событий, строк\"] = int(events.duplicated().sum())\n    e = events.drop_duplicates()\n    ts = pd.to_datetime(e[\"ts\"], utc=True).dt.tz_localize(None)\n    in_window = (ts >= start) & (ts < end)\n    counts[\"события вне окна, строк\"] = int((~in_window).sum())\n    e = e[in_window]\n    counts[\"события удалённых пользователей, строк\"] = int((~e[\"user_id\"].isin(a[\"user_id\"])).sum())\n    e = e[e[\"user_id\"].isin(a[\"user_id\"])].reset_index(drop=True)\n    return a, e, counts",
+   "outputs": []
+  },
+  {
+   "i": 7,
+   "id": "cell-007",
+   "type": "code",
+   "slide": 2,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# Проверка\nassignments, events, removed = clean_logs(assignments_raw, events_raw, TEST_START, TEST_END)\nfor k, v in removed.items():\n    print(f\"{k}: {v:,}\")\nprint(f\"осталось пользователей: {len(assignments):,}, событий: {len(events):,}\")\nassert assignments[\"user_id\"].is_unique, \"в assignments должна остаться одна строка на пользователя\"\nassert not assignments[\"user_agent\"].str.contains(\"bot\", case=False).any(), \"боты не удалены\"\nn_groups_raw = assignments_raw.groupby(\"user_id\")[\"group\"].nunique()\nassert not assignments[\"user_id\"].isin(n_groups_raw.index[n_groups_raw > 1]).any(), \\\n    \"пользователи в обеих группах не удалены\"\nassert not events.duplicated().any(), \"дубли не удалены\"\nts = pd.to_datetime(events[\"ts\"], utc=True).dt.tz_localize(None)\nassert ts.min() >= TEST_START and ts.max() < TEST_END, \"остались события вне окна\"\nassert events[\"user_id\"].isin(assignments[\"user_id\"]).all()",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "боты, пользователей: 250\nв обеих группах, пользователей: 90\nдубли событий, строк: 1,501\nсобытия вне окна, строк: 600\nсобытия удалённых пользователей, строк: 6,546\nосталось пользователей: 40,219, событий: 135,096\n"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "id": "cell-008",
+   "type": "markdown",
+   "slide": 2,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "Проверим, что очистка симметрична: доля удалённых по каждому правилу не должна заметно зависеть от группы.",
+   "outputs": []
+  },
+  {
+   "i": 9,
+   "id": "cell-009",
+   "type": "code",
+   "slide": 2,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": "g2",
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "first_group = assignments_raw.drop_duplicates(\"user_id\").set_index(\"user_id\")[\"group\"]\nbots = assignments_raw.loc[assignments_raw[\"user_agent\"].str.contains(\"bot\", case=False), \"user_id\"].unique()\nn_g = assignments_raw.groupby(\"user_id\")[\"group\"].nunique()\nboth_users = n_g.index[n_g > 1]\nprint(\"боты по группам:\", first_group.loc[bots].value_counts().sort_index().to_dict())\nprint(\"пользователи в обеих группах:\", len(both_users), \"(у каждого есть строки и A, и B — симметрично по построению)\")",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "боты по группам: {'A': 125, 'B': 125}\nпользователи в обеих группах: 90 (у каждого есть строки и A, и B — симметрично по построению)\n"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "id": "cell-010",
+   "type": "code",
+   "slide": 2,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": "g2",
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "def user_table(assignments: pd.DataFrame, events: pd.DataFrame, pre: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Одна строка на назначенного пользователя: метрики теста и выручка до теста.\"\"\"\n    revenue = events[events[\"event\"] == \"purchase\"].groupby(\"user_id\")[\"amount_rub\"].sum()\n    ticket_users = events.loc[events[\"event\"] == \"support_ticket\", \"user_id\"].unique()\n    exposed_users = events.loc[events[\"event\"] == \"exposure\", \"user_id\"].unique()\n    df = assignments.merge(pre, on=\"user_id\", how=\"left\")\n    df[[\"pre_revenue_rub_1\", \"pre_revenue_rub_2\"]] = df[[\"pre_revenue_rub_1\", \"pre_revenue_rub_2\"]].fillna(0.0)\n    df[\"revenue_pre\"] = df[\"pre_revenue_rub_1\"] + df[\"pre_revenue_rub_2\"]\n    df[\"revenue\"] = df[\"user_id\"].map(revenue).fillna(0.0)\n    df[\"converted\"] = (df[\"revenue\"] > 0).astype(float)\n    df[\"ticket\"] = df[\"user_id\"].isin(ticket_users).astype(float)\n    df[\"exposed\"] = df[\"user_id\"].isin(exposed_users)\n    df[\"day\"] = (pd.to_datetime(df[\"date\"]) - TEST_START).dt.days + 1\n    return df\n\n\nusers = user_table(assignments, events, pre_period)\nprint(f\"пользователей: {len(users):,}; без exposure: {(~users['exposed']).sum():,}\")\nusers.head()",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "пользователей: 40,219; без exposure: 2,032\n"
+    },
+    {
+     "output_type": "execute_result",
+     "metadata": {},
+     "data": {
+      "text/plain": "   user_id group        date platform app_version  \\\n0  8493752     A  2026-10-13  android         5.1   \n1  9951406     A  2026-10-08      ios         5.1   \n2  5922685     A  2026-10-15      ios         5.2   \n3  3060261     B  2026-10-12      ios         5.2   \n4  2552405     B  2026-10-15      web         web   \n\n                                          user_agent  pre_revenue_rub_1  \\\n0                    ShopApp/5.1 (Linux; Android 14)               0.00   \n1                     ShopApp/5.1 (iPhone; iOS 17.6)               0.00   \n2                     ShopApp/5.2 (iPhone; iOS 17.6)               0.00   \n3                     ShopApp/5.2 (iPhone; iOS 17.6)           18998.98   \n4  Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chro...             623.24   \n\n   pre_revenue_rub_2  revenue_pre  revenue  converted  ticket  exposed  day  \n0               0.00         0.00     0.00        0.0     0.0     True    9  \n1               0.00         0.00     0.00        0.0     0.0     True    4  \n2             703.02       703.02     0.00        0.0     0.0     True   11  \n3            6634.30     25633.28  1825.67        1.0     0.0     True    8  \n4               0.00       623.24     0.00        0.0     0.0     True   11  ",
+      "text/html": "<div>\n<style scoped>\n    .dataframe tbody tr th:only-of-type {\n        vertical-align: middle;\n    }\n\n    .dataframe tbody tr th {\n        vertical-align: top;\n    }\n\n    .dataframe thead th {\n        text-align: right;\n    }\n</style>\n<table border=\"1\" class=\"dataframe\">\n  <thead>\n    <tr style=\"text-align: right;\">\n      <th></th>\n      <th>user_id</th>\n      <th>group</th>\n      <th>date</th>\n      <th>platform</th>\n      <th>app_version</th>\n      <th>user_agent</th>\n      <th>pre_revenue_rub_1</th>\n      <th>pre_revenue_rub_2</th>\n      <th>revenue_pre</th>\n      <th>revenue</th>\n      <th>converted</th>\n      <th>ticket</th>\n      <th>exposed</th>\n      <th>day</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th>0</th>\n      <td>8493752</td>\n      <td>A</td>\n      <td>2026-10-13</td>\n      <td>android</td>\n      <td>5.1</td>\n      <td>ShopApp/5.1 (Linux; Android 14)</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>0.0</td>\n      <td>0.0</td>\n      <td>True</td>\n      <td>9</td>\n    </tr>\n    <tr>\n      <th>1</th>\n      <td>9951406</td>\n      <td>A</td>\n      <td>2026-10-08</td>\n      <td>ios</td>\n      <td>5.1</td>\n      <td>ShopApp/5.1 (iPhone; iOS 17.6)</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>0.00</td>\n      <td>0.0</td>\n      <td>0.0</td>\n      <td>True</td>\n      <td>4</td>\n    </tr>\n    <tr>\n      <th>2</th>\n      <td>5922685</td>\n      <td>A</td>\n      <td>2026-10-15</td>\n      <td>ios</td>\n      <td>5.2</td>\n      <td>ShopApp/5.2 (iPhone; iOS 17.6)</td>\n      <td>0.00</td>\n      <td>703.02</td>\n      <td>703.02</td>\n      <td>0.00</td>\n      <td>0.0</td>\n      <td>0.0</td>\n      <td>True</td>\n      <td>11</td>\n    </tr>\n    <tr>\n      <th>3</th>\n      <td>3060261</td>\n      <td>B</td>\n      <td>2026-10-12</td>\n      <td>ios</td>\n      <td>5.2</td>\n      <td>ShopApp/5.2 (iPhone; iOS 17.6)</td>\n      <td>18998.98</td>\n      <td>6634.30</td>\n      <td>25633.28</td>\n      <td>1825.67</td>\n      <td>1.0</td>\n      <td>0.0</td>\n      <td>True</td>\n      <td>8</td>\n    </tr>\n    <tr>\n      <th>4</th>\n      <td>2552405</td>\n      <td>B</td>\n      <td>2026-10-15</td>\n      <td>web</td>\n      <td>web</td>\n      <td>Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chro...</td>\n      <td>623.24</td>\n      <td>0.00</td>\n      <td>623.24</td>\n      <td>0.00</td>\n      <td>0.0</td>\n      <td>0.0</td>\n      <td>True</td>\n      <td>11</td>\n    </tr>\n  </tbody>\n</table>\n</div>"
+     },
+     "execution_count": 7
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "id": "cell-011",
+   "type": "markdown",
+   "slide": 3,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## 2. Гипотеза и роли метрик\n\nПлан фиксируется **до** того, как мы посмотрим на результаты теста. Всё, что ниже, записано до анализа и дальше не меняется.\n\n**Гипотеза.** Новая главная страница показывает персональные подборки, поэтому пользователи чаще покупают: выручка на пользователя растёт.\n\n| Метрика | Роль | Как проверяем |\n|---|---|---|\n| Выручка на пользователя за 14 дней теста, ₽ | основная | Welch, двусторонний, α = 5%, с CUPED по выручке до теста |\n| Конверсия в покупку | вторичная | ДИ разницы, на решение не влияет |\n| Доля пользователей с обращением в поддержку | guardrail (меньше — лучше) | non-inferiority: δ = 0.3 п.п. абсолютная, α = 5% односторонний; плюс тест на вред |\n| Соотношение групп 50/50 | проверка доверия (SRM) | χ² к 50/50, порог как в П2 |\n\nЭффект обозначаем Δ = (среднее в B) − (среднее в A). Для обращений Δ — разница долей в п.п.; рост обращений — вред.\n\nГраница δ = 0.3 п.п. — бизнес-цена: столько дополнительной нагрузки на поддержку команда готова принять. Она не выведена из мощности. Позиция курса по контрольным метрикам — [занятие 04](https://github.com/Alberelloo/Hypothesis-Testing-Course/tree/main/1.%20%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%B8%20%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2/04.%20%D0%9C%D0%BD%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5%20%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B3%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7), раздел «Позиция курса по guardrail-метрикам»: guardrail проверяется non-inferiority, рост — тестом на вред.\n\n**Единица анализа и популяция.** Пользователь; в анализ входят все назначенные пользователи после очистки (intent-to-treat, ITT), даже если событие показа у них не записано.\n\n**Правило решения.** Катим, если нижняя граница 95% ДИ Δ основной метрики больше нуля **и** non-inferiority guardrail доказана. SRM — условие доверия: при SRM эффекты не интерпретируем, пока не найдена причина.",
+   "outputs": []
+  },
+  {
+   "i": 12,
+   "id": "cell-012",
+   "type": "markdown",
+   "slide": 4,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## 3. MDE и длительность\n\nДлительность считаем по данным до теста: база, стандартное отклонение и корреляция двух половин pre-периода. MDE — 5% от базы, α = 5% двусторонний, мощность 80%. Размер группы (лекция 06):\n\n$$n = \\frac{(z_{1-\\alpha/2} + z_{1-\\beta})^2 \\cdot 2\\sigma^2}{\\mathrm{MDE}^2}.$$\n\nС CUPED дисперсия метрики умножается на $1 - \\rho^2$, где $\\rho$ — корреляция ковариаты с метрикой (лекция 05). Мы оцениваем $\\rho$ по двум половинам pre-периода: `pre_revenue_rub_1` и `pre_revenue_rub_2`. Это допущение: мы считаем, что корреляция «до теста → тест» такая же, как между половинами pre-периода. Длительность округляем вверх до целых недель, чтобы каждый день недели попал в тест одинаковое число раз.\n\nТрафик по истории — около 2850 новых участников в день на обе группы. Доля пользователей с обращением в поддержку по истории записана в плане ниже.",
+   "outputs": []
+  },
+  {
+   "i": 13,
+   "id": "cell-013",
+   "type": "code",
+   "slide": 4,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "ALPHA, POWER = 0.05, 0.80\nMDE_REL = 0.05             # MDE: 5% от базы\nDELTA_NI = 0.003           # граница non-inferiority: 0.3 п.п.\nUSERS_PER_DAY = 2_850      # новых участников в день, обе группы (по истории)\nTICKET_BASE_PLAN = 0.04    # доля пользователей с обращением по истории\n\nbase = users[\"pre_revenue_rub_2\"].mean()\nsigma = users[\"pre_revenue_rub_2\"].std()\nrho = users[\"pre_revenue_rub_1\"].corr(users[\"pre_revenue_rub_2\"])\nprint(f\"база = {base:.0f} ₽, σ = {sigma:.0f} ₽, MDE = {MDE_REL * base:.1f} ₽, ρ = {rho:.3f}, 1 − ρ² = {1 - rho**2:.3f}\")\nprint(f\"доля обращений по истории: {TICKET_BASE_PLAN:.0%}\")",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "база = 1586 ₽, σ = 3392 ₽, MDE = 79.3 ₽, ρ = 0.744, 1 − ρ² = 0.446\nдоля обращений по истории: 4%\n"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "id": "cell-014",
+   "type": "markdown",
+   "slide": 5,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "### Задание 2. Размер выборки и длительность\n\nРеализуйте `sample_size(sigma, mde, alpha, power)` — размер **каждой** группы по формуле выше — и `duration_days(n_per_group, users_per_day)` — длительность в днях, округлённую вверх до целых недель.",
+   "outputs": []
+  },
+  {
+   "i": 15,
+   "id": "cell-015",
+   "type": "code",
+   "slide": 5,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "def sample_size(sigma: float, mde: float, alpha: float = ALPHA, power: float = POWER) -> int:\n    # ВАШ КОД\n    raise NotImplementedError\n\n\ndef duration_days(n_per_group: int, users_per_day: float = USERS_PER_DAY) -> int:\n    # ВАШ КОД\n    raise NotImplementedError",
+   "outputs": []
+  },
+  {
+   "i": 16,
+   "id": "cell-016",
+   "type": "code",
+   "slide": 5,
+   "role": "content",
+   "solution": true,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# @title Решение (нажмите, чтобы раскрыть)\ndef sample_size(sigma: float, mde: float, alpha: float = ALPHA, power: float = POWER) -> int:\n    z = stats.norm.ppf(1 - alpha / 2) + stats.norm.ppf(power)\n    return int(np.ceil(z**2 * 2 * sigma**2 / mde**2))\n\n\ndef duration_days(n_per_group: int, users_per_day: float = USERS_PER_DAY) -> int:\n    days = 2 * n_per_group / users_per_day\n    return 7 * int(np.ceil(days / 7))",
+   "outputs": []
+  },
+  {
+   "i": 17,
+   "id": "cell-017",
+   "type": "code",
+   "slide": 5,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# Проверка\nn_plain = sample_size(sigma, MDE_REL * base)\nn_cuped = sample_size(sigma * np.sqrt(1 - rho**2), MDE_REL * base)\nd_plain, d_cuped = duration_days(n_plain), duration_days(n_cuped)\nprint(f\"без CUPED: n = {n_plain:,} на группу, {2 * n_plain / USERS_PER_DAY:.1f} дня трафика -> длительность {d_plain} дн.\")\nprint(f\"с CUPED:   n = {n_cuped:,} на группу, {2 * n_cuped / USERS_PER_DAY:.1f} дня трафика -> длительность {d_cuped} дн.\")\nassert sample_size(1.0, 1.0) == 16, \"при σ = MDE нужно 16 наблюдений на группу\"\nassert duration_days(1) == 7 and duration_days(USERS_PER_DAY * 4) == 14\nassert d_plain > TEST_DAYS >= d_cuped",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "без CUPED: n = 28,733 на группу, 20.2 дня трафика -> длительность 21 дн.\nс CUPED:   n = 12,819 на группу, 9.0 дня трафика -> длительность 14 дн.\n"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "id": "cell-018",
+   "type": "markdown",
+   "slide": 5,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "Без CUPED нужно 28 733 пользователя на группу: это 20.2 дня трафика, после округления до недель — 21 дн., больше 14 дней теста. С CUPED хватает 12 819 на группу, то есть 14 дней. Поэтому CUPED входит в план до запуска, а не выбирается после. Если допущение о $\\rho$ не выполнится, фактическая мощность окажется ниже заложенных 80%.",
+   "outputs": []
+  },
+  {
+   "i": 19,
+   "id": "cell-019",
+   "type": "markdown",
+   "slide": 5,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "**Мощность non-inferiority по обращениям.** При Δ = 0 и границе δ мощность одностороннего теста — $\\Phi(\\delta / SE - z_{1-\\alpha})$, где $SE = \\sqrt{2p(1-p)/n}$ при n на группу за 14 дней.",
+   "outputs": []
+  },
+  {
+   "i": 20,
+   "id": "cell-020",
+   "type": "code",
+   "slide": 5,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "n_14 = USERS_PER_DAY * TEST_DAYS / 2\nse_ticket_plan = np.sqrt(2 * TICKET_BASE_PLAN * (1 - TICKET_BASE_PLAN) / n_14)\npower_ni = stats.norm.cdf(DELTA_NI / se_ticket_plan - stats.norm.ppf(1 - ALPHA))\nprint(f\"n на группу за 14 дней = {n_14:,.0f}, SE = {100 * se_ticket_plan:.3f} п.п., мощность NI при Δ = 0: {power_ni:.0%}\")",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "n на группу за 14 дней = 19,950, SE = 0.196 п.п., мощность NI при Δ = 0: 45%\n"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "id": "cell-021",
+   "type": "markdown",
+   "slide": 5,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "Даже если обращений не станет больше совсем, за 14 дней non-inferiority будет доказана только с вероятностью 45%. Это известно до старта: исход «NI не доказана» вероятен и сам по себе не означает вреда, но и запуска по правилу решения не даёт. Варианты — удлинить тест или заранее договориться о другой δ; менять δ после просмотра данных нельзя.",
+   "outputs": []
+  },
+  {
+   "i": 22,
+   "id": "cell-022",
+   "type": "markdown",
+   "slide": 6,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## 4. A/A\n\nПрежде чем смотреть на результат, проверяем две вещи. (а) Группы сбалансированы по выручке до теста: воздействия тогда ещё не было, и различие означало бы проблему назначения. (б) Welch-тест держит уровень на этом распределении: выручка с тяжёлым хвостом и большой долей нулей, а гарантия Welch — асимптотическая.",
+   "outputs": []
+  },
+  {
+   "i": 23,
+   "id": "cell-023",
+   "type": "code",
+   "slide": 6,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "pre_a = users.loc[users[\"group\"] == \"A\", \"revenue_pre\"]\npre_b = users.loc[users[\"group\"] == \"B\", \"revenue_pre\"]\np_balance = stats.ttest_ind(pre_b, pre_a, equal_var=False).pvalue\nprint(f\"выручка до теста: A = {pre_a.mean():.1f} ₽, B = {pre_b.mean():.1f} ₽, Welch p = {p_balance:.3f}\")",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "выручка до теста: A = 3196.4 ₽, B = 3133.3 ₽, Welch p = 0.317\n"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "id": "cell-024",
+   "type": "markdown",
+   "slide": 7,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "### Задание 3. Пересплиты pre-периода\n\nРеализуйте `aa_false_positive_rate(df, col, n_iter, alpha, seed)`: `n_iter` раз случайно поделите пользователей пополам, сравните `col` Welch-тестом и верните долю p < `alpha`. Векторизуйте: матрица случайных меток размером (пачка × n) и матричное умножение считают суммы по группам сразу для всей пачки.",
+   "outputs": []
+  },
+  {
+   "i": 25,
+   "id": "cell-025",
+   "type": "code",
+   "slide": 7,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "def aa_false_positive_rate(df: pd.DataFrame, col: str, n_iter: int = 2000,\n                           alpha: float = ALPHA, seed: int = 0) -> float:\n    # ВАШ КОД\n    raise NotImplementedError",
+   "outputs": []
+  },
+  {
+   "i": 26,
+   "id": "cell-026",
+   "type": "code",
+   "slide": 7,
+   "role": "content",
+   "solution": true,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# @title Решение (нажмите, чтобы раскрыть)\ndef aa_false_positive_rate(df: pd.DataFrame, col: str, n_iter: int = 2000,\n                           alpha: float = ALPHA, seed: int = 0) -> float:\n    rng = np.random.default_rng(seed)\n    x = df[col].to_numpy(dtype=float)\n    n = len(x)\n    hits = 0\n    for start in range(0, n_iter, 250):\n        size = min(250, n_iter - start)\n        mask = rng.random((size, n)) < 0.5\n        nb = mask.sum(axis=1)\n        na = n - nb\n        sb, sb2 = mask @ x, mask @ x**2\n        sa, sa2 = x.sum() - sb, (x**2).sum() - sb2\n        mb, ma = sb / nb, sa / na\n        vb, va = (sb2 - nb * mb**2) / (nb - 1), (sa2 - na * ma**2) / (na - 1)\n        se2 = vb / nb + va / na\n        t = (mb - ma) / np.sqrt(se2)\n        dof = se2**2 / ((vb / nb) ** 2 / (nb - 1) + (va / na) ** 2 / (na - 1))\n        hits += int((2 * stats.t.sf(np.abs(t), dof) < alpha).sum())\n    return hits / n_iter",
+   "outputs": []
+  },
+  {
+   "i": 27,
+   "id": "cell-027",
+   "type": "code",
+   "slide": 7,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# Проверка\naa_rate = aa_false_positive_rate(users, \"revenue_pre\", n_iter=2000)\nci = 1.96 * np.sqrt(ALPHA * (1 - ALPHA) / 2000)\nprint(f\"доля p < 0.05 в 2000 пересплитах: {aa_rate:.3f} (ожидаемый разброс вокруг 0.05: ±{ci:.3f})\")\nassert abs(aa_rate - ALPHA) < 0.02, \"уровень Welch на этих данных должен быть близок к 5%\"\nassert p_balance > 0.05\nrate_half = aa_false_positive_rate(users.iloc[:2000], \"revenue_pre\", n_iter=400, alpha=0.5, seed=1)\nassert abs(rate_half - 0.5) < 0.1, \"при alpha = 0.5 доля p < alpha должна быть около 0.5: функция считает, а не возвращает константу\"",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "доля p < 0.05 в 2000 пересплитах: 0.043 (ожидаемый разброс вокруг 0.05: ±0.010)\n"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "id": "cell-028",
+   "type": "markdown",
+   "slide": 7,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "Группы сбалансированы по выручке до теста: Welch p = 0.317. В 2000 пересплитах доля p < 0.05 равна 0.043 — в пределах ожидаемого разброса ±0.010 вокруг 0.05, Welch держит уровень на этих данных.\n\nЭто проверяет уровень теста на этом распределении и этом размере выборки, а не доказывает его в общем: на другой метрике, с более тяжёлым хвостом или меньшими группами, проверку надо повторить.",
+   "outputs": []
+  },
+  {
+   "i": 29,
+   "id": "b15-session-break",
+   "type": "markdown",
+   "slide": 8,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## Конец первой пары\n\nВторая пара начинается с раздела «5. SRM и поломка». Состав пар — в README занятия, раздел «Две пары».\n\nЧтобы продолжить в новой сессии (Colab сбрасывает среду между сессиями), сначала выполните все ячейки выше: выделите эту ячейку и выберите\nв Colab «Runtime → Run before» (в русском интерфейсе — меню «Среда выполнения»), в JupyterLab «Run → Run All Above Selected Cell», в VS Code «Execute Above Cells».\nЕсли выше есть ячейки «Решение», они тоже выполнятся и заменят ваши функции эталонными.",
+   "outputs": []
+  },
+  {
+   "i": 30,
+   "id": "cell-029",
+   "type": "markdown",
+   "slide": 9,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## 5. SRM и поломка\n\nSRM проверяем χ²-критерием согласия с планом 50/50 и строгим порогом 0.001, как в П2 и лекции 03: это проверка исправности, ложная тревога на ней стоит дорого.\n\nЧастая практика — анализировать только тех, кто «увидел экран», то есть пользователей с событием `exposure`. Начнём с неё.\n\n### Задание 4. SRM\n\nРеализуйте `srm_pvalue(df, group_col)`: p-value χ²-критерия согласия числа пользователей в группах A и B с ожиданием 50/50.",
+   "outputs": []
+  },
+  {
+   "i": 31,
+   "id": "cell-030",
+   "type": "code",
+   "slide": 9,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "def srm_pvalue(df: pd.DataFrame, group_col: str = \"group\") -> float:\n    # ВАШ КОД\n    raise NotImplementedError",
+   "outputs": []
+  },
+  {
+   "i": 32,
+   "id": "cell-031",
+   "type": "code",
+   "slide": 9,
+   "role": "content",
+   "solution": true,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# @title Решение (нажмите, чтобы раскрыть)\ndef srm_pvalue(df: pd.DataFrame, group_col: str = \"group\") -> float:\n    counts = df[group_col].value_counts().reindex([\"A\", \"B\"], fill_value=0).to_numpy()\n    return float(stats.chisquare(counts, [counts.sum() / 2] * 2).pvalue)",
+   "outputs": []
+  },
+  {
+   "i": 33,
+   "id": "cell-032",
+   "type": "code",
+   "slide": 9,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# Проверка\nSRM_THRESHOLD = 0.001\nexposed = users[users[\"exposed\"]]\np_srm_exp = srm_pvalue(exposed)\nprint(f\"exposure-популяция: A = {(exposed['group'] == 'A').sum():,}, B = {(exposed['group'] == 'B').sum():,}, \"\n      f\"SRM p = {p_srm_exp:.2g} (порог {SRM_THRESHOLD})\")\nassert abs(srm_pvalue(pd.DataFrame({\"group\": [\"A\", \"B\"] * 50})) - 1) < 1e-12\nassert p_srm_exp < SRM_THRESHOLD",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "exposure-популяция: A = 20,035, B = 18,152, SRM p = 5.6e-22 (порог 0.001)\n"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "id": "cell-033",
+   "type": "markdown",
+   "slide": 9,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "SRM есть. Эффекты в такой популяции не интерпретируем — ищем причину. Посмотрим, в каком сегменте (платформа × версия × день назначения) не хватает пользователей группы B среди тех, у кого записан показ.",
+   "outputs": []
+  },
+  {
+   "i": 35,
+   "id": "cell-034",
+   "type": "code",
+   "slide": 9,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": "g3",
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "def missing_share_by_segment(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Доля назначенных без exposure по группам в каждом сегменте платформа × версия.\"\"\"\n    t = (df.assign(no_exposure=~df[\"exposed\"])\n           .groupby([\"platform\", \"app_version\", \"group\"])[\"no_exposure\"].mean()\n           .unstack(\"group\"))\n    t[\"B − A\"] = t[\"B\"] - t[\"A\"]\n    return t.sort_values(\"B − A\", ascending=False)\n\n\nprint(missing_share_by_segment(users).round(3).to_string())\nseg = users[(users[\"platform\"] == \"android\") & (users[\"app_version\"] == \"5.2\")]\nby_day = seg.groupby([\"day\", \"group\"])[\"exposed\"].mean().unstack(\"group\")\nprint()\nprint(\"android 5.2, доля пользователей с exposure по дню назначения:\")\nprint(by_day.round(3).T.to_string())",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "group                   A      B  B − A\nplatform app_version                   \nandroid  5.2          0.0  0.507  0.507\n         5.1          0.0  0.000  0.000\nios      5.1          0.0  0.000  0.000\n         5.2          0.0  0.000  0.000\nweb      web          0.0  0.000  0.000\n\nandroid 5.2, доля пользователей с exposure по дню назначения:\nday     1    2    3    4    5    6    7    8    9    10   11   12   13   14\ngroup                                                                      \nA      1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0  1.0\nB      1.0  1.0  1.0  1.0  1.0  1.0  1.0  0.0  0.0  0.0  0.0  0.0  0.0  0.0\n"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "id": "cell-035",
+   "type": "code",
+   "slide": 9,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": "g3",
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "fig, ax = plt.subplots(figsize=(9, 3.8))\nax.plot(by_day.index, by_day[\"A\"], \"-o\", color=BLUE, label=\"A\")\nax.plot(by_day.index, by_day[\"B\"], \"-o\", color=RED, label=\"B\")\nax.set(xlabel=\"День назначения\", ylabel=\"Доля с exposure\", ylim=(-0.05, 1.05),\n       title=\"android 5.2: в B с дня 8 показы не логируются\")\nax.legend()\nplt.show()",
+   "outputs": [
+    {
+     "output_type": "display_data",
+     "metadata": {},
+     "data": {
+      "text/plain": "<Figure size 900x380 with 1 Axes>",
+      "image/png": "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"
+     }
+    }
+   ],
+   "figure_aspects": [
+    2.0192
+   ],
+   "figure_min_fonts": [
+    13.026
+   ],
+   "figures": {
+    "light": "figures/p7/cell-035-light.svg",
+    "dark": "figures/p7/cell-035-dark.svg"
+   }
+  },
+  {
+   "i": 37,
+   "id": "cell-036",
+   "type": "markdown",
+   "slide": 9,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "Пропуск сосредоточен в одном сегменте. У android 5.2 в группе B доля назначенных без exposure — 0.507, во всех остальных сегментах и в A — 0.0. По дням назначения картина резкая: в B у android 5.2 до дня 8 доля с показом — 1.0, с дня 8 — 0.0. Покупки и обращения этих пользователей в логах есть. Диагноз: в B на android 5.2 с дня 8 перестало логироваться событие показа. Назначение группы от логирования не зависит, поэтому в популяции по `assignments` (ITT) SRM быть не должно.",
+   "outputs": []
+  },
+  {
+   "i": 38,
+   "id": "cell-037",
+   "type": "code",
+   "slide": 9,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "p_srm_itt = srm_pvalue(users)\nprint(f\"ITT: A = {(users['group'] == 'A').sum():,}, B = {(users['group'] == 'B').sum():,}, SRM p = {p_srm_itt:.3f}\")\n\nlost = seg[(seg[\"group\"] == \"B\") & (seg[\"day\"] >= 8)]\nprint(f\"у потерянных из exposure-популяции пользователей B средняя выручка {lost['revenue'].mean():.0f} ₽ \"\n      f\"против {users['revenue'].mean():.0f} ₽ в среднем по тесту\")\nfor name, df in [(\"exposure-популяция\", exposed), (\"ITT\", users)]:\n    d = df.loc[df[\"group\"] == \"B\", \"revenue\"].mean() - df.loc[df[\"group\"] == \"A\", \"revenue\"].mean()\n    print(f\"{name}: Δ выручки = {d:.1f} ₽\")\nassert p_srm_itt > SRM_THRESHOLD",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "ITT: A = 20,035, B = 20,184, SRM p = 0.458\nу потерянных из exposure-популяции пользователей B средняя выручка 436 ₽ против 871 ₽ в среднем по тесту\nexposure-популяция: Δ выручки = 74.5 ₽\nITT: Δ выручки = 24.4 ₽\n"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "id": "cell-038",
+   "type": "markdown",
+   "slide": 9,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "В ITT-популяции SRM нет: p = 0.458. Exposure-популяция смещена: из B выпали не случайные пользователи, а назначенные поздно, у которых меньше дней в тесте и средняя выручка 436 ₽ против 871 ₽ по тесту. Без них B выглядит лучше: Δ = 74.5 ₽ против 24.4 ₽ в ITT. Дальше анализируем ITT: она оценивает эффект **назначения** новой главной, а не эффект показа, и именно назначение рандомизировано.",
+   "outputs": []
+  },
+  {
+   "i": 40,
+   "id": "cell-039",
+   "type": "markdown",
+   "slide": 10,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## 6. Анализ с CUPED\n\nОсновная метрика — выручка на пользователя за время теста в ITT-популяции. CUPED (лекция 05): $Y_{cuped} = Y - \\kappa (X - \\bar X)$, где $X$ — выручка за 28 дней до теста, $\\kappa = \\mathrm{cov}(Y, X) / \\mathrm{var}(X)$ по объединённой выборке обеих групп. Ковариата измерена до теста и от воздействия не зависит, поэтому CUPED не меняет оцениваемый Δ, а только уменьшает дисперсию оценки. Оценка $\\kappa$ и её применение на одних данных для линейного CUPED допустимы.\n\n### Задание 5. CUPED и разница средних с ДИ\n\nРеализуйте `cuped(df, group_col, value_col, covariate_col, control, treatment, conf_level)` с тем же контрактом, что в лекции 05: функция строит $Y_{cuped}$ по строкам групп `control` и `treatment`, сравнивает группы t-тестом Уэлча на $Y_{cuped}$ и возвращает `EffectResult` (класс задан в ячейке ниже). Поле `estimate` — Δ = treatment − control; интервал двусторонний, уровня `conf_level`, по t-распределению с df Уэлча; `p_value` — p-value Уэлча; в `details` — `cuped_coef` (это $\\kappa$) и `variance_reduction` (доля снижения дисперсии метрики). Такую функцию можно перенести в свой код без изменений. Реализуйте и `welch_diff(df, col, alpha)` с тем же типом результата: `EffectResult` с `method=\"welch\"`, где `estimate` — Δ = B − A, интервал двусторонний, уровня 1 − alpha, по t-распределению с df Уэлча, `p_value` — p-value Уэлча, в `details` — `df` (степени свободы Уэлча) и `mean_control` (среднее в группе A). Ею сравниваем выручку без CUPED и конверсию. Интервалы обеих функций строятся одинаково, поэтому их можно сравнивать напрямую. Группы в `welch_diff` называются \"A\" и \"B\"; переносимая версия с выбором групп — `compare_groups` из лекции 02.",
+   "outputs": []
+  },
+  {
+   "i": 41,
+   "id": "q08-effectresult",
+   "type": "code",
+   "slide": 10,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": "g4",
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# Контракт результата — тот же класс, что в лекциях 02 и 05\nfrom dataclasses import dataclass\n\n\n@dataclass(frozen=True)\nclass EffectResult:\n    \"\"\"Результат сравнения двух групп: абсолютный эффект treatment − control.\"\"\"\n\n    method: str          # 'welch' | 'z' | 'bootstrap' | 'cuped'\n    estimate: float      # treatment − control, в единицах метрики (абсолютный эффект)\n    ci_low: float\n    ci_high: float\n    conf_level: float    # например 0.95; интервал двусторонний\n    p_value: float       # двусторонний, H0: разница средних = 0\n    se: float | None     # None для bootstrap\n    n_control: int\n    n_treatment: int\n    details: dict        # методоспецифичное; для cuped: {'cuped_coef', 'variance_reduction'}",
+   "outputs": []
+  },
+  {
+   "i": 42,
+   "id": "cell-040",
+   "type": "code",
+   "slide": 10,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": "g4",
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "def cuped(df: pd.DataFrame, group_col: str, value_col: str, covariate_col: str, control, treatment, *,\n          conf_level: float = 0.95) -> EffectResult:\n    # ВАШ КОД\n    raise NotImplementedError\n\n\ndef welch_diff(df: pd.DataFrame, col: str, alpha: float = ALPHA, group_col: str = \"group\") -> EffectResult:\n    # ВАШ КОД\n    raise NotImplementedError",
+   "outputs": []
+  },
+  {
+   "i": 43,
+   "id": "cell-041",
+   "type": "code",
+   "slide": 10,
+   "role": "content",
+   "solution": true,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# @title Решение (нажмите, чтобы раскрыть)\ndef cuped(df: pd.DataFrame, group_col: str, value_col: str, covariate_col: str, control, treatment, *,\n          conf_level: float = 0.95) -> EffectResult:\n    rows = df[df[group_col].isin([control, treatment])]\n    y = rows[value_col].to_numpy(dtype=float)\n    x = rows[covariate_col].to_numpy(dtype=float)\n    is_treatment = (rows[group_col] == treatment).to_numpy()\n    x_centered = x - x.mean()\n    cuped_coef = np.sum(x_centered * (y - y.mean())) / np.sum(x_centered ** 2)\n    y_adj = y - cuped_coef * x_centered\n    c, t = y_adj[~is_treatment], y_adj[is_treatment]\n    var_c, var_t = c.var(ddof=1) / len(c), t.var(ddof=1) / len(t)\n    estimate = t.mean() - c.mean()\n    se = np.sqrt(var_c + var_t)\n    dof = (var_c + var_t) ** 2 / (var_c ** 2 / (len(c) - 1) + var_t ** 2 / (len(t) - 1))\n    q = stats.t.ppf(1 - (1 - conf_level) / 2, dof)\n    p = 2 * stats.t.sf(abs(estimate / se), dof)\n    return EffectResult(method=\"cuped\", estimate=float(estimate),\n                        ci_low=float(estimate - q * se), ci_high=float(estimate + q * se),\n                        conf_level=conf_level, p_value=float(p), se=float(se),\n                        n_control=len(c), n_treatment=len(t),\n                        details={\"cuped_coef\": float(cuped_coef),\n                                 \"variance_reduction\": float(1 - y_adj.var() / y.var())})\n\n\ndef welch_diff(df: pd.DataFrame, col: str, alpha: float = ALPHA, group_col: str = \"group\") -> EffectResult:\n    a = df.loc[df[group_col] == \"A\", col]\n    b = df.loc[df[group_col] == \"B\", col]\n    diff = b.mean() - a.mean()\n    var_a, var_b = a.var(ddof=1) / len(a), b.var(ddof=1) / len(b)\n    se = np.sqrt(var_a + var_b)\n    dof = (var_a + var_b) ** 2 / (var_a ** 2 / (len(a) - 1) + var_b ** 2 / (len(b) - 1))\n    q = stats.t.ppf(1 - alpha / 2, dof)\n    p = 2 * stats.t.sf(abs(diff / se), dof)\n    return EffectResult(method=\"welch\", estimate=float(diff), ci_low=float(diff - q * se),\n                        ci_high=float(diff + q * se), conf_level=1 - alpha, p_value=float(p),\n                        se=float(se), n_control=len(a), n_treatment=len(b),\n                        details={\"df\": float(dof), \"mean_control\": float(a.mean())})",
+   "outputs": []
+  },
+  {
+   "i": 44,
+   "id": "cell-042",
+   "type": "code",
+   "slide": 10,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# Проверка\nplain = welch_diff(users, \"revenue\")\nassert isinstance(plain, EffectResult) and plain.method == \"welch\", \"welch_diff должна вернуть EffectResult\"\nadj = cuped(users, \"group\", \"revenue\", \"revenue_pre\", control=\"A\", treatment=\"B\")\nvar_cut = adj.details[\"variance_reduction\"]\nkappa = adj.details[\"cuped_coef\"]\nrho_test = users[\"revenue\"].corr(users[\"revenue_pre\"])\nprint(f\"без CUPED: Δ = {plain.estimate:.1f} ₽, 95% ДИ [{plain.ci_low:.1f}; {plain.ci_high:.1f}], p = {plain.p_value:.3f}\")\nprint(f\"с CUPED: Δ = {adj.estimate:.1f} ₽, 95% ДИ [{adj.ci_low:.1f}; {adj.ci_high:.1f}], p = {adj.p_value:.3f}\")\nprint(f\"снижение дисперсии: {var_cut:.1%}; ρ² (ковариата, метрика теста) = {rho_test**2:.1%}; \"\n      f\"ρ² по pre-периоду из плана = {rho**2:.1%}\")\nprint(f\"относительный эффект, только точечно: без CUPED {plain.estimate / plain.details['mean_control']:.1%}, \"\n      f\"с CUPED {adj.estimate / plain.details['mean_control']:.1%}\")\nprint(f\"разница групп по выручке до теста (B − A): {pre_b.mean() - pre_a.mean():.1f} ₽, κ = {kappa:.3f}\")\ny_adj = users[\"revenue\"] - kappa * (users[\"revenue_pre\"] - users[\"revenue_pre\"].mean())\nis_b = users[\"group\"] == \"B\"\nassert isinstance(adj, EffectResult) and adj.method == \"cuped\"\nassert abs(y_adj.mean() - users[\"revenue\"].mean()) < 1e-6, \"CUPED не должен сдвигать среднее\"\nassert abs(adj.estimate - (y_adj[is_b].mean() - y_adj[~is_b].mean())) < 1e-6, \"эффект — разница средних Y_cuped\"\nassert abs(var_cut - rho_test**2) < 1e-6, \"снижение дисперсии с оптимальным κ равно ρ²\"\nassert adj.se < plain.se",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "без CUPED: Δ = 24.4 ₽, 95% ДИ [-20.6; 69.5], p = 0.288\nс CUPED: Δ = 39.4 ₽, 95% ДИ [5.1; 73.7], p = 0.025\nснижение дисперсии: 42.0%; ρ² (ковариата, метрика теста) = 42.0%; ρ² по pre-периоду из плана = 55.4%\nотносительный эффект, только точечно: без CUPED 2.8%, с CUPED 4.6%\nразница групп по выручке до теста (B − A): -63.1 ₽, κ = 0.237\n"
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "id": "cell-043",
+   "type": "markdown",
+   "slide": 10,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "Без CUPED Δ = 24.4 ₽, 95% ДИ [-20.6; 69.5], p = 0.288; с CUPED Δ = 39.4 ₽, 95% ДИ [5.1; 73.7]. Нижняя граница ДИ с CUPED больше нуля: условие правила решения по основной метрике выполнено.\n\nТочечные оценки различаются не потому, что CUPED оценивает другой эффект: оцениваемый Δ у обоих методов один. В B выручка до теста случайно ниже на 63.1 ₽, и CUPED с $\\kappa$ = 0.237 поправляет эту случайную разницу, заодно сужая ДИ. Незначимый результат без CUPED — не довод против эффекта: без CUPED тест недостаточно точен, и план это предсказывал (21 дн. без CUPED).\n\nСнижение дисперсии — 42.0%, меньше, чем $\\rho^2$ = 55.4% из плана. Допущение раздела 3 оказалось оптимистичным: у пользователей, назначенных в конце теста, окно метрики короче 14 дней, и связь с выручкой до теста слабее. Значит, фактическая мощность ниже заложенной. Относительный эффект приводим только точечно: 4.6% с CUPED (2.8% без CUPED); интервал для отношения потребовал бы дельта-метода, как в П1.",
+   "outputs": []
+  },
+  {
+   "i": 46,
+   "id": "cell-044",
+   "type": "code",
+   "slide": 10,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "conv = welch_diff(users, \"converted\")\nprint(f\"конверсия в покупку: A = {conv.details['mean_control']:.2%}, Δ = {100 * conv.estimate:.2f} п.п., \"\n      f\"95% ДИ [{100 * conv.ci_low:.2f}; {100 * conv.ci_high:.2f}] п.п.\")",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "конверсия в покупку: A = 27.04%, Δ = 0.04 п.п., 95% ДИ [-0.83; 0.91] п.п.\n"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "id": "cell-045",
+   "type": "markdown",
+   "slide": 10,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "Конверсия в покупку почти не изменилась: Δ = 0.04 п.п., 95% ДИ [-0.83; 0.91] п.п. Это вторичная метрика, на решение она не влияет. Рост выручки не обязан идти через долю покупателей: он может идти через частоту покупок и сумму.",
+   "outputs": []
+  },
+  {
+   "i": 48,
+   "id": "cell-046",
+   "type": "markdown",
+   "slide": 11,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## 7. Спорный guardrail\n\nДоля пользователей с обращением в поддержку: меньше — лучше, Δ = p_B − p_A в п.п. По плану из раздела 2 (позиция курса — [занятие 04](https://github.com/Alberelloo/Hypothesis-Testing-Course/tree/main/1.%20%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%B8%20%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2/04.%20%D0%9C%D0%BD%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5%20%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B3%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7)):\n\n* **тест на вред:** $H_0: \\Delta \\le 0$ против $H_1: \\Delta > 0$, α = 5% односторонний;\n* **non-inferiority:** $H_0: \\Delta \\ge \\delta$ против $H_1: \\Delta < \\delta$, δ = 0.3 п.п.; NI доказана, если верхняя граница двустороннего 90% ДИ меньше δ.\n\n### Задание 6. Проверка guardrail\n\nРеализуйте `guardrail_check(df, col, delta, alpha)`: верните Δ, SE, p-value одностороннего теста на вред (z-тест разности долей с раздельными дисперсиями), верхнюю границу двустороннего ДИ уровня 1 − 2·alpha и флаг «NI доказана».",
+   "outputs": []
+  },
+  {
+   "i": 49,
+   "id": "cell-047",
+   "type": "code",
+   "slide": 11,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "def guardrail_check(df: pd.DataFrame, col: str, delta: float = DELTA_NI, alpha: float = ALPHA,\n                    group_col: str = \"group\") -> dict:\n    # ВАШ КОД\n    raise NotImplementedError",
+   "outputs": []
+  },
+  {
+   "i": 50,
+   "id": "cell-048",
+   "type": "code",
+   "slide": 11,
+   "role": "content",
+   "solution": true,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# @title Решение (нажмите, чтобы раскрыть)\ndef guardrail_check(df: pd.DataFrame, col: str, delta: float = DELTA_NI, alpha: float = ALPHA,\n                    group_col: str = \"group\") -> dict:\n    a = df.loc[df[group_col] == \"A\", col]\n    b = df.loc[df[group_col] == \"B\", col]\n    pa, pb = a.mean(), b.mean()\n    diff = pb - pa\n    se = np.sqrt(pa * (1 - pa) / len(a) + pb * (1 - pb) / len(b))\n    p_harm = stats.norm.sf(diff / se)\n    upper = diff + stats.norm.ppf(1 - alpha) * se\n    return {\"p_a\": pa, \"p_b\": pb, \"diff\": diff, \"se\": se, \"p_harm\": p_harm,\n            \"upper\": upper, \"ni_proven\": bool(upper < delta)}",
+   "outputs": []
+  },
+  {
+   "i": 51,
+   "id": "cell-049",
+   "type": "code",
+   "slide": 11,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# Проверка\ng = guardrail_check(users, \"ticket\")\npower_ni_fact = stats.norm.cdf(DELTA_NI / g[\"se\"] - stats.norm.ppf(1 - ALPHA))\nprint(f\"обращения: A = {g['p_a']:.2%}, B = {g['p_b']:.2%}, Δ = {100 * g['diff']:.2f} п.п.\")\nprint(f\"тест на вред: p = {g['p_harm']:.3f}\")\nprint(f\"верхняя граница 90% ДИ = {100 * g['upper']:.2f} п.п. при δ = {100 * DELTA_NI:.1f} п.п. -> \"\n      f\"NI {'доказана' if g['ni_proven'] else 'не доказана'}\")\nprint(f\"мощность NI при Δ = 0 с фактическим SE: {power_ni_fact:.0%}\")\nassert abs(g[\"upper\"] - (g[\"diff\"] + 1.6449 * g[\"se\"])) < 1e-4\nassert g[\"p_harm\"] > ALPHA and not g[\"ni_proven\"]",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "обращения: A = 4.05%, B = 4.29%, Δ = 0.24 п.п.\nтест на вред: p = 0.117\nверхняя граница 90% ДИ = 0.57 п.п. при δ = 0.3 п.п. -> NI не доказана\nмощность NI при Δ = 0 с фактическим SE: 44%\n"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "id": "cell-050",
+   "type": "markdown",
+   "slide": 11,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "Δ = 0.24 п.п., тест на вред: p = 0.117, значимого роста обращений не найдено. Но незначимый тест на вред не доказывает отсутствие вреда (позиция курса, лекция 04). Верхняя граница 90% ДИ — 0.57 п.п., больше δ = 0.3 п.п.: рост обращений до 0.57 п.п. данными не исключён, NI не доказана. Это ожидаемо при мощности NI 44% даже при Δ = 0. По правилу решения из раздела 2 условие по guardrail не выполнено, хотя основная метрика его прошла: guardrail здесь спорный, и решение придётся аргументировать в разделе 8.",
+   "outputs": []
+  },
+  {
+   "i": 53,
+   "id": "cell-051",
+   "type": "markdown",
+   "slide": 12,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "## 8. Письменное решение",
+   "outputs": []
+  },
+  {
+   "i": 54,
+   "id": "cell-052",
+   "type": "markdown",
+   "slide": 12,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "Напишите решение для продакта (не больше 1 страницы).\n\nСтруктура: **Решение → Основание** (основная метрика, guardrail, доверие к данным) **→ Ограничения → Следующий шаг**. Перед тем как писать, прочитайте рубрику ниже: по ней работа и оценивается.",
+   "outputs": []
+  },
+  {
+   "i": 55,
+   "id": "cell-053",
+   "type": "markdown",
+   "slide": 13,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "### Рубрика\n\n| Критерий | 0 — не выполнено | 1 — частично | 2 — выполнено |\n|---|---|---|---|\n| К1. План до данных | Плана нет: гипотеза, роли метрик и правило решения не названы | Названа только часть плана или правило решения сформулировано после того, как стали видны результаты | Гипотеза, роли метрик, δ, α и правило решения названы до анализа и после не менялись |\n| К2. Доверие к данным | SRM не проверен | SRM найден, но причина не локализована или анализ остался на смещённой популяции | Очистка с обоснованием; SRM найден; поломка локализована по сегменту и дню; анализ по ITT |\n| К3. Оценка эффекта | Эффект не оценён | Только p-value или относительный эффект без ДИ, либо ДИ истолкован как вероятность параметра | Δ в ₽ с 95% ДИ; CUPED с условием «ковариата измерена до теста»; ДИ истолкован частотно |\n| К4. Guardrail | Отсутствие значимого роста guardrail принято за доказательство отсутствия вреда; NI не проверена | NI посчитана, но мощность NI не учтена или вывод подан как доказанное отсутствие вреда | NI по объявленной δ; «вред не доказан» и «отсутствие вреда больше δ доказано» разведены; названа мощность NI |\n| К5. Решение и коммуникация | Решения нет или оно противоречит правилу | Решение есть, но правило решения или ограничения не названы | Решение по заранее объявленному правилу; следующий шаг — новый тест с планом (n под мощность NI), а не продление текущего; ограничения названы; текст понятен продакту |",
+   "outputs": []
+  },
+  {
+   "i": 56,
+   "id": "cell-054",
+   "type": "markdown",
+   "slide": 13,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "**Правило зачёта.** Работа зачтена, если сумма ≥ 8 из 10 и ни по одному критерию нет 0.",
+   "outputs": []
+  },
+  {
+   "i": 57,
+   "id": "cell-055",
+   "type": "code",
+   "slide": 13,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": "show",
+   "run": "auto",
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "exec_blocked": null,
+   "interactive": false,
+   "source": "# Сводка для решения: все числа эталона берутся отсюда\nz_ni = stats.norm.ppf(1 - ALPHA) + stats.norm.ppf(POWER)\np_ticket = g[\"p_a\"]   # база обращений для нового плана — доля в контроле\nn_new = int(np.ceil(z_ni**2 * 2 * p_ticket * (1 - p_ticket) / DELTA_NI**2))\nd_new = duration_days(n_new)\n\nwindow = (TEST_DAYS - users[\"day\"] + 1).mean()          # дней в тесте с момента назначения\ncv_plan = sigma / base\ncv_test = users[\"revenue\"].std() / users[\"revenue\"].mean()\nmde_test = MDE_REL * plain.details[\"mean_control\"]                    # 5% на шкале метрики теста\npower_rev = stats.norm.cdf(mde_test / adj.se - stats.norm.ppf(1 - ALPHA / 2))\n\nprint(\"Доверие к данным\")\nprint(f\"  SRM p: exposure-популяция = {p_srm_exp:.2g}, ITT = {p_srm_itt:.3f}\")\nprint(\"Основная метрика (ITT, CUPED)\")\nprint(f\"  Δ выручки = {adj.estimate:.1f} ₽, 95% ДИ [{adj.ci_low:.1f}; {adj.ci_high:.1f}] ₽\")\nprint(\"Guardrail: обращения в поддержку\")\nprint(f\"  Δ = {100 * g['diff']:.2f} п.п., тест на вред p = {g['p_harm']:.3f}\")\nprint(f\"  верхняя граница 90% ДИ = {100 * g['upper']:.2f} п.п., δ = {100 * DELTA_NI:.1f} п.п., \"\n      f\"NI {'доказана' if g['ni_proven'] else 'не доказана'}\")\nprint(f\"  мощность NI при Δ = 0: по плану {power_ni:.0%}, по фактическому SE {power_ni_fact:.0%}\")\nprint(\"План выручки и метрика теста\")\nprint(f\"  база плана (выручка за 14 дней до теста) = {base:.0f} ₽, CV = {cv_plan:.2f}\")\nprint(f\"  метрика теста: среднее в A = {plain.details['mean_control']:.0f} ₽, CV = {cv_test:.2f}, \"\n      f\"окно в среднем {window:.1f} дня\")\nprint(f\"  5% от среднего в A = {mde_test:.0f} ₽, мощность с CUPED = {power_rev:.0%}\")\nprint(\"Новый тест: мощность NI 80% при Δ = 0\")\nn_new_str = f\"{n_new:,}\".replace(\",\", \" \")\nprint(f\"  база обращений = {p_ticket:.2%}, n на группу = {n_new_str}, \"\n      f\"{2 * n_new / USERS_PER_DAY:.1f} дня трафика -> {d_new} дн.\")",
+   "outputs": [
+    {
+     "output_type": "stream",
+     "name": "stdout",
+     "text": "Доверие к данным\n  SRM p: exposure-популяция = 5.6e-22, ITT = 0.458\nОсновная метрика (ITT, CUPED)\n  Δ выручки = 39.4 ₽, 95% ДИ [5.1; 73.7] ₽\nGuardrail: обращения в поддержку\n  Δ = 0.24 п.п., тест на вред p = 0.117\n  верхняя граница 90% ДИ = 0.57 п.п., δ = 0.3 п.п., NI не доказана\n  мощность NI при Δ = 0: по плану 45%, по фактическому SE 44%\nПлан выручки и метрика теста\n  база плана (выручка за 14 дней до теста) = 1586 ₽, CV = 2.14\n  метрика теста: среднее в A = 859 ₽, CV = 2.65, окно в среднем 7.5 дня\n  5% от среднего в A = 43 ₽, мощность с CUPED = 69%\nНовый тест: мощность NI 80% при Δ = 0\n  база обращений = 4.05%, n на группу = 53 364, 37.4 дня трафика -> 42 дн.\n"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "id": "cell-056",
+   "type": "markdown",
+   "slide": 13,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "<details>\n<summary>Эталон решения (раскройте после своей попытки)</summary>\n\n**Решение.** Не катим новую главную по этому тесту. Правило объявлено в плане до анализа (раздел 2): катим, если нижняя граница 95% ДИ выручки больше нуля **и** non-inferiority по обращениям доказана. Первое условие выполнено, второе нет.\n\n**Основание.**\n- *Доверие к данным.* Среди «увидевших экран» SRM: p = 5.6e-22. Причина: в группе B на android 5.2 с дня 8 не логируется показ. Назначение от логирования не зависит, поэтому анализируем всех назначенных (ITT): SRM p = 0.458.\n- *Основная метрика.* Выручка на пользователя с CUPED (ковариата — выручка до назначения): Δ = 39.4 ₽, 95% ДИ [5.1; 73.7] ₽. Такая процедура накрывает истинный Δ в 95% повторений теста.\n- *Guardrail.* Обращений больше на 0.24 п.п., тест на вред: p = 0.117. Вред не доказан, но незначимый тест на вред не доказывает отсутствие вреда. Верхняя граница 90% ДИ 0.57 п.п. больше δ = 0.3 п.п.: NI не доказана. Мощность NI при Δ = 0 по плану — 45%.\n\n**Ограничения.** Данные синтетические. ITT оценивает эффект назначения новой главной, а не показа. План длительности считался по выручке за 14 дней до теста (база 1586 ₽, CV 2.14), а у метрики теста окно в среднем 7.5 дня и разброс выше (CV 2.65): мощность найти 5% от среднего в A (43 ₽) с CUPED — 69%, а не 80%.\n\n**Следующий шаг.** Исправить логирование показа и запустить новый тест с планом под мощность NI 80%: при Δ = 0 и базе обращений 4.05% — 53 364 пользователя на группу, 42 дн.; если истинный Δ > 0, нужно больше. Продлевать текущий тест до этого n нельзя: это подглядывание, оно ломает уровень теста фиксированного горизонта ([занятие 09](https://github.com/Alberelloo/Hypothesis-Testing-Course/tree/main/1.%20%D0%94%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%20%D0%B8%20%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2/09.%20%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D1%82%D0%B5%D1%81%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5)).\n\n</details>",
+   "outputs": []
+  },
+  {
+   "i": 59,
+   "id": "cell-057",
+   "type": "markdown",
+   "slide": 14,
+   "role": "content",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "source": "### Как эталон набирает 10 из 10\n\n- **К1:** «Правило объявлено в плане до анализа (раздел 2)» — решение выводится из правила, а не подбирается под результат.\n- **К2:** абзац «Доверие к данным» — SRM, сегмент android 5.2 и день 8, переход на ITT; очистка обоснована в разделе 1.\n- **К3:** абзац «Основная метрика» — Δ в ₽ с 95% ДИ, ковариата CUPED измерена до назначения, ДИ истолкован через повторения теста.\n- **К4:** абзац «Guardrail» — NI по δ = 0.3 п.п., «вред не доказан» отделён от «NI не доказана», названа мощность NI.\n- **К5:** «Решение» и «Следующий шаг» — решение по правилу, новый тест с n под мощность NI вместо продления, ограничения названы отдельным абзацем.",
+   "outputs": []
+  }
+ ],
+ "slides": [
+  {
+   "n": 0,
+   "kind": "slide",
+   "parent": null,
+   "title": "П7. Финальный кейс",
+   "cells": [
+    0
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 1,
+   "kind": "slide",
+   "parent": null,
+   "title": "Подготовка",
+   "cells": [
+    1,
+    2,
+    3
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 2,
+   "kind": "slide",
+   "parent": null,
+   "title": "1. Грязные логи",
+   "cells": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 3,
+   "kind": "slide",
+   "parent": null,
+   "title": "2. Гипотеза и роли метрик",
+   "cells": [
+    11
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 4,
+   "kind": "slide",
+   "parent": null,
+   "title": "3. MDE и длительность",
+   "cells": [
+    12,
+    13
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 5,
+   "kind": "slide",
+   "parent": null,
+   "title": "Задание 2. Размер выборки и длительность",
+   "cells": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 6,
+   "kind": "slide",
+   "parent": null,
+   "title": "4. A/A",
+   "cells": [
+    22,
+    23
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 7,
+   "kind": "slide",
+   "parent": null,
+   "title": "Задание 3. Пересплиты pre-периода",
+   "cells": [
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 8,
+   "kind": "slide",
+   "parent": null,
+   "title": "Конец первой пары",
+   "cells": [
+    29
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 9,
+   "kind": "slide",
+   "parent": null,
+   "title": "5. SRM и поломка",
+   "cells": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 10,
+   "kind": "slide",
+   "parent": null,
+   "title": "6. Анализ с CUPED",
+   "cells": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 11,
+   "kind": "slide",
+   "parent": null,
+   "title": "7. Спорный guardrail",
+   "cells": [
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 12,
+   "kind": "slide",
+   "parent": null,
+   "title": "8. Письменное решение",
+   "cells": [
+    53,
+    54
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 13,
+   "kind": "slide",
+   "parent": null,
+   "title": "Рубрика",
+   "cells": [
+    55,
+    56,
+    57,
+    58
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  },
+  {
+   "n": 14,
+   "kind": "slide",
+   "parent": null,
+   "title": "Как эталон набирает 10 из 10",
+   "cells": [
+    59
+   ],
+   "fragments": 0,
+   "notes": [],
+   "interactive": false
+  }
+ ],
+ "groups": [
+  {
+   "id": "g1",
+   "kind": "code",
+   "cells": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "g2",
+   "kind": "code",
+   "cells": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "g3",
+   "kind": "code",
+   "cells": [
+    35,
+    36
+   ]
+  },
+  {
+   "id": "g4",
+   "kind": "functions",
+   "cells": [
+    41,
+    42
+   ]
+  }
+ ],
+ "deck": {
+  "split": "auto",
+  "draft": true,
+  "slides": [
+   {
+    "n": 0,
+    "layout": "title",
+    "cells": [
+     0
+    ],
+    "title": "П7. Финальный кейс",
+    "section": "П7. Финальный кейс",
+    "figures": 0,
+    "text_chars": 1691,
+    "fragments": 0
+   },
+   {
+    "n": 1,
+    "layout": "title",
+    "cells": [
+     1,
+     2,
+     3
+    ],
+    "title": "Подготовка",
+    "section": "Подготовка",
+    "figures": 0,
+    "text_chars": 10,
+    "fragments": 0
+   },
+   {
+    "n": 2,
+    "layout": "text",
+    "cells": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "title": "1. Грязные логи",
+    "section": "1. Грязные логи",
+    "figures": 0,
+    "text_chars": 1348,
+    "fragments": 0
+   },
+   {
+    "n": 3,
+    "layout": "title",
+    "cells": [
+     11
+    ],
+    "title": "2. Гипотеза и роли метрик",
+    "section": "2. Гипотеза и роли метрик",
+    "figures": 0,
+    "text_chars": 1501,
+    "fragments": 0
+   },
+   {
+    "n": 4,
+    "layout": "title",
+    "cells": [
+     12,
+     13
+    ],
+    "title": "3. MDE и длительность",
+    "section": "3. MDE и длительность",
+    "figures": 0,
+    "text_chars": 738,
+    "fragments": 0
+   },
+   {
+    "n": 5,
+    "layout": "text",
+    "cells": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "title": "Задание 2. Размер выборки и длительность",
+    "section": "3. MDE и длительность",
+    "figures": 0,
+    "text_chars": 1022,
+    "fragments": 0
+   },
+   {
+    "n": 6,
+    "layout": "title",
+    "cells": [
+     22,
+     23
+    ],
+    "title": "4. A/A",
+    "section": "4. A/A",
+    "figures": 0,
+    "text_chars": 320,
+    "fragments": 0
+   },
+   {
+    "n": 7,
+    "layout": "text",
+    "cells": [
+     24,
+     25,
+     26,
+     27,
+     28
+    ],
+    "title": "Задание 3. Пересплиты pre-периода",
+    "section": "4. A/A",
+    "figures": 0,
+    "text_chars": 713,
+    "fragments": 0
+   },
+   {
+    "n": 8,
+    "layout": "title",
+    "cells": [
+     29
+    ],
+    "title": "Конец первой пары",
+    "section": "Конец первой пары",
+    "figures": 0,
+    "text_chars": 511,
+    "fragments": 0
+   },
+   {
+    "n": 9,
+    "layout": "text",
+    "cells": [
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39
+    ],
+    "title": "5. SRM и поломка",
+    "section": "5. SRM и поломка",
+    "figures": 1,
+    "text_chars": 1498,
+    "fragments": 0
+   },
+   {
+    "n": 10,
+    "layout": "text",
+    "cells": [
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47
+    ],
+    "title": "6. Анализ с CUPED",
+    "section": "6. Анализ с CUPED",
+    "figures": 0,
+    "text_chars": 2674,
+    "fragments": 0
+   },
+   {
+    "n": 11,
+    "layout": "text",
+    "cells": [
+     48,
+     49,
+     50,
+     51,
+     52
+    ],
+    "title": "7. Спорный guardrail",
+    "section": "7. Спорный guardrail",
+    "figures": 0,
+    "text_chars": 1067,
+    "fragments": 0
+   },
+   {
+    "n": 12,
+    "layout": "text",
+    "cells": [
+     53,
+     54
+    ],
+    "title": "8. Письменное решение",
+    "section": "8. Письменное решение",
+    "figures": 0,
+    "text_chars": 260,
+    "fragments": 0
+   },
+   {
+    "n": 13,
+    "layout": "text",
+    "cells": [
+     55,
+     56,
+     57,
+     58
+    ],
+    "title": "Рубрика",
+    "section": "8. Письменное решение",
+    "figures": 0,
+    "text_chars": 3079,
+    "fragments": 0
+   },
+   {
+    "n": 14,
+    "layout": "title",
+    "cells": [
+     59
+    ],
+    "title": "Как эталон набирает 10 из 10",
+    "section": "8. Письменное решение",
+    "figures": 0,
+    "text_chars": 649,
+    "fragments": 0
+   }
+  ]
+ },
+ "asset_base": "notebooks/p7/"
+}
