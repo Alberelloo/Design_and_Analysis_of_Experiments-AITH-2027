@@ -4353,8 +4353,44 @@ print(f"Разброс {sd_plan:.2%}, MDE {Z_SUM * sd_plan:.2%}, A/A {power_a:.3
     <span class="n">store_sd</span><span class="p">[</span><span class="n">post</span><span class="p">]</span> <span class="o">=</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
 <span class="n">store_sd</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">store_sd</span><span class="p">)</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_rgb</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_wcag_contrast</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Отношение контраста WCAG 2.x для двух цветов (0…1 по каналам sRGB)."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">lum</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">/</span> <span class="mf">12.92</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;=</span> <span class="mf">0.03928</span> <span class="k">else</span> <span class="p">((</span><span class="n">v</span> <span class="o">+</span> <span class="mf">0.055</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1.055</span><span class="p">)</span> <span class="o">**</span> <span class="mf">2.4</span>
+        <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b_</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mf">0.2126</span> <span class="o">*</span> <span class="n">r</span> <span class="o">+</span> <span class="mf">0.7152</span> <span class="o">*</span> <span class="n">g</span> <span class="o">+</span> <span class="mf">0.0722</span> <span class="o">*</span> <span class="n">b_</span>
+    <span class="n">la</span><span class="p">,</span> <span class="n">lb</span> <span class="o">=</span> <span class="n">lum</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">lum</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">la</span><span class="p">,</span> <span class="n">lb</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">la</span><span class="p">,</span> <span class="n">lb</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cell_ink</span><span class="p">(</span><span class="n">bg</span><span class="p">,</span> <span class="n">dark</span><span class="o">=</span><span class="s1">'#1a1a1a'</span><span class="p">,</span> <span class="n">light</span><span class="o">=</span><span class="s1">'#ffffff'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Чернила для подписи на плашке: из {dark, light} — с большим контрастом к фону (WCAG)."""</span>
+    <span class="k">return</span> <span class="n">dark</span> <span class="k">if</span> <span class="n">_wcag_contrast</span><span class="p">(</span><span class="n">to_rgb</span><span class="p">(</span><span class="n">dark</span><span class="p">),</span> <span class="n">bg</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">_wcag_contrast</span><span class="p">(</span><span class="n">to_rgb</span><span class="p">(</span><span class="n">light</span><span class="p">),</span> <span class="n">bg</span><span class="p">)</span> <span class="k">else</span> <span class="n">light</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_annot_ink</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">mesh</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Чернила аннотаций heatmap по WCAG-контрасту с фоном своей ячейки (фон — facecolors mesh)."""</span>
+    <span class="n">mesh</span><span class="o">.</span><span class="n">update_scalarmappable</span><span class="p">()</span>
+    <span class="n">faces</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_facecolors</span><span class="p">()</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">get_array</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">arr</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">w</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]):</span>
+                <span class="k">continue</span>
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">texts</span><span class="p">:</span>
+                <span class="n">tx</span><span class="p">,</span> <span class="n">ty</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tx</span> <span class="o">-</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-6</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ty</span> <span class="o">-</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+                    <span class="n">t</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">_cell_ink</span><span class="p">(</span><span class="n">faces</span><span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">w</span> <span class="o">+</span> <span class="n">j</span><span class="p">][:</span><span class="mi">3</span><span class="p">]))</span>
+                    <span class="k">break</span>
+
+
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
 <span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">mde</span><span class="p">,</span> <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">".1f"</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"Blues"</span><span class="p">,</span> <span class="n">cbar_kws</span><span class="o">=</span><span class="p">{</span><span class="s2">"label"</span><span class="p">:</span> <span class="s2">"MDE, %"</span><span class="p">},</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">_annot_ink</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">collections</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"MDE зависит от числа магазинов, а не от длительности"</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">store_sd</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">store_sd</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="s2">"-o"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">BLUE</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">store_sd</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">1.15</span><span class="p">)</span>
@@ -4377,8 +4413,44 @@ for post in range(1, 13):
     store_sd[post] = 100 * np.mean(values)
 store_sd = pd.Series(store_sd)
 
+from matplotlib.colors import to_rgb
+
+
+def _wcag_contrast(a, b):
+    """Отношение контраста WCAG 2.x для двух цветов (0…1 по каналам sRGB)."""
+    def lum(c):
+        f = lambda v: v / 12.92 if v &lt;= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+        r, g, b_ = (f(v) for v in c)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b_
+    la, lb = lum(a), lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def _cell_ink(bg, dark='#1a1a1a', light='#ffffff'):
+    """Чернила для подписи на плашке: из {dark, light} — с большим контрастом к фону (WCAG)."""
+    return dark if _wcag_contrast(to_rgb(dark), bg) &gt;= _wcag_contrast(to_rgb(light), bg) else light
+
+
+def _annot_ink(ax, mesh):
+    """Чернила аннотаций heatmap по WCAG-контрасту с фоном своей ячейки (фон — facecolors mesh)."""
+    mesh.update_scalarmappable()
+    faces = mesh.get_facecolors()
+    arr = np.ma.filled(np.ma.asarray(mesh.get_array(), dtype=float), np.nan)
+    h, w = arr.shape
+    for i in range(h):
+        for j in range(w):
+            if np.isnan(arr[i, j]):
+                continue
+            for t in ax.texts:
+                tx, ty = t.get_position()
+                if abs(tx - (j + 0.5)) &lt; 1e-6 and abs(ty - (i + 0.5)) &lt; 1e-6:
+                    t.set_color(_cell_ink(faces[i * w + j][:3]))
+                    break
+
+
 fig, axes = plt.subplots(1, 2, figsize=(14, 4.5))
 sns.heatmap(mde, annot=True, fmt=".1f", cmap="Blues", cbar_kws={"label": "MDE, %"}, ax=axes[0])
+_annot_ink(axes[0], axes[0].collections[0])
 axes[0].set_title("MDE зависит от числа магазинов, а не от длительности")
 axes[1].plot(store_sd.index, store_sd.values, "-o", color=BLUE)
 axes[1].set_ylim(0, store_sd.max() * 1.15)

@@ -2772,8 +2772,41 @@ plt.show()</div>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell007">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>До пользователя:</strong> конфигурация теста (соль, доли, таргетинг, метрики) → назначение <code>hash(id, соль)</code> → вариант продукта → логи экспозиции и событий.</li>
+<li><strong>После пользователя:</strong> хранилище → расчёт метрик по единице анализа → статистика → отчёт и решение.</li>
+<li>Между шагами — проверки: SRM, ортогональность, A/A, защитные метрики.</li>
+<li>Ошибка на любом шаге превращается в ложный эффект, поэтому аналитику важно знать, откуда рождаются данные.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Три решения, которые влияют на анализ</strong></p>
+<ul>
+<li><strong>Вычислять группу или хранить:</strong> хеш от <code>id</code> и эксперимента не хранит назначение; в Delivery Club около 30% пользователей Firebase меняли группу.</li>
+<li><strong>Где логировать участие:</strong> пользователь — участник, только когда дошёл до места изменения; условие должно одинаково работать в обоих вариантах.</li>
+<li><strong>Своя платформа или готовая:</strong> статистика одна и та же, поэтому проверки нужны и там, и там.</li>
+<li>Своя платформа оправдана большим трафиком, особыми единицами рандомизации и строгими требованиями к данным.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell007">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell009">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2868,7 +2901,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell010">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2930,7 +2963,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell009">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell011">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2949,8 +2982,42 @@ plt.show()</div>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Хеш: детерминированность, перемешивание, равномерность</strong></p>
+<ul>
+<li><strong>Детерминированность:</strong> одна строка всегда даёт одно число — группу не надо хранить, её вычисляют заново где угодно.</li>
+<li><strong>Перемешивание:</strong> соседние <code>id</code> дают непохожие числа, порядок регистрации и шард перестают влиять на группу.</li>
+<li><strong>Равномерность:</strong> остаток от деления на 100 или 1000 даёт бакет; доля теста — набор бакетов.</li>
+<li><strong>Соль</strong> приписывают к <code>id</code> перед хешированием: смена даже одного символа полностью меняет число, и у каждого эксперимента своё независимое разбиение.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell013">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Зачем тесту своя соль</strong></p>
+<ul>
+<li>Без соли следующий A/A наследует эффект прошлого теста: разница 0.06064 при p-value 0, с собственной солью — 0.006674 при p-value 0.3059.</li>
+<li>Группы двух экспериментов с разными солями совпадают у 50.1% пользователей — как при независимости.</li>
+<li>Для деления потока нужен <strong>двойной посол</strong>: одна соль выбирает эксперимент, другая — вариант внутри него.</li>
+<li>С одной солью на всё весь <code>exp_1</code> оказывается в тесте, а <code>exp_2</code> — в контроле; с двойным послом доли теста 0.5002 и 0.4985.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell010">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell014">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3091,7 +3158,7 @@ pd.DataFrame(rows).T</div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell011">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell015">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3166,7 +3233,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3191,7 +3258,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell013">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell017">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3354,7 +3421,7 @@ bucket_steps([1000123, 1000124, 1000125, 1000126], '')</div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell014">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell018">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3422,7 +3489,7 @@ print(f'chi2 p-value равномерности: {stats.chisquare(counts_by_buck
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell015">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3436,7 +3503,7 @@ print(f'chi2 p-value равномерности: {stats.chisquare(counts_by_buck
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell016">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell020">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3574,7 +3641,7 @@ pd.DataFrame({'Пользователь': sample_ids, 'Бакет exp_1': first_
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell017">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell021">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3586,7 +3653,7 @@ pd.DataFrame({'Пользователь': sample_ids, 'Бакет exp_1': first_
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell018">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell022">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3685,7 +3752,7 @@ pd.DataFrame(rows).T</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3698,7 +3765,7 @@ pd.DataFrame(rows).T</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell020">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3786,7 +3853,7 @@ pd.DataFrame({
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell021">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell025">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3797,8 +3864,41 @@ pd.DataFrame({
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell026">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>Хеш проверяют <strong>вместе с правилом и форматом id</strong>: на 50 тысячах последовательных id и пяти парах солей.</li>
+<li><strong>MD5 и xxHash</strong> работают при обоих правилах; <strong>CRC32 и Java <code>hashCode</code> при <code>% 2</code></strong> дают полную связь: соль не работает.</li>
+<li>При <code>% 100</code> CRC32 уже чист, а Java <code>hashCode</code> остаётся связанным: оценивать надо сочетание хеша, правила и формата id.</li>
+<li><strong>SRM этого не видит:</strong> доли групп идеальные, хотя тесты идут на одних и тех же людях.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell027">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Хеш проверяют вместе с правилом</strong></p>
+<ul>
+<li><strong>Много A/A с разными солями:</strong> у MD5 p-value равномерны, значимых 5.8%.</li>
+<li>У Java <code>hashCode</code> — 15.6% ложных срабатываний, хотя разброс доли группы меньше ожидаемого: 0.00198 против 0.007071.</li>
+<li>Подозрительно ровные группы — такой же сигнал поломки, как и перекошенные.</li>
+<li>Скорость вторична: хеш должен одинаково считаться там, где группу назначают, и там, где её пересчитывают аналитики.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell022">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell028">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3995,7 +4095,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell029">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4015,7 +4115,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell024">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell030">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4148,7 +4248,7 @@ pd.DataFrame(summary).T</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell025">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4160,7 +4260,7 @@ pd.DataFrame(summary).T</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell026">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell032">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4177,8 +4277,42 @@ pd.DataFrame(summary).T</div>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Цена изоляции: MDE растёт как корень из числа тестов</strong></p>
+<ul>
+<li>2 млн пользователей, конверсия 10%: при изоляции 60 тестов делят трафик, и MDE вырастает с 0.12 до 0.92 п.п. — почти в 8 раз.</li>
+<li>20 слоёв возвращают чувствительность: те же 60 тестов дают 0.21 п.п.; полное пересечение — 0.12.</li>
+<li>Формула простая: MDE растёт как <span class="arithmatex">\(\sqrt{k}\)</span>, где <span class="arithmatex">\(k\)</span> — число тестов, делящих трафик внутри слоя.</li>
+<li>Цена слоёв и пересечения — возможное влияние тестов друг на друга.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell034">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Остаточный эффект прошлого теста</strong></p>
+<ul>
+<li>Если следующий тест получает те же бакеты, эффект прошлого попадает в A/A: доля ложных срабатываний сразу 1, через 15 дней 0.901, через 30 — 0.2, через 60 — 0.052.</li>
+<li>Новая соль убирает проблему полностью: 0.05 во всех точках.</li>
+<li>Параметры расчёта условные: след 0.03 стандартного отклонения, затухание 14 дней, группа 200 тысяч. Важна форма кривой.</li>
+<li>Spotify: в 2020 году «соляная машина» перемешивала освободившихся пользователей, в 2021 — один миллион постоянных бакетов и одна соль.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell027">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell035">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4267,7 +4401,7 @@ plt.show()</div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell028">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell036">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4398,7 +4532,7 @@ table.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell029">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell037">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4412,7 +4546,7 @@ table.round(3)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell030">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell038">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4538,7 +4672,7 @@ reuse.loc[[0, 15, 30, 60]].round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell039">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4549,7 +4683,7 @@ reuse.loc[[0, 15, 30, 60]].round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell032">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell040">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4566,8 +4700,145 @@ reuse.loc[[0, 15, 30, 60]].round(3)</div>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell041">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Матрица пересечения 2×2: φ и ловушка бакетов</strong></p>
+<ul>
+<li>При независимости и сплите 50/50 в каждой клетке 25%.</li>
+<li><strong>Разные соли MD5:</strong> <span class="arithmatex">\(\phi \approx 0\)</span>; <strong>одна соль:</strong> диагональ, <span class="arithmatex">\(\phi = 1\)</span>; <strong>Java <code>hashCode</code>:</strong> <span class="arithmatex">\(\phi = 0.48\)</span> при нормальных долях групп.</li>
+<li><strong>Одна соль, бакеты 0–49 и 25–74:</strong> в клетках по 25% и χ² молчит (<span class="arithmatex">\(p = 0.13\)</span>), но разбиение не случайно.</li>
+<li>Проверка видит только матрицу 2×2: фиксированные бакеты она не заменяет разными солями.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell042">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Неортогональность загрязняет главный эффект</strong></p>
+<ul>
+<li>Тест A ничего не делает, тест B даёт +0.20, взаимодействия нет; при Java <code>hashCode</code> наивный эффект A равен −0.0928 при p-value много меньше 0.001.</li>
+<li>Это эффект B, протёкший через связь групп; SRM при этом чистый, и команда A увидит значимый вред.</li>
+<li>Ложного взаимодействия нет: <span class="arithmatex">\(p = 0.72\)</span>; на 200 солях ложный эффект A у Java появляется в 0.98 случаев, а ложное взаимодействие 0.055 — не чаще MD5 (0.07).</li>
+<li>Опасность неортогональности в этой модели — загрязнение главного эффекта, а не ложная неаддитивность; в других моделях проверяйте свой случай.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell043">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Аддитивность</strong></p>
+<ul>
+<li>Ортогональные тесты дают четыре группы; при аддитивности эффект A одинаков в обеих группах B, а клетка «оба» равна сумме эффектов.</li>
+<li><span class="arithmatex">\(\Delta = (\bar{Y}_{11} - \bar{Y}_{01}) - (\bar{Y}_{10} - \bar{Y}_{00})\)</span>, <span class="arithmatex">\(SE(\Delta) = \sqrt{\sum_{i,j} \sigma^2_{ij} / n_{ij}}\)</span>; то же даёт коэффициент <code>a:b</code> в регрессии <code>y ~ a * b</code>.</li>
+<li>Смоделируем: каждый тест даёт +0.05, вместе они мешают друг другу на −0.08; оценка <span class="arithmatex">\(\Delta = -0.0922\)</span>, ошибка 0.0129, <span class="arithmatex">\(z = -7.17\)</span>.</li>
+<li>Microsoft использует χ²-тест разницы двух эффектов — по смыслу это та же проверка.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell044">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Взаимодействие требует в 4 раза больше данных</strong></p>
+<ul>
+<li><span class="arithmatex">\(SE(\Delta)\)</span> вдвое больше ошибки главного эффекта: четыре группы вчетверо меньше; чтобы найти взаимодействие того же размера, нужно в 4 раза больше данных.</li>
+<li>При 1.6 млн пользователей главный эффект 0.2 п.п. находится почти всегда, а взаимодействие того же размера — в 56% случаев; для 99% нужно 6.4 млн.</li>
+<li>Тест, не нашедший взаимодействия, не доказывает аддитивность: у него может просто не быть мощности.</li>
+<li>Аддитивность зависит от шкалы: оба теста +10% дают <span class="arithmatex">\(\Delta = +0.10\)</span> п.п. в абсолютной шкале и 0 в логарифмах.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell045">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Проверять все пары?</strong></p>
+<ul>
+<li>Шесть чистых тестов: настоящий конфликт −0.10 виден сразу (<span class="arithmatex">\(z = -7.8\)</span>), слабое взаимодействие +0.04 — тоже (<span class="arithmatex">\(z = 4.7\)</span>).</li>
+<li>Но пары без взаимодействия т3–т4 (<span class="arithmatex">\(z = -2.4\)</span>) и т1–т5 (<span class="arithmatex">\(z = 2.1\)</span>) прошли порог 1.96: в 13 чистых клетках это ожидаемо.</li>
+<li>С поправкой на 15 пар порог примерно 2.9 — ложные сигналы уходят.</li>
+<li>Масштаб: 30 тестов, 4 метрики, 20 настоящих взаимодействий — 1740 проверок. Без поправок: 17 настоящих и 86.2 ложных; Бонферрони оставляет 0.5 из 10 умеренных при 0 ложных; Бенджамини–Хохберг — 1.4 из 10 и 0.6 ложных.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell046">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Что показали реальные данные</strong></p>
+<ul>
+<li>Microsoft: четыре продукта, по одному дню, сотни тестов и миллионы пользователей; на трёх аномально малых p-value нет, на четвёртом взаимодействие в 0.002% комбинаций — примерно 1 из 50 000.</li>
+<li>Значимые эффекты ни разу не имели противоположных знаков; оговорки: один день, ограниченная мощность, результат не обязан повторяться.</li>
+<li>0.002% — доля обнаружений, а не распространённость: слабые взаимодействия проверка пропускает.</li>
+<li>Настоящие взаимодействия бывают: два теста темы письма в LinkedIn конкурировали за одно открытое письмо; красный текст на красном фоне. Обычно они на одном экране, у одной команды, в одном сценарии.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell047">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Что значит взаимодействие для решения</strong></p>
+<ul>
+<li>Эффект A в пересечении зависит от доли пользователей с включённым B: <span class="arithmatex">\(\text{эффект A} = \tau_A + s \cdot \Delta\)</span>, где <span class="arithmatex">\(s\)</span> — доля включённого B.</li>
+<li>Слабое взаимодействие <span class="arithmatex">\(\Delta = -0.1\)</span>: A в пересечении с 50% B даёт 0.15, после раскатки B — 0.1; решение не меняется.</li>
+<li>Конфликт <span class="arithmatex">\(\Delta = -0.5\)</span>: A в пересечении −0.05, после раскатки B −0.3, оба вместе −0.1 — знак меняется.</li>
+<li>Изоляция не спасает: обе команды увидят +0.20 и раскатят изменения, а взаимодействие проявится уже после решения.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell048">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Изолировать или пересекать</strong></p>
+<ul>
+<li>Собственный расчёт: 20 идей за период на 2 млн пользователей; модель упрощённая.</li>
+<li>Если знаки разные, пересечение выигрывает всегда: без взаимодействий прирост 3.3% от σ метрики против 0.8% — разница в 4.5 раза из-за потери мощности изоляции.</li>
+<li>Если все взаимодействия вредные, изоляция догоняет только при 10–20% вредных пар; порог зависит от условий: от 5% при большом трафике до 50% при 5 тестах.</li>
+<li>Долю вредных пар в модели нельзя сравнивать с 0.002% Microsoft: это доля обнаружений за один день.</li>
+<li>По умолчанию тесты пересекаем, изолируем только пары с ожидаемым заранее конфликтом — так делают Microsoft, LinkedIn и Statsig.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell033">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell049">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4699,7 +4970,7 @@ pd.DataFrame(rows).T</div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell034">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell050">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4768,7 +5039,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell035">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell051">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4786,7 +5057,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell036">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4876,7 +5147,7 @@ print(f'Пар: {n_pairs}, сигнал с поправкой Бонферрон
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell037">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell053">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4889,7 +5160,7 @@ print(f'Пар: {n_pairs}, сигнал с поправкой Бонферрон
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell038">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell054">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5009,7 +5280,7 @@ pd.DataFrame(rows).T</div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell039">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell055">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5130,7 +5401,7 @@ pd.DataFrame({'MD5': many_salts(md5_int), 'Java hashCode': many_salts(java_hash)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell040">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell056">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5151,7 +5422,7 @@ SE(\Delta) = \sqrt{\sum_{i,j} \frac{\sigma^2_{ij}}{n_{ij}}}
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell041">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell057">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5228,7 +5499,7 @@ plt.show()</div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell042">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell058">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5301,7 +5572,7 @@ plt.show()</div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell043">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell059">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5464,7 +5735,7 @@ needed.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell044">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell060">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5480,7 +5751,7 @@ needed.round(3)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell045">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell061">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5570,7 +5841,7 @@ cells.round(4)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell046">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell062">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5583,7 +5854,7 @@ cells.round(4)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell047">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell063">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5656,7 +5927,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell048">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell064">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5669,7 +5940,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell049">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell065">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5831,7 +6102,7 @@ pair_table.round(1)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell050">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell066">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5850,7 +6121,7 @@ pair_table.round(1)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell051">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell067">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5963,7 +6234,7 @@ scenarios.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell052">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell068">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5977,7 +6248,7 @@ scenarios.round(3)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell053">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell069">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6200,7 +6471,7 @@ pd.concat(outcomes, names=['Знак', 'Доля пар']).round(2)</div>
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell054">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell070">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6313,7 +6584,7 @@ pd.Series({name: crossover(**params) for name, params in settings.items()}, name
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell055">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell071">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6359,7 +6630,7 @@ pd.Series({name: crossover(**params) for name, params in settings.items()}, name
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell056">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell072">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6373,7 +6644,7 @@ pd.Series({name: crossover(**params) for name, params in settings.items()}, name
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell057">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell073">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6416,8 +6687,26 @@ pd.Series({name: crossover(**params) for name, params in settings.items()}, name
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell074">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>SRM слеп к малым потерям</strong></p>
+<ul>
+<li>1 млн пользователей, истинный эффект +2%, 60% самых активных пользователей теста приняты за ботов — это 0.3% группы.</li>
+<li>Вывод меняет знак: с ошибкой фильтра −3.3%, без ошибки +1.5%; общий SRM молчит (<span class="arithmatex">\(p = 0.65\)</span>), а SRM по сегменту активных огромен.</li>
+<li>Порог 0.001 замечает потерю 0.3% группы на 1 млн лишь в 3.7% случаев.</li>
+<li>При 1000 тестах в год порог 0.05 дал бы 50 ложных тревог, 0.001 — 1, 0.0005 — 0.5; Microsoft берёт 0.0005 как практику платформы.</li>
+<li>Сегменты должны быть заданы данными до начала теста, иначе отбор сам создаст перекос.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell058">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell075">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6639,7 +6928,7 @@ before</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell059">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell076">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6655,7 +6944,7 @@ before</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell060">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell077">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6738,7 +7027,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell061">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell078">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6796,7 +7085,24 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell062">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell079">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Культура и процесс</strong></p>
+<ul>
+<li>Платформа делает запуск дешёвым, но решения принимают люди: культура — отдельная большая проблема (обзор саммита 2019 года, 13 компаний).</li>
+<li>Интуиция ошибается: в кейсах Microsoft треть идей значимо улучшала ключевые метрики, ещё треть значимо ухудшала; отрицательный результат — успех.</li>
+<li>Главный противник — HiPPO, мнение самого высокооплачиваемого сотрудника.</li>
+<li>Практики: план до запуска (гипотеза, метрики, длительность, правило решения), OEC, защитные метрики, ревью, постепенная раскатка, holdback, каталог тестов, обучение.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell080">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6833,7 +7139,24 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell063">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell081">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Кейсы компаний</strong></p>
+<ul>
+<li><strong>Как строить слои:</strong> Google — слои и домены, почти на порядок больше экспериментов; LinkedIn — без слоёв, всё пересекается, конфликты через <code>gating key</code>.</li>
+<li><strong>Случайные бакеты → постоянные:</strong> Spotify, статьи 2020 и 2021 годов; вторая заменяет решение из первой.</li>
+<li><strong>Бояться ли пересечений:</strong> Microsoft «A/B Interactions: A Call to Relax» — источник цифр; Statsig, Vermeer, hh.</li>
+<li><strong>Платформа с нуля и поломки:</strong> Ozon, Delivery Club (в Firebase около 30% пользователей меняли группу), таксономия SRM Microsoft.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell082">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6866,7 +7189,42 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell064">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell083">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Заключение</strong></p>
+<ul>
+<li>Платформа делает запуск тестов дешёвым и автоматизирует проверки; сами методы те же, что в модуле 1.</li>
+<li>Группа вычисляется из <code>id</code>: хеш убирает историю, бакеты задают долю, соль делает разбиения независимыми; внутри потока — двойной посол.</li>
+<li>Ортогональность — дешёвая проверка сплита для всех пар; поломка загрязняет главный эффект, а не создаёт ложное взаимодействие.</li>
+<li>Аддитивность требует в 4 раза больше данных и зависит от шкалы; отсутствие сигнала не доказывает отсутствия взаимодействия.</li>
+<li>SRM обязателен, но слеп к малым потерям; изоляция не убирает взаимодействие, а прячет его до раскатки.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell084">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Чек-лист платформы</strong></p>
+<ul>
+<li>Назначение детерминировано, группа не меняется при входе в аккаунт; у теста или слоя своя соль, внутри потока двойной посол.</li>
+<li>Хеш проверен на своих id и правиле (равномерность, независимость солей, много A/A) и одинаково считается в продукте и аналитике.</li>
+<li>Ортогональность всех пар — автоматически; SRM обязателен и считается по сегментам; подозрительные пары проверяем на взаимодействие с поправкой и мощностью.</li>
+<li>Новый тест не берёт бакеты только что завершённого без проверки остаточного эффекта; правило решения зафиксировано до запуска.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell085">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6878,7 +7236,87 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell065">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell086">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>Платформа запускает тест за минуты, поэтому главная защита — ревью дизайна до запуска: после запуска ошибку дизайна не исправить.</li>
+<li>В дизайн-документе ровно шесть ошибок, остальное написано правильно; задание ≈ 30 мин.</li>
+<li>Для каждой ошибки: процитировать место, назвать занятие курса и написать, как исправить; разбор спрятан под документом.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell087">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Дизайн-документ: новая выдача в каталоге</strong></p>
+<ul>
+<li><strong>Гипотеза:</strong> новая выдача ставит выше похожие товары — пользователи чаще находят нужное и больше покупают.</li>
+<li><strong>Метрики:</strong> целевая — выручка на пользователя за время теста; защитная — доля отменённых заказов; соотношение групп — метрика качества данных.</li>
+<li><strong>Рандомизация:</strong> пользователь, хеш от <code>user_id</code> с солью теста, сплит 50/50; MDE из прошлого похожего теста, мощность 50%, две недели.</li>
+<li><strong>Анализ:</strong> t-тест по строкам-сессиям, CUPED с ковариатой «число сессий за время теста», α = 5%, ежедневный взгляд на p-value, SRM — только если результат странный.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell088">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Шесть ошибок: рандомизация, вред и ковариата</strong></p>
+<ul>
+<li><strong>E1 — t-тест по строкам выгрузки:</strong> рандомизирован пользователь, а строки — сессии; при зависимости строк наивная SE занижена, ДИ узкий. Агрегировать выручку до пользователя или считать ratio-метрику дельта-методом.</li>
+<li><strong>E2 — «p &gt; 0.05 у отмен, значит вреда нет»:</strong> отсутствие значимого роста не доказывает отсутствия вреда. До запуска задать границу δ и проверять non-inferiority.</li>
+<li><strong>E3 — ковариата «число сессий за время теста»:</strong> зависит от воздействия, CUPED вычитает часть эффекта. Брать ковариату только из периода до теста.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell089">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Шесть ошибок: мощность, подглядывание, SRM</strong></p>
+<ul>
+<li><strong>E4 — MDE из прошлого эффекта, мощность 50%:</strong> MDE задаётся ценой решения; при мощности 50% половина эффектов размера MDE пропускается, значимые оценки завышены (ошибка M) и могут иметь неверный знак (ошибка S). Нужна мощность 80% или выше.</li>
+<li><strong>E5 — ежедневный p-value &lt; 0.05:</strong> много шансов случайно пересечь порог, доля ложных срабатываний выше α. Смотреть один раз в срок или использовать последовательный дизайн.</li>
+<li><strong>E6 — SRM только если результат странный:</strong> SRM — проверка доверия к данным до анализа эффекта. Проверять в каждом тесте, при SRM эффекты не считать.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell090">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Итог ревью</strong></p>
+<ul>
+<li>Ревьюер возвращает документ автору: запускать тест до исправления всех шести пунктов нельзя.</li>
+<li>Каждый пункт искажает либо оценку эффекта и её неопределённость, либо вывод о том, есть ли эффект и вред.</li>
+<li>После исправления — повторное ревью, и только затем запуск.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell091">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6904,7 +7342,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell066">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell092">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6980,7 +7418,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell067">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell093">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6991,7 +7429,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell068">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell094">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7053,7 +7491,58 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell069">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell095">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Роли</strong></p>
+<ul>
+<li><strong>Владелец решения</strong> — приоритет гипотез и итог по правилу из дизайна; досрочная остановка только по правилу.</li>
+<li><strong>Автор гипотезы</strong> — формулировка и содержание дизайн-документа; <strong>ревьюер дизайна</strong> — подписать или вернуть, он не автор документа.</li>
+<li><strong>Аналитик эксперимента</strong> — исполнение анализа по плану; признаёт данные непригодными, например при SRM.</li>
+<li><strong>Инженер платформы</strong> — назначение, логи, слои и запуск; аналитик не меняет метрики и правило после запуска.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell096">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Если тестов 5–10 в квартал</strong></p>
+<ul>
+<li><strong>Роли совмещаются</strong>, но ревьюер дизайна обязан быть другим человеком.</li>
+<li><strong>Ревью всё равно нужно:</strong> ошибку дизайна после запуска не исправить; короткая версия шаблона и чек-лист.</li>
+<li><strong>Каждый тест дорог:</strong> запускать, только если MDE не больше правдоподобного эффекта; иначе менять метрику, длительность, снижать дисперсию или решать без теста.</li>
+<li><strong>Без платформы:</strong> детерминированный хеш с солью и ручная проверка SRM; каталог — с первого теста.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell097">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Задание после занятия</strong></p>
+<ul>
+<li>Перепишите дизайн-документ из эксперимента-ревью по шаблону с исправленными ошибками.</li>
+<li>Проверьте свой документ по чек-листу ревьюера из того же файла.</li>
+<li>В небольшой команде заполните короткую версию шаблона.</li>
+<li>Задание занимает ≈ 20 мин вне аудиторного времени занятия.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell098">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7094,7 +7583,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell070">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell099">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7111,7 +7600,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell071">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell100">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7122,7 +7611,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell072">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell101">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7133,7 +7622,56 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell073">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell102">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>Это справочный раздел: в часы занятия не входит; ревью и шаблон защищают тест до запуска.</li>
+<li>Здесь — что делать после теста: когда сработал SRM и когда интервал эффекта содержит ноль.</li>
+<li>Полные шаги — в плейбуке: runbook SRM и протокол «серого» результата.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell103">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Если сработал SRM</strong></p>
+<ul>
+<li>Сначала убедиться, что верна сама проверка: единицы рандомизации, доли из конфигурации, период после раскатки.</li>
+<li>Проверить SRM на сыром журнале назначений; сравнить назначения с участием; считать SRM до и после каждого соединения и фильтра ботов.</li>
+<li>Отбирать в анализ только по признакам до теста; считать SRM по дням и сегментам, заданным до теста.</li>
+<li>Если причина не найдена или она в назначении или выполнении — тест перезапускают.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell104">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Если результат «серый»</strong></p>
+<ul>
+<li>Интервал эффекта по целевой метрике содержит ноль; решение зависит от того, где он лежит относительно MDE из дизайна.</li>
+<li>Целиком внутри <span class="arithmatex">\((-MDE, MDE)\)</span> — практически значимый эффект исключён: не раскатывать ради целевой метрики и говорить «эффект, если есть, меньше значимого».</li>
+<li>Пересекает −MDE или MDE — результат не определён: правило по умолчанию из дизайна, запись в каталог, при необходимости новый тест.</li>
+<li>Защитная метрика — только non-inferiority с границей δ из дизайна; интервал с нулём не доказывает отсутствия вреда.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell105">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7153,7 +7691,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell074">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell106">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7187,7 +7725,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell075">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell107">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7198,7 +7736,7 @@ pd.DataFrame({'Порог': [0.05, 0.001, 0.0005],
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell076">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell108">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

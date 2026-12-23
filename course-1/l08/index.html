@@ -3502,12 +3502,47 @@ def show_procedure(weights: np.ndarray, G: np.ndarray, pvalues: np.ndarray, alph
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="fwer-fdr">Краткое напоминание: FWER, FDR и классические поправки<a class="anchor-link" href="#fwer-fdr">¶</a></h3>
+<ul>
+<li><strong>Зачем:</strong> сложный A/B-тест проверяет сразу много гипотез — несколько вариантов и несколько метрик, и проверки естественно связаны иерархией.</li>
+<li><strong>Почему это важно:</strong> при <span class="arithmatex">\(m=10\)</span> и <span class="arithmatex">\(\alpha=0.05\)</span> вероятность хотя бы одной ложной находки уже около <span class="arithmatex">\(0.40\)</span>, при <span class="arithmatex">\(m=20\)</span> — порядка <span class="arithmatex">\(0.64\)</span>.</li>
+<li><strong>Метрики:</strong> FWER — вероятность хотя бы одной ложной находки; FDR — ожидаемая доля ложных среди всех отвергнутых.</li>
+<li><strong>Стандартные поправки:</strong> Бонферрони, Холм и Бенджамини–Хохберг обращаются с гипотезами симметрично и не отражают приоритеты и логические связи.</li>
+<li><strong>Идея лекции:</strong> представить семейство гипотез взвешенным ориентированным графом, где уровень отвергнутой гипотезы перераспределяется по рёбрам.</li>
+</ul>
 </div>
 </div>
 </div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell006">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="fwer-fdr">Краткое напоминание: FWER, FDR и классические поправки<a class="anchor-link" href="#fwer-fdr">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell007">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Краткое напоминание: FWER, FDR и классические поправки</strong></p>
+<ul>
+<li><strong>FWER:</strong> <span class="arithmatex">\(P(V\ge1)\)</span> — вероятность хотя бы одного ложного отклонения; строгий критерий для подтверждающих решений.</li>
+<li><strong>FDR:</strong> <span class="arithmatex">\(\mathbb{E}[V/\max(R,1)]\)</span> — ожидаемая доля ложных среди всех отвергнутых; мягче FWER и популярен при тысячах гипотез.</li>
+<li><strong>Бонферрони:</strong> отвергать <span class="arithmatex">\(H_i\)</span> при <span class="arithmatex">\(p_i\le\alpha/m\)</span>; контролирует FWER при любых зависимостях, но консервативна.</li>
+<li><strong>Холм:</strong> сравнить <span class="arithmatex">\(p_{(i)}\)</span> с <span class="arithmatex">\(\alpha/(m-i+1)\)</span> и остановиться на первом превышении; мощнее Бонферрони и тоже не требует предположений о зависимостях.</li>
+<li><strong>Бенджамини–Хохберг:</strong> наибольшее <span class="arithmatex">\(k\)</span> с <span class="arithmatex">\(p_{(k)}\le k\alpha/m\)</span>; контролирует FDR при независимости или положительной регрессионной зависимости.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3540,7 +3575,7 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell007">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell009">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3575,7 +3610,7 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell010">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3586,7 +3621,25 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell009">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell011">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Мотивация: от одного теста к сложному A/B-эксперименту</strong></p>
+<ul>
+<li><strong>Пример 1 — три интерфейса корзины:</strong> три первичные гипотезы о выручке; guardrail-метрики (CTR, удержание, время до заказа) проверяются только после успеха по своей основной метрике.</li>
+<li><strong>Пример 2 — две версии онбординга:</strong> шесть гипотез о превосходстве; внутри версии метрики упорядочены: конверсия в первый заказ → удержание через 7 дней → выручка за 14 дней.</li>
+<li><strong>Что теряет плоская процедура Холма:</strong> порядок проверки диктуют p-значения, а не важность; уровень может уйти на вторичную метрику до проверки основной.</li>
+<li><strong>Что теряет фиксированная последовательность:</strong> провал первой гипотезы останавливает все следующие, даже с очень маленькими p-значениями.</li>
+<li><strong>Граф:</strong> вершины получают доли уровня, рёбра задают переток после отвержения; неотвергнутая гипотеза уровень никому не отдаёт.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3598,7 +3651,7 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell010">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell013">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3620,7 +3673,7 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell011">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell014">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3636,7 +3689,7 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell015">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3677,7 +3730,7 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell013">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3688,7 +3741,24 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell014">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell017">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Что нужно задать:</strong> множество гипотез <span class="arithmatex">\(H_1,\dots,H_m\)</span>, вектор начальных уровней <span class="arithmatex">\(\alpha_i\ge0\)</span> с <span class="arithmatex">\(\sum_i\alpha_i\le\alpha\)</span> и матрицу переходов <span class="arithmatex">\(G=(g_{ij})\)</span>.</li>
+<li><strong>Ограничения матрицы:</strong> <span class="arithmatex">\(0\le g_{ij}\le1\)</span>, <span class="arithmatex">\(g_{ii}=0\)</span>, <span class="arithmatex">\(\sum_k g_{ik}\le1\)</span>: отвергнутая гипотеза не передаёт уровень себе и не раздаёт больше, чем имеет.</li>
+<li><strong>Граф:</strong> вершина <span class="arithmatex">\(V_i\)</span> с весом <span class="arithmatex">\(\alpha_i\)</span>; ребро <span class="arithmatex">\(V_i\to V_j\)</span> веса <span class="arithmatex">\(g_{ij}&gt;0\)</span> показывает, какая доля уровня уйдёт к <span class="arithmatex">\(j\)</span> после отвержения <span class="arithmatex">\(i\)</span>.</li>
+<li><strong>Гибкость:</strong> уровень можно отдать одной гипотезе, разделить между несколькими или сознательно «сжечь», оставив сумму рёбер меньше единицы.</li>
+<li><strong>Зачем:</strong> граф задаёт последовательную процедуру, которая строго контролирует FWER и отражает иерархию гипотез.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell018">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3699,7 +3769,25 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell015">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Граф как математическая модель семейства гипотез</strong></p>
+<ul>
+<li><strong>Начальные веса:</strong> <span class="arithmatex">\(\alpha_i\)</span> — локальный уровень гипотезы <span class="arithmatex">\(H_i\)</span>; сумма по всем вершинам не превышает общий уровень <span class="arithmatex">\(\alpha\)</span>.</li>
+<li><strong>Матрица переходов <span class="arithmatex">\(G\)</span>:</strong> строка <span class="arithmatex">\(i\)</span> описывает, как уровень <span class="arithmatex">\(\alpha_i\)</span> будет потрачен после отвержения <span class="arithmatex">\(H_i\)</span>; сумма строки не больше 1.</li>
+<li><strong>Пример Холма для двух гипотез:</strong> веса <span class="arithmatex">\((\alpha/2,\alpha/2)\)</span>, переходы <span class="arithmatex">\(g_{12}=g_{21}=1\)</span>: после отвержения одной вторая проверяется на полном уровне <span class="arithmatex">\(\alpha\)</span>.</li>
+<li><strong>Интерпретация:</strong> граф из двух вершин с противоположными рёбрами веса 1 полностью кодирует процедуру Холма для <span class="arithmatex">\(m=2\)</span>.</li>
+<li><strong>Смысл:</strong> иерархию и приоритеты можно задать топологией и весами рёбер, а не перечислением всех пересечений.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell020">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3737,7 +3825,7 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell021">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3751,7 +3839,7 @@ FDR = \mathbb{E}\!\left[\frac{V}{\max(R,1)}\right]\;, \text{ где $R$ — об
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell017">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell022">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3796,7 +3884,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell018">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3816,7 +3904,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3827,7 +3915,25 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell020">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell025">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Алгоритм последовательного тестирования</strong></p>
+<ul>
+<li><strong>Шаг 1:</strong> среди оставшихся гипотез с <span class="arithmatex">\(\alpha_i&gt;0\)</span> выбрать <span class="arithmatex">\(j=\arg\min_i p_i/\alpha_i\)</span>; гипотезы с нулевым уровнем отвергнуть нельзя.</li>
+<li><strong>Шаг 2:</strong> если <span class="arithmatex">\(p_j\le\alpha_j\)</span>, отвергнуть <span class="arithmatex">\(H_j\)</span> и удалить её; иначе остановить процедуру — остальные не отвергаются.</li>
+<li><strong>Переток:</strong> уровень <span class="arithmatex">\(\alpha_j\)</span> распределяется по строке <span class="arithmatex">\(g_{j\ell}\)</span>: <span class="arithmatex">\(\alpha_\ell\leftarrow\alpha_\ell+\alpha_j g_{j\ell}\)</span>; матрица пересчитывается по правилу shortcut.</li>
+<li><strong>Свойства:</strong> не более <span class="arithmatex">\(m\)</span> шагов вместо перебора <span class="arithmatex">\(2^m-1\)</span> пересечений; итоговое множество отвергнутых не зависит от порядка при равенствах.</li>
+<li><strong>Гарантия:</strong> процедура контролирует FWER на уровне <span class="arithmatex">\(\alpha\)</span> при любых зависимостях p-значений — это доказывается через замкнутую процедуру.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell026">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3908,7 +4014,7 @@ g_{\ell k} \leftarrow \frac{g_{\ell k} + g_{\ell j} \cdot g_{jk}}{1 - g_{\ell j}
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell021">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell027">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4013,7 +4119,7 @@ show_procedure(weights, G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell022">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell028">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4024,7 +4130,25 @@ show_procedure(weights, G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell029">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Связь с замкнутой процедурой тестирования</strong></p>
+<ul>
+<li><strong>Замкнутая процедура:</strong> для каждого непустого <span class="arithmatex">\(I\subseteq M\)</span> проверяется пересечение <span class="arithmatex">\(H_I=\bigcap_{i\in I}H_i\)</span> своим локальным тестом уровня <span class="arithmatex">\(\alpha\)</span>.</li>
+<li><strong>Правило отвержения:</strong> <span class="arithmatex">\(H_i\)</span> отвергается, только если отвергнуты <strong>все</strong> пересечения <span class="arithmatex">\(H_I\)</span>, содержащие <span class="arithmatex">\(i\)</span>.</li>
+<li><strong>Контроль FWER:</strong> если <span class="arithmatex">\(T\)</span> — множество истинных нулевых, отвержение любой <span class="arithmatex">\(H_i\)</span> из <span class="arithmatex">\(T\)</span> требует отвержения <span class="arithmatex">\(H_T\)</span>; его вероятность ошибки <span class="arithmatex">\(\le\alpha\)</span>, значит FWER <span class="arithmatex">\(\le\alpha\)</span>.</li>
+<li><strong>Локальный тест:</strong> взвешенный Бонферрони отвергает <span class="arithmatex">\(H_I\)</span>, если <span class="arithmatex">\(p_i\le w_i(I)\alpha\)</span> для некоторого <span class="arithmatex">\(i\in I\)</span>; <span class="arithmatex">\(\sum_{i\in I}w_i(I)\le1\)</span>.</li>
+<li><strong>Shortcut:</strong> монотонность весов даёт консонантность, и полная замкнутая процедура сворачивается в последовательный алгоритм не более чем за <span class="arithmatex">\(m\)</span> шагов.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell030">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4035,7 +4159,7 @@ show_procedure(weights, G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell024">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4046,7 +4170,7 @@ show_procedure(weights, G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell025">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell032">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4065,7 +4189,7 @@ show_procedure(weights, G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell026">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4087,7 +4211,7 @@ show_procedure(weights, G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell027">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell034">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4098,7 +4222,7 @@ show_procedure(weights, G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell028">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell035">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4122,7 +4246,7 @@ g_{\ell k}(S') = \frac{g_{\ell k}(S) + g_{\ell j}(S)\, g_{jk}(S)}{1 - g_{\ell j}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell029">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell036">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4133,7 +4257,7 @@ g_{\ell k}(S') = \frac{g_{\ell k}(S) + g_{\ell j}(S)\, g_{jk}(S)}{1 - g_{\ell j}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell030">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell037">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4147,7 +4271,7 @@ g_{\ell k}(S') = \frac{g_{\ell k}(S) + g_{\ell j}(S)\, g_{jk}(S)}{1 - g_{\ell j}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell038">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4161,7 +4285,7 @@ g_{\ell k}(S') = \frac{g_{\ell k}(S) + g_{\ell j}(S)\, g_{jk}(S)}{1 - g_{\ell j}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell032">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell039">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4188,7 +4312,7 @@ g_{\ell k}(S') = \frac{g_{\ell k}(S) + g_{\ell j}(S)\, g_{jk}(S)}{1 - g_{\ell j}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell040">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4199,7 +4323,7 @@ g_{\ell k}(S') = \frac{g_{\ell k}(S) + g_{\ell j}(S)\, g_{jk}(S)}{1 - g_{\ell j}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell034">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell041">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4232,7 +4356,7 @@ g_{\ell k}(S') = \frac{g_{\ell k}(S) + g_{\ell j}(S)\, g_{jk}(S)}{1 - g_{\ell j}
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell035">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell042">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4289,7 +4413,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell036">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell043">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4323,7 +4447,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell037">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell044">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4340,7 +4464,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell038">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell045">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4373,7 +4497,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell039">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell046">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4389,7 +4513,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell040">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell047">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4419,7 +4543,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell041">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell048">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4461,7 +4585,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell042">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell049">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4561,7 +4685,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell043">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell050">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4574,7 +4698,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell044">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell051">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4679,7 +4803,7 @@ print('Расхождений графа Холма со statsmodels:', mismatch
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell045">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4690,7 +4814,24 @@ print('Расхождений графа Холма со statsmodels:', mismatch
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell046">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell053">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Зачем разбор:</strong> показать, что классические процедуры — частные случаи графа; меняются только веса и рёбра.</li>
+<li><strong>Бонферрони:</strong> <span class="arithmatex">\(m\)</span> изолированных вершин, веса <span class="arithmatex">\(\alpha/m\)</span>, рёбер нет; уровень отвергнутой гипотезы сгорает.</li>
+<li><strong>Холм:</strong> полносвязный граф с равными весами <span class="arithmatex">\(\alpha/m\)</span> и рёбрами <span class="arithmatex">\(g_{ij}=1/(m-1)\)</span>: после каждого отвержения уровень делится между оставшимися.</li>
+<li><strong>Фиксированная последовательность:</strong> весь уровень на первой гипотезе, рёбра веса 1 образуют цепочку; провал останавливает все следующие.</li>
+<li><strong>Гейткипинг:</strong> первичные гипотезы получают <span class="arithmatex">\(\alpha/2\)</span> каждая, вторичные — нулевые веса; уровень течёт к вторичным только после успеха первичных.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell054">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4701,7 +4842,7 @@ print('Расхождений графа Холма со statsmodels:', mismatch
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell047">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell055">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4712,7 +4853,25 @@ print('Расхождений графа Холма со statsmodels:', mismatch
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell048">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell056">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Поправка Бонферрони как вырожденный граф</strong></p>
+<ul>
+<li><strong>Граф Бонферрони:</strong> <span class="arithmatex">\(m\)</span> изолированных вершин, начальные веса <span class="arithmatex">\(\alpha_i=\alpha/m\)</span>, матрица переходов нулевая.</li>
+<li><strong>Шаг алгоритма:</strong> все <span class="arithmatex">\(\alpha_i\)</span> равны, поэтому выбирается гипотеза с минимальным <span class="arithmatex">\(p\)</span>; порог всегда <span class="arithmatex">\(\alpha/m\)</span>.</li>
+<li><strong>Перетока нет:</strong> после отвержения <span class="arithmatex">\(\alpha_\ell\)</span> не меняется, освободившийся уровень сгорает — отсюда консервативность Бонферрони.</li>
+<li><strong>Пример <span class="arithmatex">\(m=3\)</span>, <span class="arithmatex">\(\alpha=0.05\)</span>:</strong> отвергнута только <span class="arithmatex">\(H_3\)</span> с <span class="arithmatex">\(p=0.012\le0.01667\)</span>; следующая <span class="arithmatex">\(H_1\)</span> с <span class="arithmatex">\(p=0.02\)</span> выше того же порога, и процедура остановилась.</li>
+<li><strong>Вывод:</strong> Бонферрони — это граф без рёбер; мощность ниже процедур, которые перераспределяют уровень.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell057">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4731,7 +4890,7 @@ print('Расхождений графа Холма со statsmodels:', mismatch
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell049">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell058">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4774,7 +4933,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell050">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell059">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4805,7 +4964,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell051">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell060">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4908,7 +5067,7 @@ show_procedure(bonferroni_weights, bonferroni_G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell052">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell061">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4919,7 +5078,7 @@ show_procedure(bonferroni_weights, bonferroni_G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell053">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell062">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4930,7 +5089,25 @@ show_procedure(bonferroni_weights, bonferroni_G, p_vals, alpha)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell054">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell063">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Процедура Холма как граф</strong></p>
+<ul>
+<li><strong>Граф Холма:</strong> начальные веса <span class="arithmatex">\(\alpha/m\)</span>, полносвязный граф с <span class="arithmatex">\(g_{ij}=1/(m-1)\)</span>; после удаления вершины вес делится поровну между оставшимися.</li>
+<li><strong>Эквивалентность:</strong> на <span class="arithmatex">\(k\)</span>-м шаге у каждой из оставшихся <span class="arithmatex">\(m-k+1\)</span> гипотез локальный уровень <span class="arithmatex">\(\alpha/(m-k+1)\)</span> — ровно пороги Холма.</li>
+<li><strong>Пример <span class="arithmatex">\(m=3\)</span>, <span class="arithmatex">\(\alpha=0.05\)</span>:</strong> <span class="arithmatex">\(p=0.012\)</span> отвергнута на пороге <span class="arithmatex">\(0.01667\)</span>; после перетока <span class="arithmatex">\(p=0.02\)</span> отвергнута на <span class="arithmatex">\(0.025\)</span>; <span class="arithmatex">\(p=0.055&gt;0.05\)</span> — стоп.</li>
+<li><strong>Итог:</strong> отвергнуты <span class="arithmatex">\(H_3\)</span> и <span class="arithmatex">\(H_1\)</span> — те же решения, что у классической процедуры Холма.</li>
+<li><strong>Преимущество:</strong> графовая запись та же, что у Бонферрони, но с рёбрами; она обобщается на иерархии и не требует перебора пересечений.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell064">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4950,7 +5127,7 @@ show_procedure(bonferroni_weights, bonferroni_G, p_vals, alpha)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell055">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell065">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5003,7 +5180,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell056">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell066">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5071,7 +5248,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell057">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell067">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5171,7 +5348,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell058">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell068">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5182,7 +5359,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell059">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell069">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5193,8 +5370,25 @@ plt.show()</div>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell070">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Фиксированная последовательность</strong></p>
+<ul>
+<li><strong>Граф:</strong> весь уровень <span class="arithmatex">\(\alpha\)</span> стоит на первой гипотезе; рёбра веса 1 образуют цепочку <span class="arithmatex">\(H_1\to H_2\to\dots\)</span>, остальные веса нулевые.</li>
+<li><strong>Правило:</strong> гипотеза проверяется на уровне <span class="arithmatex">\(\alpha\)</span> только после отвержения всех предыдущих; неотвергнутая гипотеза держит уровень и закрывает дорогу следующим.</li>
+<li><strong>Пример <span class="arithmatex">\(\alpha=0.05\)</span>:</strong> <span class="arithmatex">\(H_1\)</span> с <span class="arithmatex">\(p=0.03\)</span> отвергнута; на <span class="arithmatex">\(H_2\)</span> с <span class="arithmatex">\(p=0.06\)</span> цепочка остановилась, и <span class="arithmatex">\(H_3\)</span> с <span class="arithmatex">\(p=0.0001\)</span> не проверялась.</li>
+<li><strong>Сильная сторона:</strong> строгая иерархия и простое предъявление; <strong>цена</strong> — жёсткая потеря мощности при провале ранней гипотезы.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell060">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell071">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5293,7 +5487,7 @@ show_procedure(sequence_weights, sequence_G, np.array([0.03, 0.06, 0.0001]), alp
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell061">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell072">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5304,7 +5498,7 @@ show_procedure(sequence_weights, sequence_G, np.array([0.03, 0.06, 0.0001]), alp
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell062">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell073">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5315,7 +5509,43 @@ show_procedure(sequence_weights, sequence_G, np.array([0.03, 0.06, 0.0001]), alp
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell063">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell074">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Гейткипинг для двух семейств</strong></p>
+<ul>
+<li><strong>Задача:</strong> первичное семейство <span class="arithmatex">\(H_1,H_2\)</span> (выручка вариантов) получает весь уровень <span class="arithmatex">\(\alpha\)</span>, вторичное <span class="arithmatex">\(H_3,H_4\)</span> (guardrail) — нулевые веса.</li>
+<li><strong>Правило:</strong> уровень переходит от первичной гипотезы к вторичным только после её отвержения; обратных рёбер нет.</li>
+<li><strong>Граф:</strong> начальные веса <span class="arithmatex">\(\alpha_1=\alpha_2=\alpha/2\)</span>, <span class="arithmatex">\(\alpha_3=\alpha_4=0\)</span>; отвергнутая первичная делит уровень поровну между <span class="arithmatex">\(H_3,H_4\)</span>, а внутри вторичных уровень переходит целиком.</li>
+<li><strong>Пример <span class="arithmatex">\(\alpha=0.05\)</span>, <span class="arithmatex">\(p=(0.02,0.04,0.01,0.015)\)</span>:</strong> отвергнуты <span class="arithmatex">\(H_1\)</span>, <span class="arithmatex">\(H_3\)</span>, <span class="arithmatex">\(H_4\)</span>; <span class="arithmatex">\(H_2\)</span> не отвергнута (<span class="arithmatex">\(p=0.04&gt;0.025\)</span>) — её уровень не вернулся из вторичных.</li>
+<li><strong>Логика A/B:</strong> guardrail проверяется только после значимого эффекта варианта по основной метрике; граф делает это правило автоматическим.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell075">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Гейткипинг с ε-рёбрами</strong></p>
+<ul>
+<li><strong>Проблема:</strong> в примере выше уровень, освободившийся после вторичных гипотез, сгорает, и <span class="arithmatex">\(H_2\)</span> с <span class="arithmatex">\(p=0.04\)</span> не отвергается.</li>
+<li><strong>Решение:</strong> добавить от вторичных гипотез обратные рёбра к первичным с бесконечно малым весом <span class="arithmatex">\(\varepsilon\)</span>: <span class="arithmatex">\(\varepsilon\)</span>-рёбра почти ничего не отдают, пока идут вторичные.</li>
+<li><strong>Что меняется:</strong> когда все вторичные отвергнуты, последнее <span class="arithmatex">\(\varepsilon\)</span>-ребро пересчитывается в вес 1 и весь уровень <span class="arithmatex">\(0.025\)</span> возвращается к <span class="arithmatex">\(H_2\)</span>.</li>
+<li><strong>Результат:</strong> <span class="arithmatex">\(\alpha_2\)</span> становится <span class="arithmatex">\(0.05\)</span>, <span class="arithmatex">\(p_2=0.04\le0.05\)</span>, и отвергаются все четыре гипотезы.</li>
+<li><strong>Цена:</strong> логика сложнее; <span class="arithmatex">\(\varepsilon\)</span> реализуется численно (в коде лекции <code>epsilon = 1e-6</code>), поэтому надо следить за устойчивостью пересчёта.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell076">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5335,7 +5565,7 @@ show_procedure(sequence_weights, sequence_G, np.array([0.03, 0.06, 0.0001]), alp
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell064">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell077">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5363,7 +5593,7 @@ show_procedure(sequence_weights, sequence_G, np.array([0.03, 0.06, 0.0001]), alp
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell065">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell078">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5420,7 +5650,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell066">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell079">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5508,7 +5738,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell067">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell080">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5520,7 +5750,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell068">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell081">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5631,7 +5861,7 @@ show_procedure(gate_weights, gate_G, p_vals, alpha, pos=gate_pos)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell069">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell082">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5642,7 +5872,7 @@ show_procedure(gate_weights, gate_G, p_vals, alpha, pos=gate_pos)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell070">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell083">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5654,7 +5884,7 @@ show_procedure(gate_weights, gate_G, p_vals, alpha, pos=gate_pos)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell071">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell084">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5773,7 +6003,7 @@ show_procedure(gate_weights, gate_G_eps, p_vals, alpha, pos=gate_pos)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell072">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell085">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5785,7 +6015,7 @@ show_procedure(gate_weights, gate_G_eps, p_vals, alpha, pos=gate_pos)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell073">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell086">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5898,7 +6128,7 @@ interact(graph_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell074">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell087">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5912,8 +6142,44 @@ interact(graph_demo,
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell088">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Симуляция для A/B-теста</strong></p>
+<ul>
+<li><strong>Дизайн:</strong> два варианта против контроля; <span class="arithmatex">\(H_1,H_2\)</span> — первичные гипотезы по revenue, <span class="arithmatex">\(H_3,H_4\)</span> — их guardrail-гипотезы non-inferiority.</li>
+<li><strong>Сравнение:</strong> граф против Бонферрони и Холма на четырёх гипотезах; статистики зависимы (общий контроль, коррелированные метрики), односторонние z-тесты, <span class="arithmatex">\(\alpha=0.05\)</span>, сдвиг <span class="arithmatex">\(z=2.5\)</span> даёт мощность около <span class="arithmatex">\(80\%\)</span>.</li>
+<li><strong>Симуляция:</strong> 20 000 повторов для трёх сценариев — эффектов нет, работает только вариант 1, работают оба варианта.</li>
+<li><strong>Что смотреть:</strong> FWER, мощность каждой гипотезы и долю случаев «guardrail отвергнут без успеха варианта».</li>
+<li><strong>Границы:</strong> это модель с заданной корреляционной матрицей, а не доказательство преимущества для любого продукта.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell089">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Что показала симуляция A/B-теста</strong></p>
+<ul>
+<li><strong>FWER под контролем:</strong> во всех сценариях у всех процедур не выше <span class="arithmatex">\(5\%\)</span>.</li>
+<li><strong>Мощность основной метрики выше у графа:</strong> если работает один вариант, <span class="arithmatex">\(H_1\)</span> отвергается в <span class="arithmatex">\(71\%\)</span> против <span class="arithmatex">\(63\%\)</span> у Холма и <span class="arithmatex">\(60\%\)</span> у Бонферрони; если оба — <span class="arithmatex">\(76\%\)</span>, <span class="arithmatex">\(71\%\)</span> и <span class="arithmatex">\(60\%\)</span>.</li>
+<li><strong>Цена — вторичные гипотезы:</strong> мощность <span class="arithmatex">\(H_3\)</span> у графа <span class="arithmatex">\(49\)</span>–<span class="arithmatex">\(61\%\)</span> против <span class="arithmatex">\(63\)</span>–<span class="arithmatex">\(71\%\)</span> у Холма: guardrail проверяется только после успеха revenue.</li>
+<li><strong>Логика соблюдена:</strong> плоские поправки в <span class="arithmatex">\(17\)</span>–<span class="arithmatex">\(30\%\)</span> случаев отвергают guardrail у варианта без значимого эффекта; у графа такое невозможно по построению.</li>
+<li><strong>Вывод:</strong> граф переносит мощность на приоритетные гипотезы и закрепляет логику решения заранее.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell075">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell090">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6173,7 +6439,7 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell076">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell091">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6191,7 +6457,7 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell077">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell092">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6202,7 +6468,23 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell078">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell093">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Где граф силён:</strong> иерархия или логика «K из N», прозрачная коммуникация, рециклинг уровня и строгий контроль FWER при произвольной зависимости.</li>
+<li><strong>Когда проще классика:</strong> если гипотезы независимы или слабо зависимы и иерархии нет, Бенджамини–Хохберг может дать большую мощность при контроле FDR.</li>
+<li><strong>Цена графа:</strong> он переносит мощность на приоритетные гипотезы и закрепляет порядок проверки заранее; неверная иерархия даёт неверные приоритеты.</li>
+<li><strong>Что дальше:</strong> приложения — k-FWER и FDP, методологические расширения и три клинических кейса показывают границы применимости.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell094">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6213,7 +6495,7 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell079">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell095">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6224,7 +6506,25 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell080">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell096">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Когда выбирать графический подход</strong></p>
+<ul>
+<li><strong>Условие 1 — иерархия:</strong> гипотезы образуют первичные и вторичные семейства, цепочки важности или условие «K из N».</li>
+<li><strong>Условие 2 — коммуникация:</strong> граф рисуется на доске и обсуждается с продуктом и заказчиком; таблица весов для <span class="arithmatex">\(2^m-1\)</span> пересечений для этого не годится.</li>
+<li><strong>Условие 3 — рециклинг:</strong> освободившийся уровень отвергнутой гипотезы нужен другим, а не сгорает.</li>
+<li><strong>Четвёртое условие — зависимость:</strong> взвешенный Бонферрони корректен при любых зависимостях p-значений.</li>
+<li><strong>Альтернатива:</strong> без иерархии и при слабой зависимости проще процедура Бенджамини–Хохберга с контролем FDR.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell097">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6250,7 +6550,7 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell081">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell098">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6261,7 +6561,43 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell082">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell099">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Подводные камни и направления развития</strong></p>
+<ul>
+<li><strong>Что умеет:</strong> граф автоматически передаёт уровень только после отвержения, контролирует FWER и кодирует иерархию.</li>
+<li><strong>Границы:</strong> процедура рассчитана на заранее заданное семейство и фиксированное число проверок; онлайн-мониторинг и always-valid p-values — отдельная задача.</li>
+<li><strong>Направления развития:</strong> автопостроение графа по данным, байесовские графические процедуры, FDR в конечной выборке, параметрические тесты.</li>
+<li><strong>Практический вывод:</strong> для прикладного протокола достаточно FWER-графа; ослабленные метрики и кейсы — в приложении и требуют осторожности.</li>
+<li><strong>Проверка себя:</strong> выпишите вершины, веса и рёбра до анализа; если иерархии нет, граф может быть избыточен.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell100">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Заключение: как устроен графический подход</strong></p>
+<ul>
+<li><strong>Идея:</strong> стратегия проверки гипотез — наглядный граф: вершины получают доли уровня, рёбра задают переток после отвержения.</li>
+<li><strong>Правило:</strong> уровень передаётся только при отвержении гипотезы; неотвергнутая гипотеза свой уровень не отдаёт.</li>
+<li><strong>Гарантия:</strong> алгоритм — сокращённая замкнутая процедура со взвешенными тестами Бонферрони, поэтому FWER контролируется при любой зависимости тестов.</li>
+<li><strong>Частные случаи:</strong> Бонферрони (нет рёбер), Холм (полный граф), фиксированная последовательность (цепочка), гейткипинг (первичные → вторичные).</li>
+<li><strong>Когда применять:</strong> в A/B-тестах — когда нужно заранее закрепить приоритет метрик и логику проверки; ослабленный контроль и расширения — в приложении.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell101">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6287,7 +6623,7 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell083">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell102">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6304,7 +6640,7 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell084">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell103">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6315,7 +6651,24 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell085">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell104">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Зачем ослаблять FWER:</strong> в разведке, при многих вторичных метриках и исследованиях безопасности допустимо разрешить несколько ложных находок ради мощности.</li>
+<li><strong>k-FWER:</strong> <span class="arithmatex">\(P(V\ge k)\le\alpha\)</span>; при <span class="arithmatex">\(k=1\)</span> это обычный FWER, при <span class="arithmatex">\(k=2\)</span> допускается одна ложная находка.</li>
+<li><strong>Осторожно с заменой <span class="arithmatex">\(\alpha\to k\alpha\)</span>:</strong> для графа Холма такая замена даёт слишком мягкие пороги и не контролирует k-FWER при <span class="arithmatex">\(k&gt;1\)</span>.</li>
+<li><strong>Два способа:</strong> дополненный (сначала обычный FWER-тест, затем до <span class="arithmatex">\(k-1\)</span> дополнительных отвержений) и обобщённый (менять пороги внутри алгоритма).</li>
+<li><strong>FDP/FDR:</strong> вместо числа ложных отклонений контролируют их долю; при <span class="arithmatex">\(\gamma=0\)</span> возвращаемся к FWER.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell105">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6326,7 +6679,25 @@ ab_results.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell086">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell106">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Контроль k-FWER</strong></p>
+<ul>
+<li><strong>Определение:</strong> <span class="arithmatex">\(k\)</span>-FWER <span class="arithmatex">\(=P(V\ge k)\)</span> — вероятность не менее <span class="arithmatex">\(k\)</span> ложных отклонений; контроль означает <span class="arithmatex">\(\le\alpha\)</span>.</li>
+<li><strong>Дополненный подход:</strong> сначала обычная графическая FWER-процедура, затем на остатке до <span class="arithmatex">\(k-1\)</span> дополнительных отверждений с уровнем <span class="arithmatex">\(\delta\)</span>.</li>
+<li><strong>Почему корректно:</strong> событие <span class="arithmatex">\(V\ge k\)</span> возможно, только если на первом этапе была хотя бы одна ложная находка; <span class="arithmatex">\(P(V\ge k)\le P(V_1\ge1)\le\alpha\)</span>.</li>
+<li><strong>Роль <span class="arithmatex">\(\delta\)</span>:</strong> контроль не нарушает и может зависеть от данных; при большом <span class="arithmatex">\(\delta\)</span> лимит <span class="arithmatex">\(k-1\)</span> расходуется полностью, при маленьком — только сильные находки.</li>
+<li><strong>Обобщённый подход:</strong> менять пороги внутри алгоритма на <span class="arithmatex">\(w_i(I)k\alpha\)</span> и перебирать подмножества уже отвергнутых; страдает от проблемы доноров.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell107">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6343,7 +6714,7 @@ k\text{-FWER} = P(V \ge k),
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell087">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell108">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6354,7 +6725,7 @@ k\text{-FWER} = P(V \ge k),
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell088">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell109">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6375,7 +6746,7 @@ k\text{-FWER} = P(V \ge k),
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell089">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell110">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6386,7 +6757,7 @@ k\text{-FWER} = P(V \ge k),
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell090">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell111">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6413,7 +6784,7 @@ p_i \le \min_{J \subseteq R,\ |J| = k-1} \bigl\{ w_i(I \cup J) \bigr\}\, k\alpha
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell091">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell112">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6424,7 +6795,7 @@ p_i \le \min_{J \subseteq R,\ |J| = k-1} \bigl\{ w_i(I \cup J) \bigr\}\, k\alpha
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell092">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell113">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6440,7 +6811,7 @@ p_i \le \min_{J \subseteq R,\ |J| = k-1} \bigl\{ w_i(I \cup J) \bigr\}\, k\alpha
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell093">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell114">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6451,7 +6822,25 @@ p_i \le \min_{J \subseteq R,\ |J| = k-1} \bigl\{ w_i(I \cup J) \bigr\}\, k\alpha
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell094">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell115">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Контроль FDP и асимптотический контроль FDR</strong></p>
+<ul>
+<li><strong>FDP и FDR:</strong> <span class="arithmatex">\(\mathrm{FDP}=V/\max(R,1)\)</span> — доля ложных среди отвергнутых; FDR — её математическое ожидание.</li>
+<li><strong>Контроль:</strong> хотеть <span class="arithmatex">\(P(\mathrm{FDP}&gt;\gamma)\le\alpha\)</span>; при <span class="arithmatex">\(\gamma=0\)</span> это обычный FWER.</li>
+<li><strong>Связь с FDR:</strong> контроль FDP влечёт контроль FDR на уровне <span class="arithmatex">\(\alpha(1-\gamma)+\gamma\)</span>; для дополненной процедуры есть асимптотическая граница <span class="arithmatex">\(2\alpha\)</span>.</li>
+<li><strong>Дополненный подход для FDP:</strong> после FWER-этапа добавить до <span class="arithmatex">\(D\)</span> отверждений, где <span class="arithmatex">\(D/(D+|R|)\le\gamma\)</span>; при <span class="arithmatex">\(D=0\)</span> остановиться.</li>
+<li><strong>Обобщённый подход:</strong> последовательно применять <span class="arithmatex">\(k_j\)</span>-FWER при <span class="arithmatex">\(k_j=1, 2, \dots\)</span>, пока не выполнится <span class="arithmatex">\(|R_j|&lt;k_j/\gamma-1\)</span>; доказан только асимптотический контроль FDP.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell116">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6473,7 +6862,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell095">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell117">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6484,7 +6873,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell096">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell118">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6508,7 +6897,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell097">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell119">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6519,7 +6908,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell098">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell120">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6539,7 +6928,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell099">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell121">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6550,7 +6939,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell100">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell122">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6561,7 +6950,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell101">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell123">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6582,7 +6971,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell102">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell124">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6593,7 +6982,23 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell103">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell125">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Отправная точка:</strong> классический граф использует взвешенный Бонферрони и один анализ в конце эксперимента.</li>
+<li><strong>Что требует реальность:</strong> промежуточные анализы, логические условия «K из N» и учёт корреляции тестовых статистик.</li>
+<li><strong>Три расширения:</strong> запутанные графы (память о происхождении уровня), групповые последовательные дизайны (анализ во времени), взвешенные параметрические тесты (корреляция).</li>
+<li><strong>Общая нить:</strong> каждое расширение сохраняет рамку замкнутой процедуры и контроль FWER, меняя локальные тесты или веса.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell126">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6604,7 +7009,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell104">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell127">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6616,7 +7021,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell105">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell128">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6627,7 +7032,25 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell106">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell129">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Запутанные графы (entangled graphs)</strong></p>
+<ul>
+<li><strong>Проблема памяти:</strong> в обычном графе уровень передаётся одинаково независимо от происхождения; условие «отвергнуть хотя бы 6 из 9» одним графом не изобразить.</li>
+<li><strong>Идея:</strong> построить отдельный граф для каждого нужного условия (каждой комбинации из 6 первичных), задать графам веса <span class="arithmatex">\(c_l\)</span> с <span class="arithmatex">\(\sum c_l=1\)</span> и работать с ними одновременно.</li>
+<li><strong>Алгоритм:</strong> при отвержении гипотезы уровень обновляется во всех графах; локальный уровень гипотезы — взвешенная сумма её уровней по графам.</li>
+<li><strong>Гарантия:</strong> запутанные графы остаются в рамках замкнутой процедуры, контролируют FWER и допускают дополненные и обобщённые расширения.</li>
+<li><strong>Где нужны:</strong> гейткипинг «K из N» и многошаговые протоколы вроде Pre-RELAX-AHF.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell130">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6640,7 +7063,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell107">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell131">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6651,7 +7074,25 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell108">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell132">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Групповые последовательные дизайны</strong></p>
+<ul>
+<li><strong>Задача:</strong> данные поступают последовательно, нужны промежуточные анализы и возможность досрочной остановки; каждый анализ тратит часть <span class="arithmatex">\(\alpha\)</span>.</li>
+<li><strong>Функция траты:</strong> <span class="arithmatex">\(\alpha\)</span>-spending function (например, границы O'Brien–Fleming или Pocock) задаёт номинальные уровни на каждом промежуточном анализе.</li>
+<li><strong>Решение:</strong> на каждом анализе для каждого пересечения <span class="arithmatex">\(H_I\)</span> считаются номинальные уровни <span class="arithmatex">\(\tilde\alpha_{i,t}(\kappa_I)\)</span>, зависящие от функции траты и накопленной информации.</li>
+<li><strong>Условие:</strong> монотонность номинальных уровней по общему уровню <span class="arithmatex">\(\kappa\)</span> — тогда сохраняются замкнутая процедура, консонантность и shortcut.</li>
+<li><strong>Значение:</strong> FWER (или k-FWER, FDP) контролируется во времени — можно принимать решения об остановке и продолжении.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell133">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6665,7 +7106,7 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell109">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell134">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6676,7 +7117,25 @@ P(\mathrm{FDP} &gt; \gamma) \le \alpha,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell110">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell135">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Взвешенные параметрические тесты</strong></p>
+<ul>
+<li><strong>Мотивация:</strong> взвешенный Бонферрони корректен при любых зависимостях, но консервативен; при сильной корреляции метрик A/B-теста это потеря мощности.</li>
+<li><strong>Идея:</strong> если известно совместное распределение статистик (например, многомерное нормальное), заменить Бонферрони взвешенным min-p тестом: <span class="arithmatex">\(p_i\le c_I w_i(I)\alpha\)</span>.</li>
+<li><strong>Множитель <span class="arithmatex">\(c_I\ge1\)</span>:</strong> подбирается под корреляцию и уровень <span class="arithmatex">\(\alpha\)</span>, поэтому пороги мягче, чем у Бонферрони.</li>
+<li><strong>Условие встраивания:</strong> монотонность с поправкой <span class="arithmatex">\(c_J w_i(J)\ge c_I w_i(I)\)</span> для <span class="arithmatex">\(J\subseteq I\)</span>; она часто нарушается и требует изменения весов.</li>
+<li><strong>Где применять:</strong> пакеты вроде gMCP в R уже поддерживают параметрические тесты; нужна осторожная верификация монотонности.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell136">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6702,7 +7161,7 @@ c_{J}\, w_i(J) \ge c_{I}\, w_i(I) \quad \text{для всех } J \subseteq I,\;
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell111">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell137">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6713,7 +7172,24 @@ c_{J}\, w_i(J) \ge c_{I}\, w_i(I) \quad \text{для всех } J \subseteq I,\;
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell112">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell138">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Что объединяет кейсы:</strong> реальные клинические испытания показывают иерархические семейства, гейткипинг «K из N» и сравнение дополненных и обобщённых процедур.</li>
+<li><strong>Фармакодинамическое исследование:</strong> 15 гипотез «доза–время» и вопрос, как ведут себя k-FWER и FDP на реальных p-значениях.</li>
+<li><strong>Pre-RELAX-AHF:</strong> успех — отвергнуть хотя бы 6 из 9 первичных гипотез; реализуется запутанными графами.</li>
+<li><strong>ATMOSPHERE:</strong> три первичные гипотезы и два вторичных семейства с <span class="arithmatex">\(\varepsilon\)</span>-рёбрами; сравнение FWER, дополненной и обобщённой процедур.</li>
+<li><strong>Общий вывод кейсов:</strong> в иерархических структурах дополненная процедура практичнее обобщённой, которая страдает от проблемы доноров.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell139">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6724,7 +7200,7 @@ c_{J}\, w_i(J) \ge c_{I}\, w_i(I) \quad \text{для всех } J \subseteq I,\;
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell113">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell140">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6735,7 +7211,25 @@ c_{J}\, w_i(J) \ge c_{I}\, w_i(I) \quad \text{для всех } J \subseteq I,\;
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell114">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell141">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Фармакодинамическое исследование</strong></p>
+<ul>
+<li><strong>Данные:</strong> разведочное исследование GABA-A препарата; три дозы (0.25, 0.5 и 1 мг) против плацебо, пять временных интервалов qEEG — всего 15 гипотез.</li>
+<li><strong>Иерархия:</strong> порядок проверки от высоких доз и поздних интервалов к низким и ранним; в статье два варианта весов — модифицированные (три гипотезы по <span class="arithmatex">\(1/3\)</span>) и равные (<span class="arithmatex">\(1/15\)</span>).</li>
+<li><strong>FWER-этап:</strong> отвергается 7–8 гипотез; с модифицированными весами на одну больше — <span class="arithmatex">\(T_5D_1\)</span>.</li>
+<li><strong>Дополненная процедура:</strong> при модифицированных весах отвергает 9–11 гипотез; при <span class="arithmatex">\(\delta=1\)</span> лимит расходуется полностью, вплоть до гипотез с <span class="arithmatex">\(p\approx0.07\)</span>.</li>
+<li><strong>Границы вывода:</strong> дополнительные находки — кандидаты на проверку, а не доказанные эффекты; это разведочное исследование.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell142">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6787,7 +7281,7 @@ c_{J}\, w_i(J) \ge c_{I}\, w_i(I) \quad \text{для всех } J \subseteq I,\;
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell115">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell143">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6806,7 +7300,7 @@ c_{J}\, w_i(J) \ge c_{I}\, w_i(I) \quad \text{для всех } J \subseteq I,\;
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell116">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell144">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6897,7 +7391,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell117">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell145">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6910,7 +7404,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell118">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell146">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7021,7 +7515,7 @@ plot_rejections(compare_procedures(weights_equal), 'Равные веса: си�
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell119">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell147">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7042,7 +7536,7 @@ plot_rejections(compare_procedures(weights_equal), 'Равные веса: си�
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell120">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell148">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7054,7 +7548,7 @@ plot_rejections(compare_procedures(weights_equal), 'Равные веса: си�
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell121">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell149">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7072,7 +7566,42 @@ plot_rejections(compare_procedures(weights_equal), 'Равные веса: си�
 </div>
 </clipboard-copy>
 </div>
-<div class="highlight-ipynb hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">augmented_demo</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="highlight-ipynb hl-python"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_rgb</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_wcag_contrast</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Отношение контраста WCAG 2.x для двух цветов (0…1 по каналам sRGB)."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">lum</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">/</span> <span class="mf">12.92</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;=</span> <span class="mf">0.03928</span> <span class="k">else</span> <span class="p">((</span><span class="n">v</span> <span class="o">+</span> <span class="mf">0.055</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1.055</span><span class="p">)</span> <span class="o">**</span> <span class="mf">2.4</span>
+        <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b_</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mf">0.2126</span> <span class="o">*</span> <span class="n">r</span> <span class="o">+</span> <span class="mf">0.7152</span> <span class="o">*</span> <span class="n">g</span> <span class="o">+</span> <span class="mf">0.0722</span> <span class="o">*</span> <span class="n">b_</span>
+    <span class="n">la</span><span class="p">,</span> <span class="n">lb</span> <span class="o">=</span> <span class="n">lum</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">lum</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">la</span><span class="p">,</span> <span class="n">lb</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">la</span><span class="p">,</span> <span class="n">lb</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cell_ink</span><span class="p">(</span><span class="n">bg</span><span class="p">,</span> <span class="n">dark</span><span class="o">=</span><span class="s1">'#1a1a1a'</span><span class="p">,</span> <span class="n">light</span><span class="o">=</span><span class="s1">'#ffffff'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Чернила для подписи на плашке: из {dark, light} — с большим контрастом к фону (WCAG)."""</span>
+    <span class="k">return</span> <span class="n">dark</span> <span class="k">if</span> <span class="n">_wcag_contrast</span><span class="p">(</span><span class="n">to_rgb</span><span class="p">(</span><span class="n">dark</span><span class="p">),</span> <span class="n">bg</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">_wcag_contrast</span><span class="p">(</span><span class="n">to_rgb</span><span class="p">(</span><span class="n">light</span><span class="p">),</span> <span class="n">bg</span><span class="p">)</span> <span class="k">else</span> <span class="n">light</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_annot_ink</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">mesh</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Чернила аннотаций heatmap по WCAG-контрасту с фоном своей ячейки (фон — facecolors mesh)."""</span>
+    <span class="n">mesh</span><span class="o">.</span><span class="n">update_scalarmappable</span><span class="p">()</span>
+    <span class="n">faces</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_facecolors</span><span class="p">()</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">get_array</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">arr</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">w</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]):</span>
+                <span class="k">continue</span>
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">texts</span><span class="p">:</span>
+                <span class="n">tx</span><span class="p">,</span> <span class="n">ty</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tx</span> <span class="o">-</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-6</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ty</span> <span class="o">-</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+                    <span class="n">t</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">_cell_ink</span><span class="p">(</span><span class="n">faces</span><span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">w</span> <span class="o">+</span> <span class="n">j</span><span class="p">][:</span><span class="mi">3</span><span class="p">]))</span>
+                    <span class="k">break</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">augmented_demo</span><span class="p">(</span><span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span> <span class="n">delta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Показывает, какие гипотезы дополненная процедура добавляет к FWER-тесту."""</span>
     <span class="n">base</span> <span class="o">=</span> <span class="n">graph_test</span><span class="p">(</span><span class="n">weights_modified</span><span class="p">,</span> <span class="n">pd_G</span><span class="p">,</span> <span class="n">pd_p</span><span class="p">,</span> <span class="n">alpha</span><span class="p">)</span>
     <span class="n">full</span> <span class="o">=</span> <span class="n">augmented_test</span><span class="p">(</span><span class="n">weights_modified</span><span class="p">,</span> <span class="n">pd_G</span><span class="p">,</span> <span class="n">pd_p</span><span class="p">,</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="n">delta</span><span class="p">)</span>
@@ -7080,11 +7609,13 @@ plot_rejections(compare_procedures(weights_equal), 'Равные веса: си�
     <span class="n">matrix</span><span class="p">[[</span><span class="n">index</span> <span class="o">//</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">full</span><span class="p">],</span> <span class="p">[</span><span class="n">index</span> <span class="o">%</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">full</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">2</span>
     <span class="n">matrix</span><span class="p">[[</span><span class="n">index</span> <span class="o">//</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">base</span><span class="p">],</span> <span class="p">[</span><span class="n">index</span> <span class="o">%</span> <span class="mi">3</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">base</span><span class="p">]]</span> <span class="o">=</span> <span class="mi">1</span>
 
+    <span class="n">cell_fills</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'#ECECE8'</span><span class="p">,</span> <span class="n">BLUE</span><span class="p">,</span> <span class="s1">'#DD8452'</span><span class="p">]</span>
     <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.5</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">))</span>
-    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">ListedColormap</span><span class="p">([</span><span class="s1">'#ECECE8'</span><span class="p">,</span> <span class="n">BLUE</span><span class="p">,</span> <span class="s1">'#DD8452'</span><span class="p">]),</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">ListedColormap</span><span class="p">(</span><span class="n">cell_fills</span><span class="p">),</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
         <span class="k">for</span> <span class="n">column</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">pd_p</span><span class="p">[</span><span class="n">row</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">column</span><span class="p">]</span><span class="si">:</span><span class="s1">.2g</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'white'</span> <span class="k">if</span> <span class="n">matrix</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span> <span class="k">else</span> <span class="s1">'black'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">pd_p</span><span class="p">[</span><span class="n">row</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">column</span><span class="p">]</span><span class="si">:</span><span class="s1">.2g</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span>
+                    <span class="n">color</span><span class="o">=</span><span class="n">_cell_ink</span><span class="p">(</span><span class="n">to_rgb</span><span class="p">(</span><span class="n">cell_fills</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">matrix</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">])])),</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="p">[</span><span class="s1">'D1'</span><span class="p">,</span> <span class="s1">'D2'</span><span class="p">,</span> <span class="s1">'D3'</span><span class="p">])</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="p">[</span><span class="sa">f</span><span class="s1">'T</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s1">'</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)])</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
@@ -7097,7 +7628,42 @@ plot_rejections(compare_procedures(weights_equal), 'Равные веса: си�
          <span class="n">k</span><span class="o">=</span><span class="n">IntSlider</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'k'</span><span class="p">),</span>
          <span class="n">delta</span><span class="o">=</span><span class="n">FloatSlider</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">min</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="nb">max</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s1">'δ'</span><span class="p">));</span>
 </pre></div>
-<div class="clipboard-copy-txt" id="cell-19">def augmented_demo(k: int = 3, delta: float = 1.0) -&gt; None:
+<div class="clipboard-copy-txt" id="cell-19">from matplotlib.colors import to_rgb
+
+
+def _wcag_contrast(a, b):
+    """Отношение контраста WCAG 2.x для двух цветов (0…1 по каналам sRGB)."""
+    def lum(c):
+        f = lambda v: v / 12.92 if v &lt;= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+        r, g, b_ = (f(v) for v in c)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b_
+    la, lb = lum(a), lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def _cell_ink(bg, dark='#1a1a1a', light='#ffffff'):
+    """Чернила для подписи на плашке: из {dark, light} — с большим контрастом к фону (WCAG)."""
+    return dark if _wcag_contrast(to_rgb(dark), bg) &gt;= _wcag_contrast(to_rgb(light), bg) else light
+
+
+def _annot_ink(ax, mesh):
+    """Чернила аннотаций heatmap по WCAG-контрасту с фоном своей ячейки (фон — facecolors mesh)."""
+    mesh.update_scalarmappable()
+    faces = mesh.get_facecolors()
+    arr = np.ma.filled(np.ma.asarray(mesh.get_array(), dtype=float), np.nan)
+    h, w = arr.shape
+    for i in range(h):
+        for j in range(w):
+            if np.isnan(arr[i, j]):
+                continue
+            for t in ax.texts:
+                tx, ty = t.get_position()
+                if abs(tx - (j + 0.5)) &lt; 1e-6 and abs(ty - (i + 0.5)) &lt; 1e-6:
+                    t.set_color(_cell_ink(faces[i * w + j][:3]))
+                    break
+
+
+def augmented_demo(k: int = 3, delta: float = 1.0) -&gt; None:
     """Показывает, какие гипотезы дополненная процедура добавляет к FWER-тесту."""
     base = graph_test(weights_modified, pd_G, pd_p, alpha)
     full = augmented_test(weights_modified, pd_G, pd_p, alpha, k=k, delta=delta)
@@ -7105,11 +7671,13 @@ plot_rejections(compare_procedures(weights_equal), 'Равные веса: си�
     matrix[[index // 3 for index in full], [index % 3 for index in full]] = 2
     matrix[[index // 3 for index in base], [index % 3 for index in base]] = 1
 
+    cell_fills = ['#ECECE8', BLUE, '#DD8452']
     fig, ax = plt.subplots(figsize=(5.5, 4.8))
-    ax.imshow(matrix, cmap=plt.cm.colors.ListedColormap(['#ECECE8', BLUE, '#DD8452']), vmin=0, vmax=2)
+    ax.imshow(matrix, cmap=plt.cm.colors.ListedColormap(cell_fills), vmin=0, vmax=2)
     for row in range(5):
         for column in range(3):
-            ax.text(column, row, f'{pd_p[row * 3 + column]:.2g}', ha='center', va='center', color='white' if matrix[row, column] else 'black', fontsize=9)
+            ax.text(column, row, f'{pd_p[row * 3 + column]:.2g}', ha='center', va='center',
+                    color=_cell_ink(to_rgb(cell_fills[int(matrix[row, column])])), fontsize=9)
     ax.set_xticks(range(3), ['D1', 'D2', 'D3'])
     ax.set_yticks(range(5), [f'T{i}' for i in range(1, 6)])
     ax.grid(False)
@@ -7139,7 +7707,7 @@ interact(augmented_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell122">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell150">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7156,7 +7724,7 @@ interact(augmented_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell123">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell151">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7167,7 +7735,25 @@ interact(augmented_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell124">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell152">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Исследование Pre-RELAX-AHF</strong></p>
+<ul>
+<li><strong>Дизайн:</strong> фаза IIb, три дозы; анализ дозы 30 мкг/кг/день на 9 конечных точках эффективности и вторичной гипотезе безопасности <span class="arithmatex">\(H_{10}\)</span>.</li>
+<li><strong>Правило успеха:</strong> отвергнуть хотя бы 6 из 9 первичных гипотез; только тогда проверяется <span class="arithmatex">\(H_{10}\)</span> — гейткипинг «K из N».</li>
+<li><strong>Реализация:</strong> запутанные графы — отдельный граф Холма для каждого подмножества из 6 гипотез, веса <span class="arithmatex">\(1/84\)</span>; иначе обычный Холм с динамическими весами.</li>
+<li><strong>Симуляция:</strong> 10 000 повторений, <span class="arithmatex">\(\alpha=0.1\)</span>; дополненная процедура поднимает мощность слабой <span class="arithmatex">\(H_8\)</span> с 62% при <span class="arithmatex">\(k=1\)</span> до 87% при <span class="arithmatex">\(k=2\)</span> и 95% при <span class="arithmatex">\(k=3\)</span>.</li>
+<li><strong>Цена:</strong> та же <span class="arithmatex">\(H_9\)</span> (истинная нулевая) при <span class="arithmatex">\(k=2\)</span> отвергается в 65% случаев — это разрешённая k-FWER ложная находка, а не нарушение контроля.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell153">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7181,7 +7767,7 @@ interact(augmented_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell125">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell154">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7236,7 +7822,7 @@ interact(augmented_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell126">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell155">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7418,7 +8004,7 @@ interact(augmented_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell127">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell156">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7439,7 +8025,7 @@ interact(augmented_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell128">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell157">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7456,7 +8042,7 @@ interact(augmented_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell129">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell158">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7467,7 +8053,25 @@ interact(augmented_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell130">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell159">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Исследование ATMOSPHERE</strong></p>
+<ul>
+<li><strong>Дизайн:</strong> три первичные гипотезы (комбинация C vs E, A vs E) и два вторичных семейства <span class="arithmatex">\(\mathcal H_4,\mathcal H_5\)</span>; внутри семейства — Холм, наружу — через <span class="arithmatex">\(\varepsilon\)</span>-рёбра.</li>
+<li><strong>FWER-этап:</strong> при <span class="arithmatex">\(\alpha=0.025\)</span> отвергнуты <span class="arithmatex">\(H_2\)</span>, <span class="arithmatex">\(H_{51}\)</span>, <span class="arithmatex">\(H_{52}\)</span>; после этого ненулевые веса остались только у <span class="arithmatex">\(H_1\)</span> и <span class="arithmatex">\(H_3\)</span>.</li>
+<li><strong>Дополненная процедура:</strong> при <span class="arithmatex">\(k=2\)</span>, <span class="arithmatex">\(\delta=0.5\)</span> дополнительно отвергается <span class="arithmatex">\(H_3\)</span>; при <span class="arithmatex">\(\gamma=0.3\)</span> — то же самое.</li>
+<li><strong>Обобщённые процедуры:</strong> при <span class="arithmatex">\(k=2\)</span> отвергается только <span class="arithmatex">\(H_2\)</span> — меньше, чем у обычного FWER-теста; причина — проблема доноров.</li>
+<li><strong>Практика:</strong> в подтверждающих испытаниях со сложной иерархией используют FWER-граф или дополненную процедуру; обобщённую — с большой осторожностью.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell160">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7493,7 +8097,7 @@ p_1 = 0.1,\quad p_2 = 0.007,\quad p_3 = 0.05,\quad p_{41}=0.0015,\quad p_{42}=0.
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell131">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell161">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7587,7 +8191,7 @@ print('Обобщённая, γ = 0.3:       ', show(generalised_fdp(atm_weights
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell132">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell162">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7604,7 +8208,7 @@ print('Обобщённая, γ = 0.3:       ', show(generalised_fdp(atm_weights
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell133">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell163">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7623,7 +8227,7 @@ print('Обобщённая, γ = 0.3:       ', show(generalised_fdp(atm_weights
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell134">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell164">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

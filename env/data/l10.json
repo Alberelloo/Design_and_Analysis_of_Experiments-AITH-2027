@@ -170,6 +170,23 @@
   },
   {
    "i": 9,
+   "id": "vis26-10-task",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- **Efficacy-стоп** — пересечена граница эффективности: $H_0$ отвергнута, эффект значим, «победили».\n- **Futility-стоп** — эффект, скорее всего, отсутствует или меньше MDE; тест прекращают, чтобы не тратить трафик на бесперспективный эксперимент.\n- Futility отвечает на вопрос: если на промежуточном взгляде эффект слабее MDE, с какой вероятностью тест всё-таки дойдёт до значимости к концу?",
+   "outputs": []
+  },
+  {
+   "i": 10,
    "id": "_JQ_8ameL3vN",
    "type": "markdown",
    "slide": 3,
@@ -185,7 +202,7 @@
    "outputs": []
   },
   {
-   "i": 10,
+   "i": 11,
    "id": "KxeDEYOiFFG0",
    "type": "markdown",
    "slide": 4,
@@ -201,7 +218,24 @@
    "outputs": []
   },
   {
-   "i": 11,
+   "i": 12,
+   "id": "vis26-10-framework",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- **$Z$-шкала:** $Z_t\\sim\\mathcal{N}(\\theta\\sqrt{t},1)$ — безразмерная статистика, но её приращения неудобны для последовательного расчёта.\n- **$B$-шкала:** $B(t)=\\sqrt{t}\\,Z_t$ — процесс с независимыми приращениями $B(t)-B(s)\\sim\\mathcal{N}(\\theta(t-s),t-s)$; границы переводятся умножением на $\\sqrt{t_k}$.\n- **Conditional Power** — вероятность дойти до значимости при заданном $\\theta$; **PPoS** усредняет её по апостериорному распределению $\\theta$.\n- **$\\beta$-spending** — зеркало $\\alpha$-spending: заранее распределяет бюджет futility-стопов по взглядам.",
+   "outputs": []
+  },
+  {
+   "i": 13,
    "id": "md-005",
    "type": "markdown",
    "slide": 5,
@@ -217,7 +251,24 @@
    "outputs": []
   },
   {
-   "i": 12,
+   "i": 14,
+   "id": "vis26-10-zb",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**1.1. $Z$ и $B$ значения**\n\n- **Информация** $I_t=1/SE_t^2=n_t/(2\\sigma^2)$ и доля информации $t=I_t/I_{\\max}\\approx n_t/n_{\\max}$; дрейф $\\theta=\\delta\\sqrt{I_{\\max}}$, поэтому $Z_t\\sim\\mathcal{N}(\\theta\\sqrt{t},1)$.\n- У $Z$ дисперсия всегда 1 и приращения не независимы; у **$B(t)=\\sqrt{t}\\,Z_t$** независимые приращения: $\\mathbb{E}[B(t)]=\\theta t$, $\\mathrm{Var}[B(t)]=t$.\n- $B(t)$ — с точностью до константы накопленная сумма разниц по пользователям, броуновское движение с дрейфом $\\theta$.\n- Границы переводятся между шкалами: $Z_k>e_k\\iff B(t_k)>e_k\\sqrt{t_k}$, $Z_k<f_k\\iff B(t_k)<f_k\\sqrt{t_k}$.",
+   "outputs": []
+  },
+  {
+   "i": 15,
    "id": "code-006",
    "type": "code",
    "slide": 5,
@@ -235,7 +286,7 @@
    "outputs": []
   },
   {
-   "i": 13,
+   "i": 16,
    "id": "DmA-O1l-PSmw",
    "type": "code",
    "slide": 5,
@@ -11719,7 +11770,7 @@
    ]
   },
   {
-   "i": 14,
+   "i": 17,
    "id": "md-008",
    "type": "markdown",
    "slide": 6,
@@ -11735,7 +11786,24 @@
    "outputs": []
   },
   {
-   "i": 15,
+   "i": 18,
+   "id": "vis26-10-cp",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**1.2. Conditional Power (CP)**\n\n- $\\mathrm{CP}(\\theta)=P_\\theta(Z_1>z_{1-\\alpha}\\mid Z_t=z_t)$ — шанс дойти до значимости при текущих данных и заданном дрейфе.\n- В замкнутом виде $\\mathrm{CP}(\\theta)=1-\\Phi\\left(\\frac{z_{1-\\alpha}-\\sqrt{t}\\,z_t-\\theta(1-t)}{\\sqrt{1-t}}\\right)$: при $t\\to0$ это априорная мощность, при $t\\to1$ — ступенька в $z_t=z_{1-\\alpha}$.\n- CP строго растёт по $z_t$ и по $\\theta$, поэтому уравнение $\\mathrm{CP}=\\gamma$ имеет единственный корень, а правило $\\mathrm{CP}<\\gamma$ эквивалентно $z_t<f^{\\mathrm{CP}}(t)$.\n- Какое $\\theta$ подставить: $\\theta=0$ — самый агрессивный вариант, наблюдаемый тренд $\\hat\\theta_t=z_t/\\sqrt{t}$ — оптимистичный, стандарт — $\\theta_{\\mathrm{MDE}}$; типично $\\gamma\\in[0.10,0.20]$.",
+   "outputs": []
+  },
+  {
+   "i": 19,
    "id": "sfH8xemALi06",
    "type": "markdown",
    "slide": 7,
@@ -11751,7 +11819,7 @@
    "outputs": []
   },
   {
-   "i": 16,
+   "i": 20,
    "id": "code-009",
    "type": "code",
    "slide": 7,
@@ -11769,7 +11837,7 @@
    "outputs": []
   },
   {
-   "i": 17,
+   "i": 21,
    "id": "code-010",
    "type": "code",
    "slide": 7,
@@ -12679,7 +12747,7 @@
    ]
   },
   {
-   "i": 18,
+   "i": 22,
    "id": "md-011",
    "type": "markdown",
    "slide": 8,
@@ -12695,7 +12763,7 @@
    "outputs": []
   },
   {
-   "i": 19,
+   "i": 23,
    "id": "DqcI0AO2PEpr",
    "type": "markdown",
    "slide": 8,
@@ -12711,7 +12779,7 @@
    "outputs": []
   },
   {
-   "i": 20,
+   "i": 24,
    "id": "Av2rA3xrM_tL",
    "type": "code",
    "slide": 8,
@@ -13133,8 +13201,8 @@
      }
     },
     "first_text": "",
-    "t_first": 0.25185474399995655,
-    "t_frames": 2.710455326999636,
+    "t_first": 0.4676158050000012,
+    "t_frames": 6.200786232000002,
     "params": [
      {
       "name": "theta",
@@ -13154,7 +13222,7 @@
    }
   },
   {
-   "i": 21,
+   "i": 25,
    "id": "d769lFFbQOuB",
    "type": "markdown",
    "slide": 9,
@@ -13170,7 +13238,7 @@
    "outputs": []
   },
   {
-   "i": 22,
+   "i": 26,
    "id": "Obpj0DuXQFSX",
    "type": "markdown",
    "slide": 9,
@@ -13186,7 +13254,7 @@
    "outputs": []
   },
   {
-   "i": 23,
+   "i": 27,
    "id": "b14-func-md",
    "type": "markdown",
    "slide": 10,
@@ -13202,7 +13270,7 @@
    "outputs": []
   },
   {
-   "i": 24,
+   "i": 28,
    "id": "b14-func",
    "type": "code",
    "slide": 10,
@@ -13220,7 +13288,7 @@
    "outputs": []
   },
   {
-   "i": 25,
+   "i": 29,
    "id": "b14-demo",
    "type": "code",
    "slide": 10,
@@ -13244,7 +13312,7 @@
    ]
   },
   {
-   "i": 26,
+   "i": 30,
    "id": "b14-check",
    "type": "code",
    "slide": 10,
@@ -13268,7 +13336,7 @@
    ]
   },
   {
-   "i": 27,
+   "i": 31,
    "id": "b14-plot",
    "type": "code",
    "slide": 10,
@@ -14173,7 +14241,7 @@
    ]
   },
   {
-   "i": 28,
+   "i": 32,
    "id": "b14-demo-md",
    "type": "markdown",
    "slide": 10,
@@ -14189,7 +14257,7 @@
    "outputs": []
   },
   {
-   "i": 29,
+   "i": 33,
    "id": "md-016",
    "type": "markdown",
    "slide": 11,
@@ -14205,7 +14273,24 @@
    "outputs": []
   },
   {
-   "i": 30,
+   "i": 34,
+   "id": "vis26-10-ppos",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**1.3. Predictive Power (PPoS)**\n\n- $\\mathrm{PPoS}=\\int\\mathrm{CP}(\\theta)\\,\\pi(\\theta\\mid D_t)\\,d\\theta$ — CP, усреднённая по апостериорному распределению эффекта: средние шансы по всем правдоподобным $\\theta$.\n- При априоре $\\theta\\sim\\mathcal{N}(\\theta_0,\\tau^2)$ апостериор нормален с точностью $1/\\sigma_p^2=1/\\tau^2+t$ и средним $\\mu_p=\\sigma_p^2\\left(\\theta_0/\\tau^2+\\sqrt{t}\\,z_t\\right)$.\n- Интеграл берётся в замкнутом виде: $\\mathrm{PPoS}=1-\\Phi\\left(\\frac{z_{1-\\alpha}-\\sqrt{t}\\,z_t-\\mu_p(1-t)}{\\sqrt{(1-t)+(1-t)^2\\sigma_p^2}}\\right)$.\n- CP — частный случай PPoS при prior, сосредоточенном в одной точке ($\\tau\\to0$); выбор prior сильно влияет на результат.",
+   "outputs": []
+  },
+  {
+   "i": 35,
    "id": "8b4ToC1BUr4u",
    "type": "code",
    "slide": 11,
@@ -14639,8 +14724,8 @@
      }
     },
     "first_text": "",
-    "t_first": 0.08387318399991273,
-    "t_frames": 1.468915742000263,
+    "t_first": 0.23055952200000007,
+    "t_frames": 2.0918257920000016,
     "params": [
      {
       "name": "z_t",
@@ -14672,7 +14757,7 @@
    }
   },
   {
-   "i": 31,
+   "i": 36,
    "id": "md-018",
    "type": "markdown",
    "slide": 12,
@@ -14688,7 +14773,24 @@
    "outputs": []
   },
   {
-   "i": 32,
+   "i": 37,
+   "id": "vis26-10-beta",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- **$\\beta$-spending** распределяет $\\beta$ по взглядам так, чтобы суммарная вероятность futility-стопа при $\\theta_{\\mathrm{MDE}}$ была равна $\\beta$; это зеркало $\\alpha$-spending.\n- Спендинг-функции неубывают: $\\alpha(0)=\\beta(0)=0$, $\\alpha(1)=\\alpha$, $\\beta(1)=\\beta$; в лекции $\\beta(t)=\\beta t^{\\rho}$: $\\rho=3$ — O'Brien–Fleming-подобная, $\\rho=1$ — Pocock-подобная.\n- Рекурсия на шкале $B$: на взгляде $k$ отрезаем правый хвост массой $\\Delta\\alpha_k$ под $H_0$ и левый хвост массой $\\Delta\\beta_k$ под $H_1$, затем сворачиваем выжившую плотность с независимым приращением.\n- Ошибка II рода дизайна больше $\\beta$: к futility-стопам добавляются траектории, дошедшие до конца в зазоре $f_K<Z_K\\le e_K$; мощность $1-\\beta$ даёт только $N_{\\max}$, увеличенный в $R$ раз.",
+   "outputs": []
+  },
+  {
+   "i": 38,
    "id": "6_EN73xFVmBi",
    "type": "markdown",
    "slide": 13,
@@ -14710,7 +14812,7 @@
    }
   },
   {
-   "i": 33,
+   "i": 39,
    "id": "l10-recursion-steps",
    "type": "code",
    "slide": 13,
@@ -14724,7 +14826,7 @@
    "prole": null,
    "exec_blocked": null,
    "interactive": false,
-   "source": "# @title Рисунки к шагам 1–3 рекурсии (учебный дизайн из 5 взглядов)\n# Иллюстрация к блоку «Рекурсивный алгоритм расчёта» выше — на том же учебном дизайне, что и анимация\n# assets/l10_recursion.gif (5 взглядов; α = 0.05, β = 0.20; β(t) = β·t³). Рекурсия та же, что в скрипте\n# анимации assets/make_figures.py; все числа на рисунках вычисляются этим кодом.\nimport matplotlib.pyplot as plt\n\nC_EFF, C_FUT, C_LINE = '#1b9e77', '#d95f02', '#555555'   # efficacy (зелёный), futility (оранжевый), линии\n\n\ndef _convolve(p, grid, loc, scale):\n    \"\"\"Шаг 3: свёртка плотности p с независимым приращением N(loc, scale²) — для каждой точки x сетки.\"\"\"\n    dx = grid[1] - grid[0]\n    K = norm.pdf(grid[:, None], loc=grid[None, :] + loc, scale=scale)\n    return (K @ p) * dx\n\n\ndef _cutoff(p, grid, target, tail):\n    \"\"\"Шаг 2: точка отсечения на B-шкале — где масса правого хвоста (tail=True) или левого равна target.\"\"\"\n    dx = grid[1] - grid[0]\n    cdf = np.cumsum(p) * dx\n    vals = (cdf[-1] - cdf) if tail else cdf\n    return grid[int(np.argmin(np.abs(vals - target)))]\n\n\ndef recursion_densities(t, theta, alpha, beta):\n    \"\"\"По каждому взгляду k: плотности B(t_k) доживших траекторий до отсечения (p_eff — под H0, p_fut — под H1),\n    точки отсечения e_k·√t_k и f_k·√t_k, приращения бюджетов Δα_k и Δβ_k.\"\"\"\n    dt = np.diff(np.concatenate(([0.0], t)))                                        # Δ_k = t_k − t_{k−1}\n    grid = np.arange(-6.0, 6.0 + 0.01, 0.01)\n    a_t = 2 - 2 * norm.cdf(norm.ppf(1 - alpha / 2) / np.sqrt(t))                    # α(t), OBF-подобная\n    d_alpha = np.diff(np.concatenate(([0.0], a_t)))\n    d_beta = np.diff(np.concatenate(([0.0], beta * t ** 3)))                          # β(t) = β·t³\n    p_eff = norm.pdf(grid, loc=0.0, scale=math.sqrt(dt[0]))                          # шаг 1: безусловная плотность B(t_1)\n    p_fut = norm.pdf(grid, loc=theta * dt[0], scale=math.sqrt(dt[0]))                #        под H0 и под H1\n    looks = []\n    for k in range(len(t)):\n        eb = _cutoff(p_eff, grid, d_alpha[k], tail=True)       # ∫ от e_k√t_k до ∞ p_eff = Δα_k\n        fb = _cutoff(p_fut, grid, d_beta[k], tail=False)       # ∫ от −∞ до f_k√t_k p_fut = Δβ_k\n        looks.append(dict(t=t[k], p_eff=p_eff, p_fut=p_fut, eb=eb, fb=fb, d_alpha=d_alpha[k], d_beta=d_beta[k]))\n        if k < len(t) - 1:\n            d = dt[k + 1]                                      # шаги 2–3: отсечь и свернуть с N(θΔ, Δ)\n            p_eff = _convolve(p_eff * (grid <= eb), grid, 0.0, math.sqrt(d))                   # non-binding: дрейф 0\n            p_fut = _convolve(p_fut * ((grid > fb) & (grid <= eb)), grid, theta * d, math.sqrt(d))\n    return grid, looks\n\n\ndef mass(p, grid):\n    return float(p.sum() * (grid[1] - grid[0]))\n\n\nt_looks = np.array([0.30, 0.50, 0.70, 0.85, 1.00])                                   # доли информации на 5 взглядах\nalpha_ill, beta_ill = 0.05, 0.20                                                     # односторонние α и β (мощность 80%)\ntheta_ill = norm.ppf(1 - alpha_ill) + norm.ppf(1 - beta_ill)                         # θ_MDE на B-шкале\ngrid, looks = recursion_densities(t_looks, theta_ill, alpha_ill, beta_ill)\nprint(f'учебный дизайн: θ = {theta_ill:.3f}, взгляды t = ' + ', '.join(f'{L[\"t\"]:.2f}' for L in looks))\nfor k, L in enumerate(looks, 1):\n    print(f'взгляд {k} (t = {L[\"t\"]:.2f}): e_{k}√t_{k} = {L[\"eb\"]:.2f}, f_{k}√t_{k} = {L[\"fb\"]:.2f}, '\n          f'Δα_{k} = {L[\"d_alpha\"]:.4f}, Δβ_{k} = {L[\"d_beta\"]:.4f}, масса до отсечения = {mass(L[\"p_fut\"], grid):.3f}')\n\nL1, L2 = looks[0], looks[1]                     # шаги 1–2 — на первом взгляде, шаг 3 — на переходе 1 → 2\nx = np.linspace(-2.4, 3.8, 200)\npe = norm.pdf(x, 0, math.sqrt(L1['t']))\npf = norm.pdf(x, theta_ill * L1['t'], math.sqrt(L1['t']))\n\n# --- шаг 1: инициализация\nfig, ax = plt.subplots(figsize=(9.0, 5.6))\nax.plot(x, pe, color=C_EFF, lw=2.5, label=r'$p_1^{eff}(x)=\\varphi(x;\\,0,\\,t_1)$  под $H_0$ (efficacy)')\nax.fill_between(x, pe, color=C_EFF, alpha=0.12)\nax.plot(x, pf, color=C_FUT, lw=2.5, label=r'$p_1^{fut}(x)=\\varphi(x;\\,\\theta t_1,\\,t_1)$  под $H_1$ (futility)')\nax.fill_between(x, pf, color=C_FUT, alpha=0.12)\nax.axvline(0, color=C_EFF, ls=':', lw=1.3)\nax.axvline(theta_ill * L1['t'], color=C_FUT, ls=':', lw=1.3)\nax.text(0.02, 0.97, 'ещё ни одна траектория\\nне отброшена — это\\nбезусловное распределение $B(t_1)$\\n'\n        + rf'($t_1={L1[\"t\"]:.2f}$, $\\theta t_1={theta_ill * L1[\"t\"]:.2f}$)',\n        transform=ax.transAxes, ha='left', va='top', fontsize=10)\nax.set_title(r'Инициализация: до первого взгляда вся масса на месте, $\\int p_1=1$')\nax.set_xlabel(r'$B(t_1)$ — положение процесса в момент первого взгляда')\nax.set_ylabel('плотность')\nax.set_ylim(0, pe.max() * 1.45)\nax.legend(loc='upper left', bbox_to_anchor=(1.01, 1.0), frameon=False, borderaxespad=0.0)\nfig.tight_layout()\nplt.show()\n\n# --- шаг 2: отсечение хвостов; массы хвостов = приращения бюджетов (по ним и подобраны точки отсечения)\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(12.0, 4.5))\nymax = pe.max() * 2.0\na1.plot(x, pe, color=C_EFF, lw=2.5)\na1.fill_between(x, pe, where=x >= L1['eb'], color=C_EFF, alpha=0.6)\na1.axvline(L1['eb'], color=C_EFF, ls='--', lw=1.8)\na1.annotate('правый хвост\\n' + rf'масса $=\\Delta\\alpha_1={L1[\"d_alpha\"]:.4f}$' + '\\n'\n            + rf'отсечение $e_1\\sqrt{{t_1}}={L1[\"eb\"]:.2f}$',\n            xy=(L1['eb'] + 0.25, norm.pdf(L1['eb'] + 0.25, 0, math.sqrt(L1['t'])) + 0.005),\n            xytext=(x[0] + 0.12, 0.95 * ymax), color=C_EFF, fontsize=10.5, ha='left', va='top',\n            arrowprops=dict(arrowstyle='->', color=C_EFF, lw=1.2))\na1.set_title(r'Efficacy: правый хвост (под $H_0$)')\na1.set_ylabel(r'плотность $p_1^{eff}$')\na2.plot(x, pf, color=C_FUT, lw=2.5)\na2.fill_between(x, pf, where=x <= L1['fb'], color=C_FUT, alpha=0.6)\na2.axvline(L1['fb'], color=C_FUT, ls='--', lw=1.8)\na2.annotate('левый хвост,\\n' + rf'масса $=\\Delta\\beta_1={L1[\"d_beta\"]:.4f}$' + '\\n'\n            + rf'отсечение $f_1\\sqrt{{t_1}}={L1[\"fb\"]:.2f}$',\n            xy=(L1['fb'] - 0.12, norm.pdf(L1['fb'] - 0.12, theta_ill * L1['t'], math.sqrt(L1['t'])) * 0.5),\n            xytext=(x[-1] - 0.12, 0.95 * ymax), color=C_FUT, fontsize=10.5, ha='right', va='top',\n            arrowprops=dict(arrowstyle='->', color=C_FUT, lw=1.2))\na2.set_title(r'Futility: левый хвост (под $H_1$)')\na2.set_ylabel(r'плотность $p_1^{fut}$')\nfor a in (a1, a2):\n    a.set_xlabel(r'$B(t_1)$')\n    a.set_ylim(0, ymax)\n    a.set_xlim(x[0], x[-1])\nfig.suptitle('Шаг 2 — отсечение: направление хвоста задаёт тип контролируемой ошибки', fontsize=13)\nfig.tight_layout(rect=(0, 0, 1, 0.90))\nplt.show()\n\n# --- шаг 3: свёртка выживших (под H1) с независимым приращением N(θΔ, Δ) на переходе от взгляда 1 к взгляду 2\nd = L2['t'] - L1['t']\nshift = theta_ill * d\nkeep = (grid > L1['fb']) & (grid <= L1['eb'])                # область продолжения на B-шкале\np = L1['p_fut']\nstep = 5                                          # для отрисовки — каждая 5-я точка сетки (расчёты — на полной)\nview = (grid >= -3) & (grid <= 5) & (np.arange(len(grid)) % step == 0)\ngx = grid[view]\nfig, (b1, b2) = plt.subplots(2, 1, figsize=(11.5, 9.0), sharex=True)\nb1.plot(gx, p[view], color=C_LINE, lw=1.8, label=r'$p_k(x)$ — дожившие к взгляду $k$')\nxs, ps = grid[::step], p[::step]                 # прореженная сетка — только для отрисовки\nb1.fill_between(xs[xs <= L1['fb']], ps[xs <= L1['fb']], color=C_FUT, alpha=0.5)\nb1.fill_between(xs[xs > L1['eb']], ps[xs > L1['eb']], color=C_EFF, alpha=0.5)\nb1.axvline(L1['fb'], color=C_FUT, ls='--', lw=1.3)\nb1.axvline(L1['eb'], color=C_EFF, ls='--', lw=1.3)\nytop = p.max() * 1.25\nb1.text(L1['fb'] - 0.06, 0.80 * ytop, r'$f_k\\sqrt{t_k}$', color=C_FUT, fontsize=13, ha='right')\nb1.text(L1['eb'] + 0.06, 0.80 * ytop, r'$e_k\\sqrt{t_k}$', color=C_EFF, fontsize=13, ha='left')\nfor x0 in (L1['fb'] + 0.3, 0.5 * (L1['fb'] + L1['eb']), L1['eb'] - 0.3):\n    y0 = np.interp(x0, grid, p) * 0.45\n    b1.annotate('', xy=(x0 + shift, y0), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', color=C_LINE, lw=1.4))\n    b1.plot([x0], [y0], 'o', color=C_LINE, ms=4)\nb1.text(0.5 * (L1['fb'] + L1['eb']) + shift / 2, np.interp(0.5 * (L1['fb'] + L1['eb']), grid, p) * 0.45 + 0.03,\n        r'$+\\theta\\Delta$', ha='center', va='bottom', fontsize=11, color=C_LINE)\nb1.set_ylim(0, ytop)\nb1.set_ylabel('плотность')\nb1.set_title(r'Шаг 3а: выжившая точка $x$ порождает гауссиану $N(x+\\theta\\Delta,\\ \\Delta)$')\nb1.legend(loc='upper left', bbox_to_anchor=(1.01, 1.0), frameon=False, borderaxespad=0.0)\n\n# «капли»: куски области продолжения, каждый свёрнут с приращением; их сумма — p_{k+1}\nedges = np.linspace(L1['fb'], L1['eb'], 9)\ncmap = plt.get_cmap('viridis')\ntotal = np.zeros_like(grid)\nfor j in range(len(edges) - 1):\n    piece = keep & (grid > edges[j]) & (grid <= edges[j + 1])\n    drop = _convolve(p * piece, grid, shift, math.sqrt(d))\n    total += drop\n    b1.fill_between(grid[::step][piece[::step]], p[::step][piece[::step]], color=cmap(j / 8), alpha=0.25, lw=0)\n    b2.plot(gx, drop[view], color=cmap(j / 8), lw=1.0, alpha=0.9)\np_next = L2['p_fut']\nassert np.allclose(total, p_next, atol=1e-6)   # капли складываются ровно в p_{k+1} рекурсии\nb2.plot(gx, p_next[view], color=C_LINE, lw=2.5, label=r'$p_{k+1}(y)$ — свёртка (сумма всех «капель»)')\nb2.fill_between(gx, p_next[view], color='#999999', alpha=0.3)\nb2.plot([], [], color=cmap(0.5), lw=1.0, label='«капли» от кусков области продолжения')\nb2.axvline(theta_ill * L2['t'], color='black', ls=':', lw=1.3)\nb2.text(theta_ill * L2['t'] + 0.06, 1.12 * p_next.max(), rf'$\\theta t_{{k+1}}={theta_ill * L2[\"t\"]:.2f}$', fontsize=10)\nb2.set_ylim(0, p_next.max() * 1.3)\nb2.set_ylabel('плотность')\nb2.set_xlabel(r'$B(t_{k+1})$')\nb2.set_title('Шаг 3б: результат — сдвинутая вправо и размазанная плотность выживших;\\n'\n             + rf'масса упала с {mass(L1[\"p_fut\"], grid):.2f} до {mass(p_next, grid):.2f}'\n             + rf' (пример: $t_k={L1[\"t\"]:.2f}$, $t_{{k+1}}={L2[\"t\"]:.2f}$, $\\Delta={d:.2f}$)', fontsize=11)\nb2.legend(loc='upper left', bbox_to_anchor=(1.01, 1.0), frameon=False, borderaxespad=0.0)\nb2.set_xlim(-3, 5)\nfig.suptitle('Свёртка = «добавить независимое приращение» к каждой выжившей траектории', fontsize=13)\nfig.tight_layout(rect=(0, 0, 1, 0.94), h_pad=2.0)\nplt.show()\n",
+   "source": "# @title Рисунки к шагам 1–3 рекурсии (учебный дизайн из 5 взглядов)\n# Иллюстрация к блоку «Рекурсивный алгоритм расчёта» выше — на том же учебном дизайне, что и анимация\n# assets/l10_recursion.gif (5 взглядов; α = 0.05, β = 0.20; β(t) = β·t³). Рекурсия та же, что в скрипте\n# анимации assets/make_figures.py; все числа на рисунках вычисляются этим кодом.\nimport matplotlib.pyplot as plt\n\nC_EFF, C_FUT, C_LINE = '#1b9e77', '#d95f02', '#555555'   # efficacy (зелёный), futility (оранжевый), линии\n\n\ndef _convolve(p, grid, loc, scale):\n    \"\"\"Шаг 3: свёртка плотности p с независимым приращением N(loc, scale²) — для каждой точки x сетки.\"\"\"\n    dx = grid[1] - grid[0]\n    K = norm.pdf(grid[:, None], loc=grid[None, :] + loc, scale=scale)\n    return (K @ p) * dx\n\n\ndef _cutoff(p, grid, target, tail):\n    \"\"\"Шаг 2: точка отсечения на B-шкале — где масса правого хвоста (tail=True) или левого равна target.\"\"\"\n    dx = grid[1] - grid[0]\n    cdf = np.cumsum(p) * dx\n    vals = (cdf[-1] - cdf) if tail else cdf\n    return grid[int(np.argmin(np.abs(vals - target)))]\n\n\ndef recursion_densities(t, theta, alpha, beta):\n    \"\"\"По каждому взгляду k: плотности B(t_k) доживших траекторий до отсечения (p_eff — под H0, p_fut — под H1),\n    точки отсечения e_k·√t_k и f_k·√t_k, приращения бюджетов Δα_k и Δβ_k.\"\"\"\n    dt = np.diff(np.concatenate(([0.0], t)))                                        # Δ_k = t_k − t_{k−1}\n    grid = np.arange(-6.0, 6.0 + 0.01, 0.01)\n    a_t = 2 - 2 * norm.cdf(norm.ppf(1 - alpha / 2) / np.sqrt(t))                    # α(t), OBF-подобная\n    d_alpha = np.diff(np.concatenate(([0.0], a_t)))\n    d_beta = np.diff(np.concatenate(([0.0], beta * t ** 3)))                          # β(t) = β·t³\n    p_eff = norm.pdf(grid, loc=0.0, scale=math.sqrt(dt[0]))                          # шаг 1: безусловная плотность B(t_1)\n    p_fut = norm.pdf(grid, loc=theta * dt[0], scale=math.sqrt(dt[0]))                #        под H0 и под H1\n    looks = []\n    for k in range(len(t)):\n        eb = _cutoff(p_eff, grid, d_alpha[k], tail=True)       # ∫ от e_k√t_k до ∞ p_eff = Δα_k\n        fb = _cutoff(p_fut, grid, d_beta[k], tail=False)       # ∫ от −∞ до f_k√t_k p_fut = Δβ_k\n        looks.append(dict(t=t[k], p_eff=p_eff, p_fut=p_fut, eb=eb, fb=fb, d_alpha=d_alpha[k], d_beta=d_beta[k]))\n        if k < len(t) - 1:\n            d = dt[k + 1]                                      # шаги 2–3: отсечь и свернуть с N(θΔ, Δ)\n            p_eff = _convolve(p_eff * (grid <= eb), grid, 0.0, math.sqrt(d))                   # non-binding: дрейф 0\n            p_fut = _convolve(p_fut * ((grid > fb) & (grid <= eb)), grid, theta * d, math.sqrt(d))\n    return grid, looks\n\n\ndef mass(p, grid):\n    return float(p.sum() * (grid[1] - grid[0]))\n\n\nt_looks = np.array([0.30, 0.50, 0.70, 0.85, 1.00])                                   # доли информации на 5 взглядах\nalpha_ill, beta_ill = 0.05, 0.20                                                     # односторонние α и β (мощность 80%)\ntheta_ill = norm.ppf(1 - alpha_ill) + norm.ppf(1 - beta_ill)                         # θ_MDE на B-шкале\ngrid, looks = recursion_densities(t_looks, theta_ill, alpha_ill, beta_ill)\nprint(f'учебный дизайн: θ = {theta_ill:.3f}, взгляды t = ' + ', '.join(f'{L[\"t\"]:.2f}' for L in looks))\nfor k, L in enumerate(looks, 1):\n    print(f'взгляд {k} (t = {L[\"t\"]:.2f}): e_{k}√t_{k} = {L[\"eb\"]:.2f}, f_{k}√t_{k} = {L[\"fb\"]:.2f}, '\n          f'Δα_{k} = {L[\"d_alpha\"]:.4f}, Δβ_{k} = {L[\"d_beta\"]:.4f}, масса до отсечения = {mass(L[\"p_fut\"], grid):.3f}')\n\nL1, L2 = looks[0], looks[1]                     # шаги 1–2 — на первом взгляде, шаг 3 — на переходе 1 → 2\nx = np.linspace(-2.4, 3.8, 200)\npe = norm.pdf(x, 0, math.sqrt(L1['t']))\npf = norm.pdf(x, theta_ill * L1['t'], math.sqrt(L1['t']))\n\n# --- шаг 1: инициализация\nfig, ax = plt.subplots(figsize=(9.0, 5.6))\nax.plot(x, pe, color=C_EFF, lw=2.5, label=r'$p_1^{eff}(x)=\\varphi(x;\\,0,\\,t_1)$  под $H_0$ (efficacy)')\nax.fill_between(x, pe, color=C_EFF, alpha=0.12)\nax.plot(x, pf, color=C_FUT, lw=2.5, label=r'$p_1^{fut}(x)=\\varphi(x;\\,\\theta t_1,\\,t_1)$  под $H_1$ (futility)')\nax.fill_between(x, pf, color=C_FUT, alpha=0.12)\nax.axvline(0, color=C_EFF, ls=':', lw=1.3)\nax.axvline(theta_ill * L1['t'], color=C_FUT, ls=':', lw=1.3)\nax.text(0.02, 0.97, 'ещё ни одна траектория\\nне отброшена — это\\nбезусловное распределение $B(t_1)$\\n'\n        + rf'($t_1={L1[\"t\"]:.2f}$, $\\theta t_1={theta_ill * L1[\"t\"]:.2f}$)',\n        transform=ax.transAxes, ha='left', va='top', fontsize=10)\nax.set_title(r'Инициализация: до первого взгляда вся масса на месте, $\\int p_1=1$')\nax.set_xlabel(r'$B(t_1)$ — положение процесса в момент первого взгляда')\nax.set_ylabel('плотность')\nax.set_ylim(0, pe.max() * 1.45)\nax.legend(loc='upper left', bbox_to_anchor=(1.01, 1.0), frameon=False, borderaxespad=0.0)\nfig.tight_layout()\nplt.show()\n\n# --- шаг 2: отсечение хвостов; массы хвостов = приращения бюджетов (по ним и подобраны точки отсечения)\nfig, (a1, a2) = plt.subplots(1, 2, figsize=(13.9, 4.5))\nymax = pe.max() * 2.0\na1.plot(x, pe, color=C_EFF, lw=2.5)\na1.fill_between(x, pe, where=x >= L1['eb'], color=C_EFF, alpha=0.6)\na1.axvline(L1['eb'], color=C_EFF, ls='--', lw=1.8)\na1.annotate('правый хвост\\n' + rf'масса $=\\Delta\\alpha_1={L1[\"d_alpha\"]:.4f}$' + '\\n'\n            + rf'отсечение $e_1\\sqrt{{t_1}}={L1[\"eb\"]:.2f}$',\n            xy=(L1['eb'] + 0.25, norm.pdf(L1['eb'] + 0.25, 0, math.sqrt(L1['t'])) + 0.005),\n            xytext=(x[0] + 0.12, 0.95 * ymax), color=C_EFF, fontsize=10.5, ha='left', va='top',\n            arrowprops=dict(arrowstyle='->', color=C_EFF, lw=1.2))\na1.set_title(r'Efficacy: правый хвост (под $H_0$)')\na1.set_ylabel(r'плотность $p_1^{eff}$')\na2.plot(x, pf, color=C_FUT, lw=2.5)\na2.fill_between(x, pf, where=x <= L1['fb'], color=C_FUT, alpha=0.6)\na2.axvline(L1['fb'], color=C_FUT, ls='--', lw=1.8)\na2.annotate('левый хвост,\\n' + rf'масса $=\\Delta\\beta_1={L1[\"d_beta\"]:.4f}$' + '\\n'\n            + rf'отсечение $f_1\\sqrt{{t_1}}={L1[\"fb\"]:.2f}$',\n            xy=(L1['fb'] - 0.12, norm.pdf(L1['fb'] - 0.12, theta_ill * L1['t'], math.sqrt(L1['t'])) * 0.5),\n            xytext=(x[-1] - 0.12, 0.95 * ymax), color=C_FUT, fontsize=10.5, ha='right', va='top',\n            arrowprops=dict(arrowstyle='->', color=C_FUT, lw=1.2))\na2.set_title(r'Futility: левый хвост (под $H_1$)')\na2.set_ylabel(r'плотность $p_1^{fut}$')\nfor a in (a1, a2):\n    a.set_xlabel(r'$B(t_1)$')\n    a.set_ylim(0, ymax)\n    a.set_xlim(x[0], x[-1])\nfig.suptitle('Шаг 2 — отсечение: направление хвоста задаёт тип контролируемой ошибки', fontsize=13)\nfig.tight_layout(rect=(0, 0, 1, 0.90))\nplt.show()\n\n# --- шаг 3: свёртка выживших (под H1) с независимым приращением N(θΔ, Δ) на переходе от взгляда 1 к взгляду 2\nd = L2['t'] - L1['t']\nshift = theta_ill * d\nkeep = (grid > L1['fb']) & (grid <= L1['eb'])                # область продолжения на B-шкале\np = L1['p_fut']\nstep = 5                                          # для отрисовки — каждая 5-я точка сетки (расчёты — на полной)\nview = (grid >= -3) & (grid <= 5) & (np.arange(len(grid)) % step == 0)\ngx = grid[view]\nfig, (b1, b2) = plt.subplots(2, 1, figsize=(11.5, 9.0), sharex=True)\nb1.plot(gx, p[view], color=C_LINE, lw=1.8, label=r'$p_k(x)$ — дожившие к взгляду $k$')\nxs, ps = grid[::step], p[::step]                 # прореженная сетка — только для отрисовки\nb1.fill_between(xs[xs <= L1['fb']], ps[xs <= L1['fb']], color=C_FUT, alpha=0.5)\nb1.fill_between(xs[xs > L1['eb']], ps[xs > L1['eb']], color=C_EFF, alpha=0.5)\nb1.axvline(L1['fb'], color=C_FUT, ls='--', lw=1.3)\nb1.axvline(L1['eb'], color=C_EFF, ls='--', lw=1.3)\nytop = p.max() * 1.25\nb1.text(L1['fb'] - 0.06, 0.80 * ytop, r'$f_k\\sqrt{t_k}$', color=C_FUT, fontsize=13, ha='right')\nb1.text(L1['eb'] + 0.06, 0.80 * ytop, r'$e_k\\sqrt{t_k}$', color=C_EFF, fontsize=13, ha='left')\nfor x0 in (L1['fb'] + 0.3, 0.5 * (L1['fb'] + L1['eb']), L1['eb'] - 0.3):\n    y0 = np.interp(x0, grid, p) * 0.45\n    b1.annotate('', xy=(x0 + shift, y0), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', color=C_LINE, lw=1.4))\n    b1.plot([x0], [y0], 'o', color=C_LINE, ms=4)\nb1.text(0.5 * (L1['fb'] + L1['eb']) + shift / 2, np.interp(0.5 * (L1['fb'] + L1['eb']), grid, p) * 0.45 + 0.03,\n        r'$+\\theta\\Delta$', ha='center', va='bottom', fontsize=11, color=C_LINE)\nb1.set_ylim(0, ytop)\nb1.set_ylabel('плотность')\nb1.set_title(r'Шаг 3а: выжившая точка $x$ порождает гауссиану $N(x+\\theta\\Delta,\\ \\Delta)$')\nb1.legend(loc='upper left', bbox_to_anchor=(1.01, 1.0), frameon=False, borderaxespad=0.0)\n\n# «капли»: куски области продолжения, каждый свёрнут с приращением; их сумма — p_{k+1}\nedges = np.linspace(L1['fb'], L1['eb'], 9)\ncmap = plt.get_cmap('viridis')\ntotal = np.zeros_like(grid)\nfor j in range(len(edges) - 1):\n    piece = keep & (grid > edges[j]) & (grid <= edges[j + 1])\n    drop = _convolve(p * piece, grid, shift, math.sqrt(d))\n    total += drop\n    b1.fill_between(grid[::step][piece[::step]], p[::step][piece[::step]], color=cmap(j / 8), alpha=0.25, lw=0)\n    b2.plot(gx, drop[view], color=cmap(j / 8), lw=1.0, alpha=0.9)\np_next = L2['p_fut']\nassert np.allclose(total, p_next, atol=1e-6)   # капли складываются ровно в p_{k+1} рекурсии\nb2.plot(gx, p_next[view], color=C_LINE, lw=2.5, label=r'$p_{k+1}(y)$ — свёртка (сумма всех «капель»)')\nb2.fill_between(gx, p_next[view], color='#999999', alpha=0.3)\nb2.plot([], [], color=cmap(0.5), lw=1.0, label='«капли» от кусков области продолжения')\nb2.axvline(theta_ill * L2['t'], color='black', ls=':', lw=1.3)\nb2.text(theta_ill * L2['t'] + 0.06, 1.12 * p_next.max(), rf'$\\theta t_{{k+1}}={theta_ill * L2[\"t\"]:.2f}$', fontsize=10)\nb2.set_ylim(0, p_next.max() * 1.3)\nb2.set_ylabel('плотность')\nb2.set_xlabel(r'$B(t_{k+1})$')\nb2.set_title('Шаг 3б: результат — сдвинутая вправо и размазанная плотность выживших;\\n'\n             + rf'масса упала с {mass(L1[\"p_fut\"], grid):.2f} до {mass(p_next, grid):.2f}'\n             + rf' (пример: $t_k={L1[\"t\"]:.2f}$, $t_{{k+1}}={L2[\"t\"]:.2f}$, $\\Delta={d:.2f}$)', fontsize=11)\nb2.legend(loc='upper left', bbox_to_anchor=(1.01, 1.0), frameon=False, borderaxespad=0.0)\nb2.set_xlim(-3, 5)\nfig.suptitle('Свёртка = «добавить независимое приращение» к каждой выжившей траектории', fontsize=13)\nfig.tight_layout(rect=(0, 0, 1, 0.94), h_pad=2.0)\nplt.show()\n",
    "outputs": [
     {
      "output_type": "stream",
@@ -14758,7 +14860,7 @@
    ],
    "figure_aspects": [
     2.0511,
-    2.7005,
+    3.0133,
     1.7425
    ],
    "figure_min_fonts": [
@@ -14782,7 +14884,7 @@
    ]
   },
   {
-   "i": 34,
+   "i": 40,
    "id": "code-019",
    "type": "code",
    "slide": 13,
@@ -14806,7 +14908,7 @@
    ]
   },
   {
-   "i": 35,
+   "i": 41,
    "id": "code-021",
    "type": "code",
    "slide": 13,
@@ -15743,7 +15845,7 @@
    ]
   },
   {
-   "i": 36,
+   "i": 42,
    "id": "code-inflation",
    "type": "code",
    "slide": 13,
@@ -15767,7 +15869,7 @@
    ]
   },
   {
-   "i": 37,
+   "i": 43,
    "id": "code-027",
    "type": "code",
    "slide": 13,
@@ -15785,7 +15887,7 @@
    "outputs": []
   },
   {
-   "i": 38,
+   "i": 44,
    "id": "code-inflation-check",
    "type": "code",
    "slide": 13,
@@ -15809,7 +15911,7 @@
    ]
   },
   {
-   "i": 39,
+   "i": 45,
    "id": "md-inflation",
    "type": "markdown",
    "slide": 13,
@@ -15825,7 +15927,7 @@
    "outputs": []
   },
   {
-   "i": 40,
+   "i": 46,
    "id": "md-022",
    "type": "markdown",
    "slide": 13,
@@ -15841,7 +15943,7 @@
    "outputs": []
   },
   {
-   "i": 41,
+   "i": 47,
    "id": "code-023",
    "type": "code",
    "slide": 13,
@@ -16853,7 +16955,7 @@
    ]
   },
   {
-   "i": 42,
+   "i": 48,
    "id": "md-024",
    "type": "markdown",
    "slide": 14,
@@ -16869,7 +16971,7 @@
    "outputs": []
   },
   {
-   "i": 43,
+   "i": 49,
    "id": "ba982c5b",
    "type": "markdown",
    "slide": 14,
@@ -16885,7 +16987,7 @@
    "outputs": []
   },
   {
-   "i": 44,
+   "i": 50,
    "id": "code-025-def",
    "type": "code",
    "slide": 14,
@@ -16903,7 +17005,7 @@
    "outputs": []
   },
   {
-   "i": 45,
+   "i": 51,
    "id": "code-025",
    "type": "code",
    "slide": 14,
@@ -17967,7 +18069,7 @@
    ]
   },
   {
-   "i": 46,
+   "i": 52,
    "id": "md-026",
    "type": "markdown",
    "slide": 15,
@@ -17983,7 +18085,24 @@
    "outputs": []
   },
   {
-   "i": 47,
+   "i": 53,
+   "id": "vis26-10-errors",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- **Futility не раздувает $\\alpha$:** он отбрасывает траектории ниже границы, которые и так редко достигали бы efficacy, поэтому вероятность отвергнуть $H_0$ может только уменьшиться.\n- **Futility снижает мощность:** под $H_1$ часть траекторий на раннем взгляде случайно выглядит слабо — futility зря их останавливает; это плата за экономию трафика.\n- В симуляции (19 взглядов, OBF-подобные spending-функции) futility сохраняет ошибку I рода около 5%, а под $H_0$ останавливает 94.1% тестов и тратит в среднем 58.9% данных.",
+   "outputs": []
+  },
+  {
+   "i": 54,
    "id": "code-028",
    "type": "code",
    "slide": 15,
@@ -18011,7 +18130,7 @@
    ]
   },
   {
-   "i": 48,
+   "i": 55,
    "id": "code-029",
    "type": "code",
    "slide": 15,
@@ -18927,7 +19046,7 @@
    ]
   },
   {
-   "i": 49,
+   "i": 56,
    "id": "md-032",
    "type": "markdown",
    "slide": 16,
@@ -18943,7 +19062,24 @@
    "outputs": []
   },
   {
-   "i": 50,
+   "i": 57,
+   "id": "vis26-10-methods",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- Сквозной пример: средний чек, 5 взглядов с $t=0{,}3$ до $t=1$, $\\gamma=0{,}15$; сравниваются фиксированный z-тест, GST с efficacy-границами и варианты с futility.\n- **GST + futility (non-binding)** сохраняет ошибку I рода около 5%, теряет 1.9 п.п. мощности относительно фиксированного z-теста и сокращает средний объём данных под $H_1$ до 74.3%.\n- **CP с $\\theta_{\\mathrm{MDE}}$** даёт почти тот же результат, что $\\beta$-spending; **PPoS со скептическим prior** зря останавливает 40.8% тестов с эффектом и роняет мощность до 58.5%.\n- σ и MDE не меняют операционные характеристики в долях $N_{\\max}$: в дрейфе $\\theta=\\delta\\sqrt{I_{\\max}}$ они сокращаются.",
+   "outputs": []
+  },
+  {
+   "i": 58,
    "id": "a77370df",
    "type": "markdown",
    "slide": 17,
@@ -18959,7 +19095,7 @@
    "outputs": []
   },
   {
-   "i": 51,
+   "i": 59,
    "id": "ec4881ec",
    "type": "markdown",
    "slide": 17,
@@ -18975,7 +19111,7 @@
    "outputs": []
   },
   {
-   "i": 52,
+   "i": 60,
    "id": "code-033",
    "type": "code",
    "slide": 17,
@@ -19003,7 +19139,7 @@
    ]
   },
   {
-   "i": 53,
+   "i": 61,
    "id": "code-033-derived",
    "type": "code",
    "slide": 17,
@@ -19027,7 +19163,7 @@
    ]
   },
   {
-   "i": 54,
+   "i": 62,
    "id": "code-034",
    "type": "code",
    "slide": 17,
@@ -19045,7 +19181,7 @@
    "outputs": []
   },
   {
-   "i": 55,
+   "i": 63,
    "id": "md-035-note",
    "type": "markdown",
    "slide": 17,
@@ -19061,7 +19197,7 @@
    "outputs": []
   },
   {
-   "i": 56,
+   "i": 64,
    "id": "code-035",
    "type": "code",
    "slide": 17,
@@ -19495,8 +19631,8 @@
      }
     },
     "first_text": "",
-    "t_first": 0.8930537490000461,
-    "t_frames": 114.16255067100019,
+    "t_first": 1.2510066379999785,
+    "t_frames": 145.589867577,
     "params": [
      {
       "name": "K",
@@ -19528,7 +19664,7 @@
    }
   },
   {
-   "i": 57,
+   "i": 65,
    "id": "md-sweep-intro",
    "type": "markdown",
    "slide": 17,
@@ -19544,7 +19680,7 @@
    "outputs": []
   },
   {
-   "i": 58,
+   "i": 66,
    "id": "code-sweep-plot",
    "type": "code",
    "slide": 17,
@@ -20616,7 +20752,7 @@
    ]
   },
   {
-   "i": 59,
+   "i": 67,
    "id": "md-heatmap-intro",
    "type": "markdown",
    "slide": 18,
@@ -20632,7 +20768,24 @@
    "outputs": []
   },
   {
-   "i": 60,
+   "i": 68,
+   "id": "vis26-10-asn",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- На карте $(\\theta_{\\text{ожид}},\\theta_{\\text{реал}})$ цвет — экономия ASN от futility, % от $N_{\\max}$.\n- **Правильный дизайн** — диагональ $\\theta_{\\text{ожид}}=\\theta_{\\text{реал}}$: вдоль неё futility экономит от 2.3% до 5.0% от $N_{\\max}$.\n- Ниже диагонали — $\\theta$ переоценили: futility-границы агрессивнее, экономия больше, но часть истинных эффектов останавливается как futility и мощность падает.\n- Выше диагонали — $\\theta$ недооценили: экономия меньше, но и мощность почти не страдает.",
+   "outputs": []
+  },
+  {
+   "i": 69,
    "id": "394a75e0",
    "type": "markdown",
    "slide": 18,
@@ -20648,7 +20801,7 @@
    "outputs": []
   },
   {
-   "i": 61,
+   "i": 70,
    "id": "code-heatmap",
    "type": "code",
    "slide": 18,
@@ -21546,7 +21699,7 @@
    ]
   },
   {
-   "i": 62,
+   "i": 71,
    "id": "md-powerloss-intro",
    "type": "markdown",
    "slide": 19,
@@ -21562,7 +21715,24 @@
    "outputs": []
   },
   {
-   "i": 63,
+   "i": 72,
+   "id": "vis26-10-powerloss",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- Та же сетка (ожидаемый $\\theta$ × реальный $\\theta$), цвет — падение мощности от futility в п.п.; считаем парно на общих траекториях, поэтому значения $\\ge0$.\n- Вдоль диагонали («правильный» дизайн) потеря около $\\theta_{\\mathrm{MDE}}$ — 1.1 п.п.\n- Ниже диагонали (переоценили $\\theta$) потеря мощности резко растёт — до 24.5 п.п. по карте; выше диагонали (недооценили) мощность почти не страдает.",
+   "outputs": []
+  },
+  {
+   "i": 73,
    "id": "1875c353",
    "type": "markdown",
    "slide": 19,
@@ -21578,7 +21748,7 @@
    "outputs": []
   },
   {
-   "i": 64,
+   "i": 74,
    "id": "code-powerloss-heatmap",
    "type": "code",
    "slide": 19,
@@ -22476,7 +22646,7 @@
    ]
   },
   {
-   "i": 65,
+   "i": 75,
    "id": "md-why-max",
    "type": "markdown",
    "slide": 20,
@@ -22492,7 +22662,7 @@
    "outputs": []
   },
   {
-   "i": 66,
+   "i": 76,
    "id": "065a0ed6",
    "type": "markdown",
    "slide": 20,
@@ -22508,7 +22678,7 @@
    "outputs": []
   },
   {
-   "i": 67,
+   "i": 77,
    "id": "ddce9e4c",
    "type": "markdown",
    "slide": 21,
@@ -22524,7 +22694,7 @@
    "outputs": []
   },
   {
-   "i": 68,
+   "i": 78,
    "id": "md-031",
    "type": "markdown",
    "slide": 21,
@@ -22540,7 +22710,41 @@
    "outputs": []
   },
   {
-   "i": 69,
+   "i": 79,
+   "id": "vis26-10-practice",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- **$\\beta$-spending — основа дизайна:** граница $f_k$ фиксируется заранее, вероятность futility-стопа при $\\theta_{\\mathrm{MDE}}$ равна $\\beta$; мощность $1-\\beta$ — только при $N_{\\max}$, увеличенном в $R$ раз.\n- **CP с $\\theta_{\\mathrm{MDE}}$ — понятное правило мониторинга**, его потерю мощности проверяйте симуляцией; **PPoS — только с обоснованным prior**: скептический prior снижает мощность до 58.5%.\n- **Порог $\\gamma$ — не бюджет ошибки II рода:** итоговую потерю мощности считайте симуляцией; типичный диапазон — $\\gamma\\in[0.10,0.20]$.\n- **Non-binding — безопасный дефолт:** binding даёт более низкую $e_k$, но требует автоматического исполнения стопа; отмена binding-стопа поднимает $\\alpha$ выше номинала.\n- Futility-стоп означает «эффект размера MDE вряд ли докажем», а не «эффекта нет»; для утверждения об отсутствии эффекта нужен тест эквивалентности.",
+   "outputs": []
+  },
+  {
+   "i": 80,
+   "id": "vis26-10-when",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**4.1 Когда смотреть**\n\n- **Первый futility-взгляд — не раньше 30–50% информации:** при малом $t$ карта CP почти плоская, судьбу теста решает будущее, а ранний $Z_k$ очень шумный.\n- **Расписание взглядов задаётся в долях информации $t_k$**, а не в календарных днях: spending-функции пересчитываются на фактические $t_k$.\n- **Взглядов немного:** в сквозном примере хватает 5 взглядов с 30% по 100% информации — каждый дополнительный взгляд даёт ещё одну возможность ошибочно остановиться.\n- Если ранний взгляд нужен (например, для контроля деградаций), закладывайте на нём почти нулевой расход $\\beta$.",
+   "outputs": []
+  },
+  {
+   "i": 81,
    "id": "2b4affdb",
    "type": "markdown",
    "slide": 22,
@@ -22556,7 +22760,24 @@
    "outputs": []
   },
   {
-   "i": 70,
+   "i": 82,
+   "id": "vis26-10-summary",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- **Три вида правил:** CP — условная вероятность успеха при фиксированном $\\theta$, PPoS — средняя по prior вероятность, $\\beta$-spending — заранее заданная граница.\n- **Futility не раздувает $\\alpha$**, но снижает мощность и экономит данные; главная экономия — под $H_0$: в симуляции 94.1% «пустых» тестов остановились по futility, используя в среднем 58.9% данных.\n- **Non-binding — безопасный дефолт**; binding даёт более низкую $e_k$ только ценой обязательного стопа.\n- Все параметры futility фиксируются до старта: расписание взглядов, spending-функции, $\\gamma$, $\\theta$ или prior, binding-статус.",
+   "outputs": []
+  },
+  {
+   "i": 83,
    "id": "md-037",
    "type": "markdown",
    "slide": 23,
@@ -22572,7 +22793,24 @@
    "outputs": []
   },
   {
-   "i": 71,
+   "i": 84,
+   "id": "vis26-10-passed",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**Что мы прошли**\n\n- **Аппарат:** $Z_t\\sim\\mathcal{N}(\\theta\\sqrt{t},1)$; $B(t)=\\sqrt{t}\\,Z_t$ — броуновское движение с дрейфом $\\theta$ и независимыми приращениями, на которых держится всё остальное.\n- **CP и PPoS** — правила «стоп» по текущим данным: CP условна по $\\theta$, PPoS усредняет по prior; **$\\beta$-spending** — граница, заданная до старта.\n- **Futility не раздувает ошибку I рода**, но снижает мощность и экономит данные; non-binding безопасен, binding требует обязательного стопа.\n- **Все параметры фиксируются до старта**; futility-стоп означает «эффект размера MDE вряд ли докажем», а не «эффекта нет».",
+   "outputs": []
+  },
+  {
+   "i": 85,
    "id": "l10-sources",
    "type": "markdown",
    "slide": 24,
@@ -22638,7 +22876,7 @@
    "title": "0. Постановка задачи",
    "cells": [
     8,
-    9
+    10
    ],
    "fragments": 0,
    "notes": [],
@@ -22650,7 +22888,7 @@
    "parent": null,
    "title": "1. Математическая разработка подхода",
    "cells": [
-    10
+    11
    ],
    "fragments": 0,
    "notes": [],
@@ -22663,9 +22901,9 @@
    "parent": null,
    "title": "1.1. $Z$ и $B$ значения",
    "cells": [
-    11,
-    12,
-    13
+    13,
+    15,
+    16
    ],
    "fragments": 0,
    "notes": [],
@@ -22677,7 +22915,7 @@
    "parent": null,
    "title": "1.2. Conditional Power (CP)",
    "cells": [
-    14
+    17
    ],
    "fragments": 0,
    "notes": [],
@@ -22689,9 +22927,9 @@
    "parent": null,
    "title": "1.2.1. Построение CP",
    "cells": [
-    15,
-    16,
-    17
+    19,
+    20,
+    21
    ],
    "fragments": 0,
    "notes": [],
@@ -22703,9 +22941,9 @@
    "parent": null,
    "title": "1.2.2. Карта CP",
    "cells": [
-    18,
-    19,
-    20
+    22,
+    23,
+    24
    ],
    "fragments": 0,
    "notes": [],
@@ -22717,8 +22955,8 @@
    "parent": null,
    "title": "1.2.3. Особенность CP",
    "cells": [
-    21,
-    22
+    25,
+    26
    ],
    "fragments": 0,
    "notes": [],
@@ -22730,12 +22968,12 @@
    "parent": null,
    "title": "Функция: решение о futility по своему логу",
    "cells": [
-    23,
-    24,
-    25,
-    26,
     27,
-    28
+    28,
+    29,
+    30,
+    31,
+    32
    ],
    "fragments": 0,
    "notes": [],
@@ -22747,8 +22985,8 @@
    "parent": null,
    "title": "1.3. Predictive Power (PPoS)",
    "cells": [
-    29,
-    30
+    33,
+    35
    ],
    "fragments": 0,
    "notes": [],
@@ -22760,7 +22998,7 @@
    "parent": null,
    "title": "1.4. $\\beta$-spending",
    "cells": [
-    31
+    36
    ],
    "fragments": 0,
    "notes": [],
@@ -22773,16 +23011,16 @@
    "parent": null,
    "title": "1.4.1. Предварительная фиксация futility-границы",
    "cells": [
-    32,
-    33,
-    34,
-    35,
-    36,
-    37,
     38,
     39,
     40,
-    41
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
    ],
    "fragments": 0,
    "notes": [],
@@ -22794,10 +23032,10 @@
    "parent": null,
    "title": "1.4.2. Binding и non-binding фиксация",
    "cells": [
-    42,
-    43,
-    44,
-    45
+    48,
+    49,
+    50,
+    51
    ],
    "fragments": 0,
    "notes": [],
@@ -22809,9 +23047,9 @@
    "parent": null,
    "title": "2. Влияние futility на ошибки I и II рода",
    "cells": [
-    46,
-    47,
-    48
+    52,
+    54,
+    55
    ],
    "fragments": 0,
    "notes": [],
@@ -22823,7 +23061,7 @@
    "parent": null,
    "title": "3. Сравнение всех методов",
    "cells": [
-    49
+    56
    ],
    "fragments": 0,
    "notes": [],
@@ -22836,15 +23074,15 @@
    "parent": null,
    "title": "3.1. Сквозной пример",
    "cells": [
-    50,
-    51,
-    52,
-    53,
-    54,
-    55,
-    56,
-    57,
-    58
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
    ],
    "fragments": 0,
    "notes": [],
@@ -22856,9 +23094,9 @@
    "parent": null,
    "title": "3.2. Насколько страшно ошибиться с $\\theta$: карта экономии ASN",
    "cells": [
-    59,
-    60,
-    61
+    67,
+    69,
+    70
    ],
    "fragments": 0,
    "notes": [],
@@ -22870,9 +23108,9 @@
    "parent": null,
    "title": "3.3. Цена ошибки: падение мощности",
    "cells": [
-    62,
-    63,
-    64
+    71,
+    73,
+    74
    ],
    "fragments": 0,
    "notes": [],
@@ -22884,8 +23122,8 @@
    "parent": null,
    "title": "3.4. Почему максимумы в разных местах",
    "cells": [
-    65,
-    66
+    75,
+    76
    ],
    "fragments": 0,
    "notes": [],
@@ -22897,8 +23135,8 @@
    "parent": null,
    "title": "4. Практические рекомендации",
    "cells": [
-    67,
-    68
+    77,
+    78
    ],
    "fragments": 0,
    "notes": [],
@@ -22910,7 +23148,7 @@
    "parent": null,
    "title": "5. Итоги",
    "cells": [
-    69
+    81
    ],
    "fragments": 0,
    "notes": [],
@@ -22923,7 +23161,7 @@
    "parent": null,
    "title": "Что мы прошли",
    "cells": [
-    70
+    83
    ],
    "fragments": 0,
    "notes": [],
@@ -22935,7 +23173,7 @@
    "parent": null,
    "title": "Источники",
    "cells": [
-    71
+    85
    ],
    "fragments": 0,
    "notes": [],
@@ -22956,67 +23194,67 @@
    "id": "g2",
    "kind": "code",
    "cells": [
-    12,
-    13
+    15,
+    16
    ]
   },
   {
    "id": "g3",
    "kind": "code",
    "cells": [
-    16,
-    17
+    20,
+    21
    ]
   },
   {
    "id": "g4",
    "kind": "code",
    "cells": [
-    24,
-    25,
-    26
+    28,
+    29,
+    30
    ]
   },
   {
    "id": "g5",
    "kind": "code",
    "cells": [
-    34,
-    35,
-    36,
-    37,
-    38
+    40,
+    41,
+    42,
+    43,
+    44
    ]
   },
   {
    "id": "g6",
    "kind": "code",
    "cells": [
-    44,
-    45
+    50,
+    51
    ]
   },
   {
    "id": "g7",
    "kind": "code",
    "cells": [
-    47,
-    48
+    54,
+    55
    ]
   },
   {
    "id": "g8",
    "kind": "code",
    "cells": [
-    52,
-    53,
-    54
+    60,
+    61,
+    62
    ]
   }
  ],
  "deck": {
-  "split": "auto",
-  "draft": true,
+  "split": "marked",
+  "draft": false,
   "slides": [
    {
     "n": 0,
@@ -23046,324 +23284,177 @@
     "n": 2,
     "layout": "text",
     "cells": [
-     2,
-     3,
-     4,
-     5,
-     6,
-     7
-    ],
-    "title": "Библиотеки",
-    "section": "Библиотеки",
-    "figures": 0,
-    "text_chars": 301,
-    "fragments": 0
-   },
-   {
-    "n": 3,
-    "layout": "text",
-    "cells": [
      8,
      9
     ],
     "title": "0. Постановка задачи",
     "section": "0. Постановка задачи",
     "figures": 0,
-    "text_chars": 739,
-    "fragments": 0
+    "text_chars": 397,
+    "fragments": 1
    },
    {
-    "n": 4,
-    "layout": "title",
+    "n": 3,
+    "layout": "text",
     "cells": [
-     10
+     11,
+     12
     ],
     "title": "1. Математическая разработка подхода",
     "section": "1. Математическая разработка подхода",
     "figures": 0,
-    "text_chars": 36,
+    "text_chars": 426,
+    "fragments": 1
+   },
+   {
+    "n": 4,
+    "layout": "text",
+    "cells": [
+     14
+    ],
+    "title": "1.1. $Z$ и $B$ значения",
+    "section": "1. Математическая разработка подхода",
+    "figures": 0,
+    "text_chars": 293,
     "fragments": 0
    },
    {
     "n": 5,
     "layout": "text",
     "cells": [
-     11,
-     12,
-     13
-    ],
-    "title": "1.1. $Z$ и $B$ значения",
-    "section": "1. Математическая разработка подхода",
-    "figures": 1,
-    "text_chars": 3099,
-    "fragments": 0
-   },
-   {
-    "n": 6,
-    "layout": "title",
-    "cells": [
-     14
+     18
     ],
     "title": "1.2. Conditional Power (CP)",
     "section": "1. Математическая разработка подхода",
     "figures": 0,
-    "text_chars": 1803,
+    "text_chars": 369,
+    "fragments": 0
+   },
+   {
+    "n": 6,
+    "layout": "text",
+    "cells": [
+     34
+    ],
+    "title": "1.3. Predictive Power (PPoS)",
+    "section": "1. Математическая разработка подхода",
+    "figures": 0,
+    "text_chars": 338,
     "fragments": 0
    },
    {
     "n": 7,
     "layout": "text",
     "cells": [
-     15,
-     16,
-     17
+     36,
+     37
     ],
-    "title": "1.2.1. Построение CP",
+    "title": "1.4. $\\beta$-spending",
     "section": "1. Математическая разработка подхода",
-    "figures": 1,
-    "text_chars": 20,
-    "fragments": 0
+    "figures": 0,
+    "text_chars": 536,
+    "fragments": 1
    },
    {
     "n": 8,
     "layout": "text",
     "cells": [
-     18,
-     19,
-     20
+     52,
+     53
     ],
-    "title": "1.2.2. Карта CP",
-    "section": "1. Математическая разработка подхода",
-    "figures": 1,
-    "text_chars": 574,
-    "fragments": 0
+    "title": "2. Влияние futility на ошибки I и II рода",
+    "section": "2. Влияние futility на ошибки I и II рода",
+    "figures": 0,
+    "text_chars": 1174,
+    "fragments": 1
    },
    {
     "n": 9,
     "layout": "text",
     "cells": [
-     21,
-     22
+     56,
+     57
     ],
-    "title": "1.2.3. Особенность CP",
-    "section": "1. Математическая разработка подхода",
+    "title": "3. Сравнение всех методов",
+    "section": "3. Сравнение всех методов",
     "figures": 0,
-    "text_chars": 477,
-    "fragments": 0
+    "text_chars": 564,
+    "fragments": 1
    },
    {
     "n": 10,
     "layout": "text",
     "cells": [
-     23,
-     24,
-     25,
-     26,
-     27,
-     28
+     67,
+     68
     ],
-    "title": "Функция: решение о futility по своему логу",
-    "section": "1. Математическая разработка подхода",
-    "figures": 1,
-    "text_chars": 4042,
-    "fragments": 0
+    "title": "3.2. Насколько страшно ошибиться с $\\theta$: карта экономии ASN",
+    "section": "3. Сравнение всех методов",
+    "figures": 0,
+    "text_chars": 424,
+    "fragments": 1
    },
    {
     "n": 11,
     "layout": "text",
     "cells": [
-     29,
-     30
+     71,
+     72
     ],
-    "title": "1.3. Predictive Power (PPoS)",
-    "section": "1. Математическая разработка подхода",
-    "figures": 1,
-    "text_chars": 791,
-    "fragments": 0
+    "title": "3.3. Цена ошибки: падение мощности",
+    "section": "3. Сравнение всех методов",
+    "figures": 0,
+    "text_chars": 378,
+    "fragments": 1
    },
    {
     "n": 12,
-    "layout": "title",
+    "layout": "text",
     "cells": [
-     31
+     77,
+     79
     ],
-    "title": "1.4. $\\beta$-spending",
-    "section": "1. Математическая разработка подхода",
+    "title": "4. Практические рекомендации",
+    "section": "4. Практические рекомендации",
     "figures": 0,
-    "text_chars": 14,
-    "fragments": 0
+    "text_chars": 739,
+    "fragments": 1
    },
    {
     "n": 13,
-    "layout": "columns",
+    "layout": "text",
     "cells": [
-     32,
-     33,
-     34,
-     35,
-     36,
-     37,
-     38,
-     39,
-     40,
-     41
+     80
     ],
-    "title": "1.4.1. Предварительная фиксация futility-границы",
-    "section": "1. Математическая разработка подхода",
-    "figures": 3,
-    "text_chars": 6442,
-    "fragments": 0,
-    "layout_error": "columns_max"
+    "title": "4.1 Когда смотреть",
+    "section": "4. Практические рекомендации",
+    "figures": 0,
+    "text_chars": 557,
+    "fragments": 0
    },
    {
     "n": 14,
     "layout": "text",
     "cells": [
-     42,
-     43,
-     44,
-     45
+     81,
+     82
     ],
-    "title": "1.4.2. Binding и non-binding фиксация",
-    "section": "1. Математическая разработка подхода",
-    "figures": 1,
-    "text_chars": 1745,
-    "fragments": 0
+    "title": "5. Итоги",
+    "section": "5. Итоги",
+    "figures": 0,
+    "text_chars": 549,
+    "fragments": 1
    },
    {
     "n": 15,
     "layout": "text",
     "cells": [
-     46,
-     47,
-     48
-    ],
-    "title": "2. Влияние futility на ошибки I и II рода",
-    "section": "2. Влияние futility на ошибки I и II рода",
-    "figures": 1,
-    "text_chars": 685,
-    "fragments": 0
-   },
-   {
-    "n": 16,
-    "layout": "title",
-    "cells": [
-     49
-    ],
-    "title": "3. Сравнение всех методов",
-    "section": "3. Сравнение всех методов",
-    "figures": 0,
-    "text_chars": 25,
-    "fragments": 0
-   },
-   {
-    "n": 17,
-    "layout": "columns",
-    "cells": [
-     50,
-     51,
-     52,
-     53,
-     54,
-     55,
-     56,
-     57,
-     58
-    ],
-    "title": "3.1. Сквозной пример",
-    "section": "3. Сравнение всех методов",
-    "figures": 2,
-    "text_chars": 2492,
-    "fragments": 0
-   },
-   {
-    "n": 18,
-    "layout": "text",
-    "cells": [
-     59,
-     60,
-     61
-    ],
-    "title": "3.2. Насколько страшно ошибиться с $\\theta$: карта экономии ASN",
-    "section": "3. Сравнение всех методов",
-    "figures": 1,
-    "text_chars": 654,
-    "fragments": 0
-   },
-   {
-    "n": 19,
-    "layout": "text",
-    "cells": [
-     62,
-     63,
-     64
-    ],
-    "title": "3.3. Цена ошибки: падение мощности",
-    "section": "3. Сравнение всех методов",
-    "figures": 1,
-    "text_chars": 535,
-    "fragments": 0
-   },
-   {
-    "n": 20,
-    "layout": "text",
-    "cells": [
-     65,
-     66
-    ],
-    "title": "3.4. Почему максимумы в разных местах",
-    "section": "3. Сравнение всех методов",
-    "figures": 0,
-    "text_chars": 1305,
-    "fragments": 0
-   },
-   {
-    "n": 21,
-    "layout": "text",
-    "cells": [
-     67,
-     68
-    ],
-    "title": "4. Практические рекомендации",
-    "section": "4. Практические рекомендации",
-    "figures": 0,
-    "text_chars": 7918,
-    "fragments": 0
-   },
-   {
-    "n": 22,
-    "layout": "title",
-    "cells": [
-     69
-    ],
-    "title": "5. Итоги",
-    "section": "5. Итоги",
-    "figures": 0,
-    "text_chars": 8,
-    "fragments": 0
-   },
-   {
-    "n": 23,
-    "layout": "title",
-    "cells": [
-     70
+     84
     ],
     "title": "Что мы прошли",
     "section": "5. Итоги",
     "figures": 0,
-    "text_chars": 5050,
-    "fragments": 0
-   },
-   {
-    "n": 24,
-    "layout": "title",
-    "cells": [
-     71
-    ],
-    "title": "Источники",
-    "section": "Источники",
-    "figures": 0,
-    "text_chars": 1042,
+    "text_chars": 511,
     "fragments": 0
    }
   ]

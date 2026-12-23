@@ -3124,6 +3124,21 @@ design
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Efficacy-стоп</strong> — пересечена граница эффективности: <span class="arithmatex">\(H_0\)</span> отвергнута, эффект значим, «победили».</li>
+<li><strong>Futility-стоп</strong> — эффект, скорее всего, отсутствует или меньше MDE; тест прекращают, чтобы не тратить трафик на бесперспективный эксперимент.</li>
+<li>Futility отвечает на вопрос: если на промежуточном взгляде эффект слабее MDE, с какой вероятностью тест всё-таки дойдёт до значимости к концу?</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell011">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Есть две разновидности ранней остановки эксперимента:</p>
 <ul>
 <li><strong>Остановка по эффективности (efficacy)</strong> — пересечена граница эффективности: <span class="arithmatex">\(H_0\)</span> отвергнута до окончания эксперимента, эффект статистически значим. Останавливаемся, потому что <em>победили</em>.</li>
@@ -3138,7 +3153,7 @@ design
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell011">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3149,7 +3164,23 @@ design
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell013">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong><span class="arithmatex">\(Z\)</span>-шкала:</strong> <span class="arithmatex">\(Z_t\sim\mathcal{N}(\theta\sqrt{t},1)\)</span> — безразмерная статистика, но её приращения неудобны для последовательного расчёта.</li>
+<li><strong><span class="arithmatex">\(B\)</span>-шкала:</strong> <span class="arithmatex">\(B(t)=\sqrt{t}\,Z_t\)</span> — процесс с независимыми приращениями <span class="arithmatex">\(B(t)-B(s)\sim\mathcal{N}(\theta(t-s),t-s)\)</span>; границы переводятся умножением на <span class="arithmatex">\(\sqrt{t_k}\)</span>.</li>
+<li><strong>Conditional Power</strong> — вероятность дойти до значимости при заданном <span class="arithmatex">\(\theta\)</span>; <strong>PPoS</strong> усредняет её по апостериорному распределению <span class="arithmatex">\(\theta\)</span>.</li>
+<li><strong><span class="arithmatex">\(\beta\)</span>-spending</strong> — зеркало <span class="arithmatex">\(\alpha\)</span>-spending: заранее распределяет бюджет futility-стопов по взглядам.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell014">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3246,8 +3277,25 @@ B(t)-B(s)\sim\mathcal N(\theta(t-s),t-s)\]</div></p>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell015">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>1.1. <span class="arithmatex">\(Z\)</span> и <span class="arithmatex">\(B\)</span> значения</strong></p>
+<ul>
+<li><strong>Информация</strong> <span class="arithmatex">\(I_t=1/SE_t^2=n_t/(2\sigma^2)\)</span> и доля информации <span class="arithmatex">\(t=I_t/I_{\max}\approx n_t/n_{\max}\)</span>; дрейф <span class="arithmatex">\(\theta=\delta\sqrt{I_{\max}}\)</span>, поэтому <span class="arithmatex">\(Z_t\sim\mathcal{N}(\theta\sqrt{t},1)\)</span>.</li>
+<li>У <span class="arithmatex">\(Z\)</span> дисперсия всегда 1 и приращения не независимы; у <strong><span class="arithmatex">\(B(t)=\sqrt{t}\,Z_t\)</span></strong> независимые приращения: <span class="arithmatex">\(\mathbb{E}[B(t)]=\theta t\)</span>, <span class="arithmatex">\(\mathrm{Var}[B(t)]=t\)</span>.</li>
+<li><span class="arithmatex">\(B(t)\)</span> — с точностью до константы накопленная сумма разниц по пользователям, броуновское движение с дрейфом <span class="arithmatex">\(\theta\)</span>.</li>
+<li>Границы переводятся между шкалами: <span class="arithmatex">\(Z_k&gt;e_k\iff B(t_k)&gt;e_k\sqrt{t_k}\)</span>, <span class="arithmatex">\(Z_k&lt;f_k\iff B(t_k)&lt;f_k\sqrt{t_k}\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell013">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell016">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3297,7 +3345,7 @@ def simulate_b(rng, theta: float, t: np.ndarray, n_sim: int = 200) -&gt; np.ndar
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell014">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell017">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3505,7 +3553,7 @@ fig</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell015">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell018">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3553,7 +3601,24 @@ $$\mathrm{CP}(\theta)=P \left(\frac{Z_1-\mu}{\sigma}&gt;\frac{z_{1-\alpha}-\mu}{
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>1.2. Conditional Power (CP)</strong></p>
+<ul>
+<li><span class="arithmatex">\(\mathrm{CP}(\theta)=P_\theta(Z_1&gt;z_{1-\alpha}\mid Z_t=z_t)\)</span> — шанс дойти до значимости при текущих данных и заданном дрейфе.</li>
+<li>В замкнутом виде <span class="arithmatex">\(\mathrm{CP}(\theta)=1-\Phi\left(\frac{z_{1-\alpha}-\sqrt{t}\,z_t-\theta(1-t)}{\sqrt{1-t}}\right)\)</span>: при <span class="arithmatex">\(t\to0\)</span> это априорная мощность, при <span class="arithmatex">\(t\to1\)</span> — ступенька в <span class="arithmatex">\(z_t=z_{1-\alpha}\)</span>.</li>
+<li>CP строго растёт по <span class="arithmatex">\(z_t\)</span> и по <span class="arithmatex">\(\theta\)</span>, поэтому уравнение <span class="arithmatex">\(\mathrm{CP}=\gamma\)</span> имеет единственный корень, а правило <span class="arithmatex">\(\mathrm{CP}&lt;\gamma\)</span> эквивалентно <span class="arithmatex">\(z_t&lt;f^{\mathrm{CP}}(t)\)</span>.</li>
+<li>Какое <span class="arithmatex">\(\theta\)</span> подставить: <span class="arithmatex">\(\theta=0\)</span> — самый агрессивный вариант, наблюдаемый тренд <span class="arithmatex">\(\hat\theta_t=z_t/\sqrt{t}\)</span> — оптимистичный, стандарт — <span class="arithmatex">\(\theta_{\mathrm{MDE}}\)</span>; типично <span class="arithmatex">\(\gamma\in[0.10,0.20]\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell020">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3565,7 +3630,7 @@ $$\mathrm{CP}(\theta)=P \left(\frac{Z_1-\mu}{\sigma}&gt;\frac{z_{1-\alpha}-\mu}{
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_core">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_core" id="cell-id=cell017">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_core" id="cell-id=cell021">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3630,7 +3695,7 @@ def ppos(z_t, t, theta0, tau, z_alpha=1.6448536):
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell018">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell022">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3695,7 +3760,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3706,7 +3771,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell020">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3723,7 +3788,7 @@ fig
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell021">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell025">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3932,7 +3997,7 @@ interact(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell022">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell026">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3943,7 +4008,7 @@ interact(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell027">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3954,7 +4019,7 @@ interact(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell024">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell028">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3980,7 +4045,7 @@ interact(
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell025">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell029">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4261,7 +4326,7 @@ def futility_decision(df: pd.DataFrame, group_col: str, value_col: str, control,
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell026">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell030">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4352,7 +4417,7 @@ print(futility_table.round({'CP': 4, 't': 4, 'z_t': 3, 'theta_mde': 3, 'estimate
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell027">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell031">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4446,7 +4511,7 @@ B14 сверка с лекцией: OK
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell028">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell032">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4486,7 +4551,7 @@ B14 сверка с лекцией: OK
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_hide-input">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_hide-input" id="cell-id=cell029">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_hide-input" id="cell-id=cell033">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -4498,7 +4563,7 @@ B14 сверка с лекцией: OK
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell030">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell034">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4516,7 +4581,7 @@ B14 сверка с лекцией: OK
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell035">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4560,8 +4625,25 @@ B14 сверка с лекцией: OK
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell036">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>1.3. Predictive Power (PPoS)</strong></p>
+<ul>
+<li><span class="arithmatex">\(\mathrm{PPoS}=\int\mathrm{CP}(\theta)\,\pi(\theta\mid D_t)\,d\theta\)</span> — CP, усреднённая по апостериорному распределению эффекта: средние шансы по всем правдоподобным <span class="arithmatex">\(\theta\)</span>.</li>
+<li>При априоре <span class="arithmatex">\(\theta\sim\mathcal{N}(\theta_0,\tau^2)\)</span> апостериор нормален с точностью <span class="arithmatex">\(1/\sigma_p^2=1/\tau^2+t\)</span> и средним <span class="arithmatex">\(\mu_p=\sigma_p^2\left(\theta_0/\tau^2+\sqrt{t}\,z_t\right)\)</span>.</li>
+<li>Интеграл берётся в замкнутом виде: <span class="arithmatex">\(\mathrm{PPoS}=1-\Phi\left(\frac{z_{1-\alpha}-\sqrt{t}\,z_t-\mu_p(1-t)}{\sqrt{(1-t)+(1-t)^2\sigma_p^2}}\right)\)</span>.</li>
+<li>CP — частный случай PPoS при prior, сосредоточенном в одной точке (<span class="arithmatex">\(\tau\to0\)</span>); выбор prior сильно влияет на результат.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell032">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell037">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4820,7 +4902,7 @@ interact(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell038">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4831,7 +4913,23 @@ interact(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell034">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell039">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong><span class="arithmatex">\(\beta\)</span>-spending</strong> распределяет <span class="arithmatex">\(\beta\)</span> по взглядам так, чтобы суммарная вероятность futility-стопа при <span class="arithmatex">\(\theta_{\mathrm{MDE}}\)</span> была равна <span class="arithmatex">\(\beta\)</span>; это зеркало <span class="arithmatex">\(\alpha\)</span>-spending.</li>
+<li>Спендинг-функции неубывают: <span class="arithmatex">\(\alpha(0)=\beta(0)=0\)</span>, <span class="arithmatex">\(\alpha(1)=\alpha\)</span>, <span class="arithmatex">\(\beta(1)=\beta\)</span>; в лекции <span class="arithmatex">\(\beta(t)=\beta t^{\rho}\)</span>: <span class="arithmatex">\(\rho=3\)</span> — O'Brien–Fleming-подобная, <span class="arithmatex">\(\rho=1\)</span> — Pocock-подобная.</li>
+<li>Рекурсия на шкале <span class="arithmatex">\(B\)</span>: на взгляде <span class="arithmatex">\(k\)</span> отрезаем правый хвост массой <span class="arithmatex">\(\Delta\alpha_k\)</span> под <span class="arithmatex">\(H_0\)</span> и левый хвост массой <span class="arithmatex">\(\Delta\beta_k\)</span> под <span class="arithmatex">\(H_1\)</span>, затем сворачиваем выжившую плотность с независимым приращением.</li>
+<li>Ошибка II рода дизайна больше <span class="arithmatex">\(\beta\)</span>: к futility-стопам добавляются траектории, дошедшие до конца в зазоре <span class="arithmatex">\(f_K&lt;Z_K\le e_K\)</span>; мощность <span class="arithmatex">\(1-\beta\)</span> даёт только <span class="arithmatex">\(N_{\max}\)</span>, увеличенный в <span class="arithmatex">\(R\)</span> раз.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell040">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4915,7 +5013,7 @@ interact(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell035">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell041">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5006,7 +5104,7 @@ interact(
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
 <span class="c1"># --- шаг 2: отсечение хвостов; массы хвостов = приращения бюджетов (по ним и подобраны точки отсечения)</span>
-<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">a2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">12.0</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">a1</span><span class="p">,</span> <span class="n">a2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">13.9</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">))</span>
 <span class="n">ymax</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">*</span> <span class="mf">2.0</span>
 <span class="n">a1</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">pe</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">C_EFF</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
 <span class="n">a1</span><span class="o">.</span><span class="n">fill_between</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">pe</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">x</span> <span class="o">&gt;=</span> <span class="n">L1</span><span class="p">[</span><span class="s1">'eb'</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="n">C_EFF</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
@@ -5100,7 +5198,7 @@ interact(
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_hide-input">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_hide-input" id="cell-id=cell036">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_hide-input" id="cell-id=cell042">
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -5139,7 +5237,7 @@ interact(
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_core">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_core" id="cell-id=cell037">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_core" id="cell-id=cell043">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5317,7 +5415,7 @@ Pocock-подобная β(t) = β·t: β(0.5) = 0.10
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell038">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell044">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5392,7 +5490,7 @@ fig
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_core">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_core" id="cell-id=cell039">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_core" id="cell-id=cell045">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5505,7 +5603,7 @@ N_max на группу: без инфляции 1237, с инфляцией 138
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_core">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_core" id="cell-id=cell040">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_core" id="cell-id=cell046">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5630,7 +5728,7 @@ def oc(theta, t, eff, fut, n_sim=50000, **kw):
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell041">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell047">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5709,7 +5807,7 @@ MC-ошибка доли около 0.8 при 50000 повторах: ±0.0018
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell042">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell048">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5720,7 +5818,7 @@ MC-ошибка доли около 0.8 при 50000 повторах: ±0.0018
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell043">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell049">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5736,7 +5834,7 @@ MC-ошибка доли около 0.8 при 50000 повторах: ±0.0018
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell044">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell050">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5931,7 +6029,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell045">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell051">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5942,7 +6040,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell046">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5961,7 +6059,7 @@ fig
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_core">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_core" id="cell-id=cell047">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_core" id="cell-id=cell053">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6020,7 +6118,7 @@ fig
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell048">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell054">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6165,7 +6263,7 @@ max |f_k(binding) − f_k(non-binding)| = 0.010
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell049">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell055">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6181,8 +6279,23 @@ max |f_k(binding) − f_k(non-binding)| = 0.010
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell056">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Futility не раздувает <span class="arithmatex">\(\alpha\)</span>:</strong> он отбрасывает траектории ниже границы, которые и так редко достигали бы efficacy, поэтому вероятность отвергнуть <span class="arithmatex">\(H_0\)</span> может только уменьшиться.</li>
+<li><strong>Futility снижает мощность:</strong> под <span class="arithmatex">\(H_1\)</span> часть траекторий на раннем взгляде случайно выглядит слабо — futility зря их останавливает; это плата за экономию трафика.</li>
+<li>В симуляции (19 взглядов, OBF-подобные spending-функции) futility сохраняет ошибку I рода около 5%, а под <span class="arithmatex">\(H_0\)</span> останавливает 94.1% тестов и тратит в среднем 58.9% данных.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell050">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell057">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6319,7 +6432,7 @@ mc
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell051">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell058">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6390,7 +6503,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell052">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell059">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6401,7 +6514,23 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell053">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell060">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>Сквозной пример: средний чек, 5 взглядов с <span class="arithmatex">\(t=0{,}3\)</span> до <span class="arithmatex">\(t=1\)</span>, <span class="arithmatex">\(\gamma=0{,}15\)</span>; сравниваются фиксированный z-тест, GST с efficacy-границами и варианты с futility.</li>
+<li><strong>GST + futility (non-binding)</strong> сохраняет ошибку I рода около 5%, теряет 1.9 п.п. мощности относительно фиксированного z-теста и сокращает средний объём данных под <span class="arithmatex">\(H_1\)</span> до 74.3%.</li>
+<li><strong>CP с <span class="arithmatex">\(\theta_{\mathrm{MDE}}\)</span></strong> даёт почти тот же результат, что <span class="arithmatex">\(\beta\)</span>-spending; <strong>PPoS со скептическим prior</strong> зря останавливает 40.8% тестов с эффектом и роняет мощность до 58.5%.</li>
+<li>σ и MDE не меняют операционные характеристики в долях <span class="arithmatex">\(N_{\max}\)</span>: в дрейфе <span class="arithmatex">\(\theta=\delta\sqrt{I_{\max}}\)</span> они сокращаются.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell061">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6412,7 +6541,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell054">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell062">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6425,7 +6554,7 @@ fig
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_core">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_core" id="cell-id=cell055">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_core" id="cell-id=cell063">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6658,7 +6787,7 @@ cmp_view
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell056">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell064">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6720,7 +6849,7 @@ print(f"экономия данных при H1 у GST + futility: {100 * (1 - v
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell057">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell065">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6804,7 +6933,7 @@ print(f"экономия данных при H1 у GST + futility: {100 * (1 - v
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell058">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell066">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6816,7 +6945,7 @@ print(f"экономия данных при H1 у GST + futility: {100 * (1 - v
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell059">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell067">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6874,7 +7003,7 @@ interact(plot_comparison,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell060">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell068">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6892,7 +7021,7 @@ interact(plot_comparison,
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell061">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell069">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7083,7 +7212,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell062">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell070">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7094,7 +7223,23 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell063">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell071">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>На карте <span class="arithmatex">\((\theta_{\text{ожид}},\theta_{\text{реал}})\)</span> цвет — экономия ASN от futility, % от <span class="arithmatex">\(N_{\max}\)</span>.</li>
+<li><strong>Правильный дизайн</strong> — диагональ <span class="arithmatex">\(\theta_{\text{ожид}}=\theta_{\text{реал}}\)</span>: вдоль неё futility экономит от 2.3% до 5.0% от <span class="arithmatex">\(N_{\max}\)</span>.</li>
+<li>Ниже диагонали — <span class="arithmatex">\(\theta\)</span> переоценили: futility-границы агрессивнее, экономия больше, но часть истинных эффектов останавливается как futility и мощность падает.</li>
+<li>Выше диагонали — <span class="arithmatex">\(\theta\)</span> недооценили: экономия меньше, но и мощность почти не страдает.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell072">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7112,7 +7257,7 @@ fig
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell064">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell073">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7238,7 +7383,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell065">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell074">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7249,7 +7394,22 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell066">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell075">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>Та же сетка (ожидаемый <span class="arithmatex">\(\theta\)</span> × реальный <span class="arithmatex">\(\theta\)</span>), цвет — падение мощности от futility в п.п.; считаем парно на общих траекториях, поэтому значения <span class="arithmatex">\(\ge0\)</span>.</li>
+<li>Вдоль диагонали («правильный» дизайн) потеря около <span class="arithmatex">\(\theta_{\mathrm{MDE}}\)</span> — 1.1 п.п.</li>
+<li>Ниже диагонали (переоценили <span class="arithmatex">\(\theta\)</span>) потеря мощности резко растёт — до 24.5 п.п. по карте; выше диагонали (недооценили) мощность почти не страдает.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell076">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7261,7 +7421,7 @@ fig
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell067">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell077">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7417,7 +7577,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell068">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell078">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7428,7 +7588,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell069">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell079">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7444,7 +7604,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell070">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell080">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7455,7 +7615,7 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell071">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell081">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7531,7 +7691,41 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell072">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell082">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong><span class="arithmatex">\(\beta\)</span>-spending — основа дизайна:</strong> граница <span class="arithmatex">\(f_k\)</span> фиксируется заранее, вероятность futility-стопа при <span class="arithmatex">\(\theta_{\mathrm{MDE}}\)</span> равна <span class="arithmatex">\(\beta\)</span>; мощность <span class="arithmatex">\(1-\beta\)</span> — только при <span class="arithmatex">\(N_{\max}\)</span>, увеличенном в <span class="arithmatex">\(R\)</span> раз.</li>
+<li><strong>CP с <span class="arithmatex">\(\theta_{\mathrm{MDE}}\)</span> — понятное правило мониторинга</strong>, его потерю мощности проверяйте симуляцией; <strong>PPoS — только с обоснованным prior</strong>: скептический prior снижает мощность до 58.5%.</li>
+<li><strong>Порог <span class="arithmatex">\(\gamma\)</span> — не бюджет ошибки II рода:</strong> итоговую потерю мощности считайте симуляцией; типичный диапазон — <span class="arithmatex">\(\gamma\in[0.10,0.20]\)</span>.</li>
+<li><strong>Non-binding — безопасный дефолт:</strong> binding даёт более низкую <span class="arithmatex">\(e_k\)</span>, но требует автоматического исполнения стопа; отмена binding-стопа поднимает <span class="arithmatex">\(\alpha\)</span> выше номинала.</li>
+<li>Futility-стоп означает «эффект размера MDE вряд ли докажем», а не «эффекта нет»; для утверждения об отсутствии эффекта нужен тест эквивалентности.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell083">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>4.1 Когда смотреть</strong></p>
+<ul>
+<li><strong>Первый futility-взгляд — не раньше 30–50% информации:</strong> при малом <span class="arithmatex">\(t\)</span> карта CP почти плоская, судьбу теста решает будущее, а ранний <span class="arithmatex">\(Z_k\)</span> очень шумный.</li>
+<li><strong>Расписание взглядов задаётся в долях информации <span class="arithmatex">\(t_k\)</span></strong>, а не в календарных днях: spending-функции пересчитываются на фактические <span class="arithmatex">\(t_k\)</span>.</li>
+<li><strong>Взглядов немного:</strong> в сквозном примере хватает 5 взглядов с 30% по 100% информации — каждый дополнительный взгляд даёт ещё одну возможность ошибочно остановиться.</li>
+<li>Если ранний взгляд нужен (например, для контроля деградаций), закладывайте на нём почти нулевой расход <span class="arithmatex">\(\beta\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell084">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7542,7 +7736,23 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell073">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell085">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Три вида правил:</strong> CP — условная вероятность успеха при фиксированном <span class="arithmatex">\(\theta\)</span>, PPoS — средняя по prior вероятность, <span class="arithmatex">\(\beta\)</span>-spending — заранее заданная граница.</li>
+<li><strong>Futility не раздувает <span class="arithmatex">\(\alpha\)</span></strong>, но снижает мощность и экономит данные; главная экономия — под <span class="arithmatex">\(H_0\)</span>: в симуляции 94.1% «пустых» тестов остановились по futility, используя в среднем 58.9% данных.</li>
+<li><strong>Non-binding — безопасный дефолт</strong>; binding даёт более низкую <span class="arithmatex">\(e_k\)</span> только ценой обязательного стопа.</li>
+<li>Все параметры futility фиксируются до старта: расписание взглядов, spending-функции, <span class="arithmatex">\(\gamma\)</span>, <span class="arithmatex">\(\theta\)</span> или prior, binding-статус.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell086">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7616,7 +7826,24 @@ fig
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell074">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell087">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Что мы прошли</strong></p>
+<ul>
+<li><strong>Аппарат:</strong> <span class="arithmatex">\(Z_t\sim\mathcal{N}(\theta\sqrt{t},1)\)</span>; <span class="arithmatex">\(B(t)=\sqrt{t}\,Z_t\)</span> — броуновское движение с дрейфом <span class="arithmatex">\(\theta\)</span> и независимыми приращениями, на которых держится всё остальное.</li>
+<li><strong>CP и PPoS</strong> — правила «стоп» по текущим данным: CP условна по <span class="arithmatex">\(\theta\)</span>, PPoS усредняет по prior; <strong><span class="arithmatex">\(\beta\)</span>-spending</strong> — граница, заданная до старта.</li>
+<li><strong>Futility не раздувает ошибку I рода</strong>, но снижает мощность и экономит данные; non-binding безопасен, binding требует обязательного стопа.</li>
+<li><strong>Все параметры фиксируются до старта</strong>; futility-стоп означает «эффект размера MDE вряд ли докажем», а не «эффекта нет».</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell088">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

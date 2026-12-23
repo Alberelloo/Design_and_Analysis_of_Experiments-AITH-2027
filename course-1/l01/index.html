@@ -3641,6 +3641,41 @@ Name: income, dtype: float64
 <span class="n">axes</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Месячный доход'</span><span class="p">,</span> <span class="n">labelpad</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="n">FuncFormatter</span><span class="p">(</span><span class="n">currency_formatter</span><span class="p">))</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_rgb</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_wcag_contrast</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Отношение контраста WCAG 2.x для двух цветов (0…1 по каналам sRGB)."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">lum</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
+        <span class="n">f</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">v</span> <span class="o">/</span> <span class="mf">12.92</span> <span class="k">if</span> <span class="n">v</span> <span class="o">&lt;=</span> <span class="mf">0.03928</span> <span class="k">else</span> <span class="p">((</span><span class="n">v</span> <span class="o">+</span> <span class="mf">0.055</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1.055</span><span class="p">)</span> <span class="o">**</span> <span class="mf">2.4</span>
+        <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b_</span> <span class="o">=</span> <span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">c</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mf">0.2126</span> <span class="o">*</span> <span class="n">r</span> <span class="o">+</span> <span class="mf">0.7152</span> <span class="o">*</span> <span class="n">g</span> <span class="o">+</span> <span class="mf">0.0722</span> <span class="o">*</span> <span class="n">b_</span>
+    <span class="n">la</span><span class="p">,</span> <span class="n">lb</span> <span class="o">=</span> <span class="n">lum</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">lum</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">la</span><span class="p">,</span> <span class="n">lb</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">la</span><span class="p">,</span> <span class="n">lb</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_cell_ink</span><span class="p">(</span><span class="n">bg</span><span class="p">,</span> <span class="n">dark</span><span class="o">=</span><span class="s1">'#1a1a1a'</span><span class="p">,</span> <span class="n">light</span><span class="o">=</span><span class="s1">'#ffffff'</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Чернила для подписи на плашке: из {dark, light} — с большим контрастом к фону (WCAG)."""</span>
+    <span class="k">return</span> <span class="n">dark</span> <span class="k">if</span> <span class="n">_wcag_contrast</span><span class="p">(</span><span class="n">to_rgb</span><span class="p">(</span><span class="n">dark</span><span class="p">),</span> <span class="n">bg</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">_wcag_contrast</span><span class="p">(</span><span class="n">to_rgb</span><span class="p">(</span><span class="n">light</span><span class="p">),</span> <span class="n">bg</span><span class="p">)</span> <span class="k">else</span> <span class="n">light</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_annot_ink</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">mesh</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Чернила аннотаций heatmap по WCAG-контрасту с фоном своей ячейки (фон — facecolors mesh)."""</span>
+    <span class="n">mesh</span><span class="o">.</span><span class="n">update_scalarmappable</span><span class="p">()</span>
+    <span class="n">faces</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">get_facecolors</span><span class="p">()</span>
+    <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">get_array</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">arr</span><span class="o">.</span><span class="n">shape</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">h</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">w</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">]):</span>
+                <span class="k">continue</span>
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">texts</span><span class="p">:</span>
+                <span class="n">tx</span><span class="p">,</span> <span class="n">ty</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">get_position</span><span class="p">()</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tx</span> <span class="o">-</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-6</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">ty</span> <span class="o">-</span> <span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mf">1e-6</span><span class="p">:</span>
+                    <span class="n">t</span><span class="o">.</span><span class="n">set_color</span><span class="p">(</span><span class="n">_cell_ink</span><span class="p">(</span><span class="n">faces</span><span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">w</span> <span class="o">+</span> <span class="n">j</span><span class="p">][:</span><span class="mi">3</span><span class="p">]))</span>
+                    <span class="k">break</span>
+
+
 <span class="c1"># ---------- 6. Тепловая карта корреляций (по исходным числовым данным) ----------</span>
 <span class="n">corr_df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s1">'age'</span><span class="p">,</span> <span class="s1">'num_children'</span><span class="p">,</span> <span class="s1">'income'</span><span class="p">]]</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span>
 <span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">corr_df</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">))</span>
@@ -3658,6 +3693,7 @@ Name: income, dtype: float64
     <span class="n">annot_kws</span><span class="o">=</span><span class="p">{</span><span class="s2">"size"</span><span class="p">:</span> <span class="mi">12</span><span class="p">},</span>
     <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span>
 <span class="p">)</span>
+<span class="n">_annot_ink</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">axes</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">collections</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'6. Матрица корреляций признаков'</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">'bold'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 
 <span class="c1"># Настраиваем расположение</span>
@@ -3826,6 +3862,41 @@ axes[4].set_xlabel('Количество детей', labelpad=10)
 axes[4].set_ylabel('Месячный доход', labelpad=10)
 axes[4].yaxis.set_major_formatter(FuncFormatter(currency_formatter))
 
+from matplotlib.colors import to_rgb
+
+
+def _wcag_contrast(a, b):
+    """Отношение контраста WCAG 2.x для двух цветов (0…1 по каналам sRGB)."""
+    def lum(c):
+        f = lambda v: v / 12.92 if v &lt;= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+        r, g, b_ = (f(v) for v in c)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b_
+    la, lb = lum(a), lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+def _cell_ink(bg, dark='#1a1a1a', light='#ffffff'):
+    """Чернила для подписи на плашке: из {dark, light} — с большим контрастом к фону (WCAG)."""
+    return dark if _wcag_contrast(to_rgb(dark), bg) &gt;= _wcag_contrast(to_rgb(light), bg) else light
+
+
+def _annot_ink(ax, mesh):
+    """Чернила аннотаций heatmap по WCAG-контрасту с фоном своей ячейки (фон — facecolors mesh)."""
+    mesh.update_scalarmappable()
+    faces = mesh.get_facecolors()
+    arr = np.ma.filled(np.ma.asarray(mesh.get_array(), dtype=float), np.nan)
+    h, w = arr.shape
+    for i in range(h):
+        for j in range(w):
+            if np.isnan(arr[i, j]):
+                continue
+            for t in ax.texts:
+                tx, ty = t.get_position()
+                if abs(tx - (j + 0.5)) &lt; 1e-6 and abs(ty - (i + 0.5)) &lt; 1e-6:
+                    t.set_color(_cell_ink(faces[i * w + j][:3]))
+                    break
+
+
 # ---------- 6. Тепловая карта корреляций (по исходным числовым данным) ----------
 corr_df = df[['age', 'num_children', 'income']].corr()
 mask = np.triu(np.ones_like(corr_df, dtype=bool))
@@ -3843,6 +3914,7 @@ sns.heatmap(
     annot_kws={"size": 12},
     ax=axes[5]
 )
+_annot_ink(axes[5], axes[5].collections[0])
 axes[5].set_title('6. Матрица корреляций признаков', pad=20, fontweight='bold', fontsize=14)
 
 # Настраиваем расположение

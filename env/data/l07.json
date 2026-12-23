@@ -70,6 +70,23 @@
   },
   {
    "i": 4,
+   "id": "vis26-07-why-power",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**Почему одной мощности недостаточно**\n\n- **Мощность** отвечает на вопрос «обнаружим ли эффект?», но не на вопросы о знаке и размере значимого результата.\n- **Type S** — риск ошибиться в знаке среди значимых; **Type M** — во сколько раз значимый результат в среднем завышает истинный эффект.\n- Среди «победивших» значимых результатов непропорционально часто встречаются слишком большие и даже неверные по знаку оценки.\n- Reproducibility Project: повторили 100 исследований по психологии; в оригинальных работах значимые результаты были почти всегда, в репликациях — примерно в трети случаев.\n- Значимость сама по себе не гарантирует надёжность оценки по знаку и масштабу.",
+   "outputs": []
+  },
+  {
+   "i": 5,
    "id": "da48edfd4f63",
    "type": "markdown",
    "slide": 3,
@@ -85,7 +102,24 @@
    "outputs": []
   },
   {
-   "i": 5,
+   "i": 6,
+   "id": "vis26-07-classic",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**1. Классическая постановка A/B-теста**\n\n- **θ** — истинный эффект: $\\theta>0$ тест улучшает метрику, $\\theta=0$ — эффекта нет, $\\theta<0$ — ухудшает; проверяется $H_0:\\theta=0$ против $H_1:\\theta\\ne0$.\n- **Ошибка I рода:** $\\alpha=P(\\text{отвергли }H_0\\mid H_0\\text{ верна})$ — ложноположительный результат.\n- **Ошибка II рода:** $\\beta=P(\\text{не отвергли }H_0\\mid H_1\\text{ верна})$; **мощность** $1-\\beta$ — вероятность обнаружить эффект.\n- Power analysis отвечает на вопрос о вероятности значимости, но не о направлении эффекта и не о близости оценки к истине.",
+   "outputs": []
+  },
+  {
+   "i": 7,
    "id": "ac9645a44c1c",
    "type": "markdown",
    "slide": 4,
@@ -101,7 +135,24 @@
    "outputs": []
   },
   {
-   "i": 6,
+   "i": 8,
+   "id": "vis26-07-errors",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- Результат значим по правилу $|Z|>z_{1-\\alpha/2}$, где $Z=\\hat\\theta/SE$ — статистика оценки эффекта.\n- **Type S** и **Type M** уточняют, что происходит с уже значимым результатом: с его знаком и масштабом.\n- Обе величины условные: считаются среди значимых результатов, то есть при $|\\hat\\theta|>z_{1-\\alpha/2}\\cdot SE$.",
+   "outputs": []
+  },
+  {
+   "i": 9,
    "id": "2a467f8c3b97",
    "type": "markdown",
    "slide": 5,
@@ -117,7 +168,24 @@
    "outputs": []
   },
   {
-   "i": 7,
+   "i": 10,
+   "id": "vis26-07-type-s",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- $\\text{Type S}=P\\bigl(\\operatorname{sign}(\\hat\\theta)\\ne\\operatorname{sign}(\\theta)\\mid\\text{значимо}\\bigr)$ — вероятность неверного знака среди значимых результатов.\n- Пример из лекции: истинный эффект $+0.2$ п.п., а значимая оценка оказалась $-0.4$ п.п. — команда отключит фичу, которая на самом деле помогает.\n- Это не просто неточность величины: перепутано само направление воздействия.",
+   "outputs": []
+  },
+  {
+   "i": 11,
    "id": "59bf4ae97719",
    "type": "markdown",
    "slide": 6,
@@ -133,7 +201,24 @@
    "outputs": []
   },
   {
-   "i": 8,
+   "i": 12,
+   "id": "vis26-07-type-m",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- $\\text{Type M}=\\dfrac{E(|\\hat\\theta|\\mid\\text{значимо})}{|\\theta|}$ — во сколько раз значимый результат в среднем завышает истинный эффект (exaggeration ratio).\n- Пример из лекции: при $\\theta=0.2$ и среднем модуле значимой оценки $0.6$ получается $\\text{Type M}=3$.\n- Type M — не вероятность, а отношение; оно всегда больше 1 и включает оценки неверного знака, потому что берётся модуль.\n- Обе ошибки определены только при $\\theta\\ne0$: при нулевом эффекте значимый результат — просто ошибка I рода.",
+   "outputs": []
+  },
+  {
+   "i": 13,
    "id": "2000cb67a132",
    "type": "markdown",
    "slide": 7,
@@ -149,7 +234,24 @@
    "outputs": []
   },
   {
-   "i": 9,
+   "i": 14,
+   "id": "vis26-07-why-ab",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- Ошибка особенно опасна, когда тест маломощный, шум метрики высокий, а реальный эффект мал по сравнению с дисперсией.\n- Тогда значимыми чаще оказываются реализации, где наблюдённый эффект случайно получился особенно большим по модулю.\n- Раскатка с завышенным uplift: команда ожидает эффект, который не воспроизведётся, а в плохом сценарии решение примут в неправильную сторону.",
+   "outputs": []
+  },
+  {
+   "i": 15,
    "id": "d382fe3ad7eb",
    "type": "markdown",
    "slide": 8,
@@ -165,7 +267,24 @@
    "outputs": []
   },
   {
-   "i": 10,
+   "i": 16,
+   "id": "vis26-07-how-calc",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- Для нормальной несмещённой оценки всё задаёт $\\lambda=|\\theta|/SE$: $P_+=1-\\Phi(z-\\lambda)$, $P_-=\\Phi(-z-\\lambda)$, $\\text{Мощность}=P_++P_-$, где $z=z_{1-\\alpha/2}$.\n- $\\text{Type S}=\\dfrac{P_-}{P_++P_-}$, $\\text{Type M}=\\dfrac{\\lambda(P_+-P_-)+\\varphi(z-\\lambda)+\\varphi(z+\\lambda)}{\\lambda(P_++P_-)}$.\n- Нижняя граница $\\text{Type M}\\ge\\dfrac{z\\cdot SE}{|\\theta|}$: порог значимости сам задаёт минимальное завышение.\n- Формулы реализованы в `retrodesign`; на рисунке — конверсия 10% и uplift +0.2 п.п.: $n=5\\,000$ слева и $n=500\\,000$ справа на группу.",
+   "outputs": []
+  },
+  {
+   "i": 17,
    "id": "3b8f08722a79",
    "type": "code",
    "slide": 8,
@@ -202,7 +321,7 @@
    }
   },
   {
-   "i": 11,
+   "i": 18,
    "id": "43d7251b50bf",
    "type": "markdown",
    "slide": 8,
@@ -218,7 +337,7 @@
    "outputs": []
   },
   {
-   "i": 12,
+   "i": 19,
    "id": "89a828b83d0e",
    "type": "code",
    "slide": 8,
@@ -728,8 +847,8 @@
      }
     },
     "first_text": "",
-    "t_first": 1.541800056998909,
-    "t_frames": 28.10630369499995,
+    "t_first": 3.29119652199995,
+    "t_frames": 51.39898193600004,
     "params": [
      {
       "name": "uplift_pp",
@@ -754,7 +873,7 @@
    }
   },
   {
-   "i": 13,
+   "i": 20,
    "id": "1378ef49a9ef",
    "type": "markdown",
    "slide": 9,
@@ -770,7 +889,24 @@
    "outputs": []
   },
   {
-   "i": 14,
+   "i": 21,
+   "id": "vis26-07-design-analysis",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**3. Почему одного Power Analysis недостаточно. Design Analysis**\n\n- **Power Analysis:** задать α, желаемую мощность (например, 80%) и MDE, затем посчитать размер выборки; фокус — «получим ли значимость?».\n- **Design Analysis** (Gelman и Carlin): задать правдоподобный истинный эффект $\\theta$ и $SE$, затем рассмотреть гипотетические повторения эксперимента.\n- Результат — не только мощность, но и **Type S** (как часто среди значимых неверный знак) и **Type M** (насколько значимые завышают эффект).\n- Лучше делать до запуска; после — полезен, если эффект взят не из самого теста.",
+   "outputs": []
+  },
+  {
+   "i": 22,
    "id": "e2cc3cb7bad5",
    "type": "markdown",
    "slide": 10,
@@ -786,7 +922,24 @@
    "outputs": []
   },
   {
-   "i": 15,
+   "i": 23,
+   "id": "vis26-07-plausible",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- Нельзя подставлять наблюдённую оценку из того же эксперимента как истинный эффект: после фильтра значимости она смещена вверх по модулю.\n- Тогда $\\lambda=|Z|$, и наблюдаемая мощность — взаимно однозначная функция p-value: p-value 0.05 даёт 0.500, а 0.001 — 0.908.\n- Опора для истинного эффекта — внешние исследования, история похожих тестов, доменная экспертиза, диапазон правдоподобных эффектов.\n- История тоже может быть завышена, если в неё попадали в основном значимые результаты.",
+   "outputs": []
+  },
+  {
+   "i": 24,
    "id": "acf4e2dc6bd9",
    "type": "code",
    "slide": 10,
@@ -810,7 +963,7 @@
    ]
   },
   {
-   "i": 16,
+   "i": 25,
    "id": "c5c9b427da95",
    "type": "markdown",
    "slide": 10,
@@ -826,7 +979,7 @@
    "outputs": []
   },
   {
-   "i": 17,
+   "i": 26,
    "id": "6f53d3b5981a",
    "type": "markdown",
    "slide": 11,
@@ -842,7 +995,24 @@
    "outputs": []
   },
   {
-   "i": 18,
+   "i": 27,
+   "id": "vis26-07-simulations",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- Симуляция №1: конверсия $p_C=0.10$, $p_T=0.102$, истинный эффект $\\theta=0.002$ (+0.2 п.п.), $n$ на группу от 2 000 до 1 000 000.\n- При $n=2\\,000$: мощность 0.054 (формула 0.055), Type S 0.285 (0.273), Type M 11.252 (11.198).\n- При $n=1\\,000\\,000$: мощность 0.996, Type S 0.000, Type M 1.003 — симуляция совпала с формулами.\n- Для мощности 80% нужно 356 332 пользователя на группу; Type M убывает как $1/\\sqrt{n}$: чтобы уменьшить завышение вдвое, выборку нужно увеличить примерно вчетверо.",
+   "outputs": []
+  },
+  {
+   "i": 28,
    "id": "aad4cda11bc5",
    "type": "code",
    "slide": 11,
@@ -866,7 +1036,7 @@
    ]
   },
   {
-   "i": 19,
+   "i": 29,
    "id": "588eb637ee34",
    "type": "code",
    "slide": 11,
@@ -903,7 +1073,7 @@
    }
   },
   {
-   "i": 20,
+   "i": 30,
    "id": "v5-07-log-axis",
    "type": "markdown",
    "slide": 11,
@@ -919,7 +1089,7 @@
    "outputs": []
   },
   {
-   "i": 21,
+   "i": 31,
    "id": "b17c91d360e7",
    "type": "markdown",
    "slide": 11,
@@ -935,7 +1105,7 @@
    "outputs": []
   },
   {
-   "i": 22,
+   "i": 32,
    "id": "e7b7763f3bc9",
    "type": "markdown",
    "slide": 12,
@@ -951,7 +1121,24 @@
    "outputs": []
   },
   {
-   "i": 23,
+   "i": 33,
+   "id": "vis26-07-sim2",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- При $\\theta=0$ «мощность» равна $\\alpha$: это ошибка I рода, а Type S и Type M не определены.\n- При $\\theta=0.0005$ мощность 0.0522, Type S 0.3643, Type M 19.8991 — значимые результаты почти целиком шум.\n- При $\\theta=0.01$ мощность 0.6446, Type S 0.0000, Type M 1.2544 — вывод надёжен и по знаку, и по масштабу.\n- Точки симуляций 1 и 2 легли на одну кривую: Type M заметен при мощности ниже 0.5, Type S — ниже 0.1.",
+   "outputs": []
+  },
+  {
+   "i": 34,
    "id": "2c5615e5c48b",
    "type": "code",
    "slide": 12,
@@ -975,7 +1162,7 @@
    ]
   },
   {
-   "i": 24,
+   "i": 35,
    "id": "697ac48beb21",
    "type": "markdown",
    "slide": 12,
@@ -991,7 +1178,7 @@
    "outputs": []
   },
   {
-   "i": 25,
+   "i": 36,
    "id": "17614bc78f00",
    "type": "code",
    "slide": 12,
@@ -1028,7 +1215,7 @@
    }
   },
   {
-   "i": 26,
+   "i": 37,
    "id": "v5-07-typesm-log",
    "type": "markdown",
    "slide": 12,
@@ -1044,7 +1231,7 @@
    "outputs": []
   },
   {
-   "i": 27,
+   "i": 38,
    "id": "ccc409351eeb",
    "type": "markdown",
    "slide": 12,
@@ -1060,7 +1247,7 @@
    "outputs": []
   },
   {
-   "i": 28,
+   "i": 39,
    "id": "6a5116c2ae00",
    "type": "markdown",
    "slide": 13,
@@ -1076,7 +1263,24 @@
    "outputs": []
   },
   {
-   "i": 29,
+   "i": 40,
+   "id": "vis26-07-sim3",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- Оценка сама по себе несмещена: среднее по всем 50 000 повторениям 0.00199 при истинном $\\theta=0.002$.\n- Значимыми стали 3 057 из 50 000 повторений — мощность 0.06114; Type M 7.127, Type S 0.17599.\n- Минимальный модуль значимой оценки 0.0114 — почти в 6 раз больше истинного эффекта: хвосты отбирает порог значимости.\n- **Проклятие победителя:** мы видим не типичный эффект, а эффект, прошедший отбор в сторону экстремальности.",
+   "outputs": []
+  },
+  {
+   "i": 41,
    "id": "34777e7daf50",
    "type": "code",
    "slide": 13,
@@ -1118,7 +1322,7 @@
    }
   },
   {
-   "i": 30,
+   "i": 42,
    "id": "cb7c6f1325f3",
    "type": "markdown",
    "slide": 13,
@@ -1134,7 +1338,7 @@
    "outputs": []
   },
   {
-   "i": 31,
+   "i": 43,
    "id": "1d7b81267fcb",
    "type": "markdown",
    "slide": 14,
@@ -1150,7 +1354,24 @@
    "outputs": []
   },
   {
-   "i": 32,
+   "i": 44,
+   "id": "vis26-07-real-ab",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- 80% мощности — это мощность при эффекте, равном MDE: если истинный эффект вдвое меньше MDE, мощность 0.288, Type M 1.85.\n- При $\\theta=0.25$ от MDE мощность 0.108, Type S 0.036, Type M 3.47.\n- Расчётная выборка под мощность 80% — 356 332 на группу: мощность 0.800, Type S 0.000, Type M 1.125.\n- На выборке 3 000 на группу типичный значимый uplift 1.833 п.п. при истинных 0.2 п.п. — завышение почти в 9 раз.",
+   "outputs": []
+  },
+  {
+   "i": 45,
    "id": "e8a0c4155cda",
    "type": "code",
    "slide": 14,
@@ -1174,7 +1395,7 @@
    ]
   },
   {
-   "i": 33,
+   "i": 46,
    "id": "38dd2b82f41f",
    "type": "markdown",
    "slide": 14,
@@ -1190,7 +1411,7 @@
    "outputs": []
   },
   {
-   "i": 34,
+   "i": 47,
    "id": "be5e5a2e1014",
    "type": "code",
    "slide": 14,
@@ -1214,7 +1435,7 @@
    ]
   },
   {
-   "i": 35,
+   "i": 48,
    "id": "bc24083365ed",
    "type": "markdown",
    "slide": 14,
@@ -1230,7 +1451,7 @@
    "outputs": []
   },
   {
-   "i": 36,
+   "i": 49,
    "id": "3276a8967741",
    "type": "markdown",
    "slide": 15,
@@ -1246,7 +1467,24 @@
    "outputs": []
   },
   {
-   "i": 37,
+   "i": 50,
+   "id": "vis26-07-paper",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**6. Примеры из статьи Gelman & Carlin**\n\n- **Кейс 1 (Kanazawa, 2007):** 2 972 респондента, разница 8 п.п. ($p=0.015$), $SE=3.3$ п.п.; правдоподобные эффекты — 0.1, 0.3 и 1.0 п.п.\n- Кейс 1 при $\\theta=0.1$: мощность 5.0%, Type S 46%, Type M 77 — числа совпадают со статьёй.\n- **Кейс 2 (Durante et al., 2013):** разница 17 п.п. ($p=0.035$), $SE=8.1$ п.п.; верхняя граница правдоподобного эффекта — 2 п.п.\n- Кейс 2 при $\\theta=2$: мощность 6%, Type S 24%, Type M 9.5; в статье 9.7 — авторы считали Type M симуляцией.\n- Наблюдённые 17 п.п. дают «приемлемую» картину (мощность 0.555, Type M 1.339) — подставлять оценку назад нельзя.",
+   "outputs": []
+  },
+  {
+   "i": 51,
    "id": "41e0eb1457d9",
    "type": "code",
    "slide": 15,
@@ -1270,7 +1508,7 @@
    ]
   },
   {
-   "i": 38,
+   "i": 52,
    "id": "a852beac30b7",
    "type": "markdown",
    "slide": 15,
@@ -1286,7 +1524,24 @@
    "outputs": []
   },
   {
-   "i": 39,
+   "i": 53,
+   "id": "vis26-07-both-cases",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**Что показывают оба кейса**\n\n- Оба исследования получили значимые результаты с большими наблюдёнными эффектами — 8 и 17 п.п.\n- При правдоподобных истинных эффектах оба дизайна были слишком слабыми: мощность 0.05–0.06, Type M от 7.796 до 77.\n- Это не значит, что результаты заведомо неверны: такие дизайны не позволяли отличить реальный эффект от шума ни по знаку, ни по масштабу.\n- Для A/B-тестов вывод тот же: если дизайн слаб относительно правдоподобного эффекта, значимый результат — повод задать дополнительные вопросы.",
+   "outputs": []
+  },
+  {
+   "i": 54,
    "id": "d6b04f58a94e",
    "type": "markdown",
    "slide": 16,
@@ -1302,7 +1557,24 @@
    "outputs": []
   },
   {
-   "i": 40,
+   "i": 55,
+   "id": "vis26-07-practice",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- **Планировать заранее:** оценить правдоподобный диапазон эффектов и для каждого сценария посчитать мощность, Type S и Type M.\n- Ориентиры кривой: мощность 0.80 → Type M 1.12, Type S 0.0000; мощность 0.50 → Type M 1.41.\n- При мощности ниже 0.1 Type S становится заметным; при 0.3 Type M уже 1.81 — почти в 2 раза.\n- Резкого порога нет: 80% — удобный ориентир, а не граница надёжности; если Type M высок, увеличить выборку или снизить дисперсию.",
+   "outputs": []
+  },
+  {
+   "i": 56,
    "id": "162f67ea079e",
    "type": "code",
    "slide": 16,
@@ -1326,7 +1598,7 @@
    ]
   },
   {
-   "i": 41,
+   "i": 57,
    "id": "f7086e8b1972",
    "type": "markdown",
    "slide": 16,
@@ -1342,7 +1614,7 @@
    "outputs": []
   },
   {
-   "i": 42,
+   "i": 58,
    "id": "5933142bb896",
    "type": "markdown",
    "slide": 17,
@@ -1358,7 +1630,24 @@
    "outputs": []
   },
   {
-   "i": 43,
+   "i": 59,
+   "id": "vis26-07-shrink",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**7.2. Не верить значимой оценке как есть: сжатие и репликация**\n\n- **Репликация:** повторный эксперимент не подвержен отбору по значимости, его оценка не смещена; выборку нельзя считать по завышенной оценке первого теста.\n- **Байесовское сжатие:** $\\hat\\theta_{\\text{сжат}}=\\lambda\\hat\\theta+(1-\\lambda)\\mu$, $\\lambda=\\dfrac{\\tau^2}{\\tau^2+SE^2}$ — чем шумнее тест относительно разброса истинных эффектов, тем меньше вес данных.\n- Симуляция 400 000 экспериментов: победителей 24 441; наблюдённая оценка 0.726 п.п. при истинных 0.163; сжатая с верным prior — 0.163, репликация — 0.165.\n- RMSE: наблюдённая оценка 0.581, сжатая 0.095, с prior втрое шире 0.272, репликация 0.301.\n- Слишком широкий prior решает проблему лишь частично: качество сжатия зависит от знания разброса эффектов.",
+   "outputs": []
+  },
+  {
+   "i": 60,
    "id": "23fc5d3de598",
    "type": "code",
    "slide": 17,
@@ -1400,7 +1689,7 @@
    }
   },
   {
-   "i": 44,
+   "i": 61,
    "id": "3b9de2059c82",
    "type": "markdown",
    "slide": 17,
@@ -1416,7 +1705,7 @@
    "outputs": []
   },
   {
-   "i": 45,
+   "i": 62,
    "id": "6c1296ff7351",
    "type": "code",
    "slide": 17,
@@ -1932,8 +2221,8 @@
      }
     },
     "first_text": "",
-    "t_first": 1.2593867430005048,
-    "t_frames": 12.505719494001823,
+    "t_first": 2.107056150999938,
+    "t_frames": 22.732596063000074,
     "params": [
      {
       "name": "estimate_pp",
@@ -1964,7 +2253,7 @@
    }
   },
   {
-   "i": 46,
+   "i": 63,
    "id": "b10d2-07-tau",
    "type": "markdown",
    "slide": 17,
@@ -1980,7 +2269,7 @@
    "outputs": []
   },
   {
-   "i": 47,
+   "i": 64,
    "id": "c8628ac1d141",
    "type": "markdown",
    "slide": 18,
@@ -1996,7 +2285,7 @@
    "outputs": []
   },
   {
-   "i": 48,
+   "i": 65,
    "id": "l07-s-cloud-intro",
    "type": "markdown",
    "slide": 19,
@@ -2012,7 +2301,7 @@
    "outputs": []
   },
   {
-   "i": 49,
+   "i": 66,
    "id": "l07-s-cloud",
    "type": "code",
    "slide": 19,
@@ -2514,8 +2803,8 @@
      }
     },
     "first_text": "n = 5 000 на группу, повторов 2 000 (SEED = 2026)\nДоля значимых: 6.5%\nДоля S-ошибок среди значимых: 20.8%\nМинимальный |эффект| среди значимых: 1.18 п.п.\n",
-    "t_first": 2.7830396889985423,
-    "t_frames": 50.518026636000286,
+    "t_first": 5.010113639999986,
+    "t_frames": 76.80445259600003,
     "params": [
      {
       "name": "n",
@@ -2528,7 +2817,7 @@
    }
   },
   {
-   "i": 50,
+   "i": 67,
    "id": "l07-s-cloud-result",
    "type": "markdown",
    "slide": 19,
@@ -2544,7 +2833,41 @@
    "outputs": []
   },
   {
-   "i": 51,
+   "i": 68,
+   "id": "vis26-07-dont",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "- Не подставлять наблюдённый эффект в расчёт мощности после значимого результата: это то же p-value в другой шкале, и завышенная оценка лишь подтверждает сама себя.\n- Не останавливать тест, как только он стал значимым: подглядывание добавляет ещё один отбор по экстремальности.\n- Законная альтернатива — заранее зарегистрированная репликация или честный design-расчёт с правдоподобным эффектом.",
+   "outputs": []
+  },
+  {
+   "i": 69,
+   "id": "vis26-07-cloud",
+   "type": "markdown",
+   "slide": null,
+   "role": "skip",
+   "solution": false,
+   "hidden_input": false,
+   "code": null,
+   "run": null,
+   "group": null,
+   "phase": null,
+   "prole": null,
+   "slides_only": true,
+   "source": "**Облако оценок и ошибка знака (S): что отбирает значимость**\n\n- Каждая точка — одна симуляция A/B-теста при выбранном $n$: по горизонтали оценка эффекта, по вертикали её стандартная ошибка.\n- Пунктирный клин — граница значимости; значимые точки левее нуля — ошибки S: знак оценки противоположен истинному положительному эффекту.\n- При $n=5\\,000$ на группу и 2 000 повторах (SEED = 2026) значимыми оказались 6.5% оценок; доля S-ошибок среди значимых — 20.8%, минимальный значимый |эффект| — 1.18 п.п.\n- Чем меньше $n$, тем шире облако и тем выше доля S-ошибок среди значимых; это иллюстрация на одном генераторе, а не оценка для произвольного теста.",
+   "outputs": []
+  },
+  {
+   "i": 70,
    "id": "57f7a9f9f0ed",
    "type": "markdown",
    "slide": 20,
@@ -2560,7 +2883,7 @@
    "outputs": []
   },
   {
-   "i": 52,
+   "i": 71,
    "id": "l07-sources",
    "type": "markdown",
    "slide": 21,
@@ -2620,7 +2943,7 @@
    "parent": null,
    "title": "1. Классическая постановка A/B-теста",
    "cells": [
-    4
+    5
    ],
    "fragments": 0,
    "notes": [],
@@ -2632,7 +2955,7 @@
    "parent": null,
    "title": "2. Ошибки Type S и Type M",
    "cells": [
-    5
+    7
    ],
    "fragments": 0,
    "notes": [],
@@ -2644,7 +2967,7 @@
    "parent": null,
    "title": "2.1. Type S error (Sign)",
    "cells": [
-    6
+    9
    ],
    "fragments": 0,
    "notes": [],
@@ -2656,7 +2979,7 @@
    "parent": null,
    "title": "2.2. Type M error (Magnitude)",
    "cells": [
-    7
+    11
    ],
    "fragments": 0,
    "notes": [],
@@ -2668,7 +2991,7 @@
    "parent": null,
    "title": "2.3. Почему эти ошибки особенно важны в A/B-тестах",
    "cells": [
-    8
+    13
    ],
    "fragments": 0,
    "notes": [],
@@ -2680,10 +3003,10 @@
    "parent": null,
    "title": "2.4. Как посчитать",
    "cells": [
-    9,
-    10,
-    11,
-    12
+    15,
+    17,
+    18,
+    19
    ],
    "fragments": 0,
    "notes": [],
@@ -2695,7 +3018,7 @@
    "parent": null,
    "title": "3. Почему одного Power Analysis недостаточно. Design Analysis",
    "cells": [
-    13
+    20
    ],
    "fragments": 0,
    "notes": [],
@@ -2707,9 +3030,9 @@
    "parent": null,
    "title": "3.2. Почему нужен правдоподобный эффект, а не наблюдённый",
    "cells": [
-    14,
-    15,
-    16
+    22,
+    24,
+    25
    ],
    "fragments": 0,
    "notes": [],
@@ -2721,11 +3044,11 @@
    "parent": null,
    "title": "4. Симуляции",
    "cells": [
-    17,
-    18,
-    19,
-    20,
-    21
+    26,
+    28,
+    29,
+    30,
+    31
    ],
    "fragments": 0,
    "notes": [],
@@ -2737,12 +3060,12 @@
    "parent": null,
    "title": "Симуляция №2: как величина истинного эффекта влияет на качество вывода",
    "cells": [
-    22,
-    23,
-    24,
-    25,
-    26,
-    27
+    32,
+    34,
+    35,
+    36,
+    37,
+    38
    ],
    "fragments": 0,
    "notes": [],
@@ -2754,9 +3077,9 @@
    "parent": null,
    "title": "Симуляция №3: фильтр значимости и проклятие победителя",
    "cells": [
-    28,
-    29,
-    30
+    39,
+    41,
+    42
    ],
    "fragments": 0,
    "notes": [],
@@ -2768,11 +3091,11 @@
    "parent": null,
    "title": "5. Как это использовать в реальном A/B-тесте",
    "cells": [
-    31,
-    32,
-    33,
-    34,
-    35
+    43,
+    45,
+    46,
+    47,
+    48
    ],
    "fragments": 0,
    "notes": [],
@@ -2784,9 +3107,9 @@
    "parent": null,
    "title": "6. Примеры из статьи Gelman & Carlin",
    "cells": [
-    36,
-    37,
-    38
+    49,
+    51,
+    52
    ],
    "fragments": 0,
    "notes": [],
@@ -2798,9 +3121,9 @@
    "parent": null,
    "title": "7. Что делать на практике",
    "cells": [
-    39,
-    40,
-    41
+    54,
+    56,
+    57
    ],
    "fragments": 0,
    "notes": [],
@@ -2812,11 +3135,11 @@
    "parent": null,
    "title": "7.2. Не верить значимой оценке как есть: сжатие и репликация",
    "cells": [
-    42,
-    43,
-    44,
-    45,
-    46
+    58,
+    60,
+    61,
+    62,
+    63
    ],
    "fragments": 0,
    "notes": [],
@@ -2828,7 +3151,7 @@
    "parent": null,
    "title": "7.3. Чего делать не стоит",
    "cells": [
-    47
+    64
    ],
    "fragments": 0,
    "notes": [],
@@ -2840,9 +3163,9 @@
    "parent": null,
    "title": "Облако оценок и ошибка знака (S): что отбирает значимость",
    "cells": [
-    48,
-    49,
-    50
+    65,
+    66,
+    67
    ],
    "fragments": 0,
    "notes": [],
@@ -2854,7 +3177,7 @@
    "parent": null,
    "title": "8. Выводы",
    "cells": [
-    51
+    70
    ],
    "fragments": 0,
    "notes": [],
@@ -2866,7 +3189,7 @@
    "parent": null,
    "title": "Источники",
    "cells": [
-    52
+    71
    ],
    "fragments": 0,
    "notes": [],
@@ -2878,14 +3201,14 @@
    "id": "g1",
    "kind": "code",
    "cells": [
-    18,
-    19
+    28,
+    29
    ]
   }
  ],
  "deck": {
-  "split": "auto",
-  "draft": true,
+  "split": "marked",
+  "draft": false,
   "slides": [
    {
     "n": 0,
@@ -2901,285 +3224,254 @@
    },
    {
     "n": 1,
-    "layout": "title",
+    "layout": "text",
     "cells": [
-     1,
-     2
+     4
     ],
-    "title": "Библиотеки и общие функции",
-    "section": "Библиотеки и общие функции",
+    "title": "Почему одной мощности недостаточно",
+    "section": "07. Опасность малой мощности. Ошибки S и M типов",
     "figures": 0,
-    "text_chars": 26,
+    "text_chars": 654,
     "fragments": 0
    },
    {
     "n": 2,
-    "layout": "title",
+    "layout": "text",
     "cells": [
-     3
+     6
     ],
-    "title": "Почему одной мощности недостаточно",
-    "section": "Почему одной мощности недостаточно",
+    "title": "1. Классическая постановка A/B-теста",
+    "section": "07. Опасность малой мощности. Ошибки S и M типов",
     "figures": 0,
-    "text_chars": 2019,
+    "text_chars": 364,
     "fragments": 0
    },
    {
     "n": 3,
-    "layout": "title",
+    "layout": "text",
     "cells": [
-     4
-    ],
-    "title": "1. Классическая постановка A/B-теста",
-    "section": "1. Классическая постановка A/B-теста",
-    "figures": 0,
-    "text_chars": 922,
-    "fragments": 0
-   },
-   {
-    "n": 4,
-    "layout": "title",
-    "cells": [
-     5
+     7,
+     8
     ],
     "title": "2. Ошибки Type S и Type M",
     "section": "2. Ошибки Type S и Type M",
     "figures": 0,
-    "text_chars": 120,
-    "fragments": 0
+    "text_chars": 358,
+    "fragments": 1
    },
    {
-    "n": 5,
-    "layout": "title",
+    "n": 4,
+    "layout": "text",
     "cells": [
-     6
+     9,
+     10
     ],
     "title": "2.1. Type S error (Sign)",
     "section": "2. Ошибки Type S и Type M",
     "figures": 0,
-    "text_chars": 426,
-    "fragments": 0
+    "text_chars": 695,
+    "fragments": 1
    },
    {
-    "n": 6,
-    "layout": "title",
+    "n": 5,
+    "layout": "text",
     "cells": [
-     7
+     11,
+     12
     ],
     "title": "2.2. Type M error (Magnitude)",
     "section": "2. Ошибки Type S и Type M",
     "figures": 0,
-    "text_chars": 613,
-    "fragments": 0
+    "text_chars": 999,
+    "fragments": 1
    },
    {
-    "n": 7,
-    "layout": "title",
+    "n": 6,
+    "layout": "text",
     "cells": [
-     8
+     13,
+     14
     ],
     "title": "2.3. Почему эти ошибки особенно важны в A/B-тестах",
     "section": "2. Ошибки Type S и Type M",
     "figures": 0,
-    "text_chars": 680,
-    "fragments": 0
+    "text_chars": 1058,
+    "fragments": 1
    },
    {
-    "n": 8,
-    "layout": "columns",
+    "n": 7,
+    "layout": "text",
     "cells": [
-     9,
-     10,
-     11,
-     12
+     15,
+     16
     ],
     "title": "2.4. Как посчитать",
     "section": "2. Ошибки Type S и Type M",
-    "figures": 2,
-    "text_chars": 1018,
+    "figures": 0,
+    "text_chars": 1057,
+    "fragments": 1
+   },
+   {
+    "n": 8,
+    "layout": "text",
+    "cells": [
+     21
+    ],
+    "title": "3. Почему одного Power Analysis недостаточно. Design Analysis",
+    "section": "2. Ошибки Type S и Type M",
+    "figures": 0,
+    "text_chars": 548,
     "fragments": 0
    },
    {
     "n": 9,
-    "layout": "title",
+    "layout": "text",
     "cells": [
-     13
+     22,
+     23
     ],
-    "title": "3. Почему одного Power Analysis недостаточно. Design Analysis",
-    "section": "3. Почему одного Power Analysis недостаточно. Design Analysis",
+    "title": "3.2. Почему нужен правдоподобный эффект, а не наблюдённый",
+    "section": "2. Ошибки Type S и Type M",
     "figures": 0,
-    "text_chars": 1053,
-    "fragments": 0
+    "text_chars": 1306,
+    "fragments": 1
    },
    {
     "n": 10,
     "layout": "text",
     "cells": [
-     14,
-     15,
-     16
+     26,
+     27
     ],
-    "title": "3.2. Почему нужен правдоподобный эффект, а не наблюдённый",
-    "section": "3. Почему одного Power Analysis недостаточно. Design Analysis",
+    "title": "4. Симуляции",
+    "section": "4. Симуляции",
     "figures": 0,
-    "text_chars": 1413,
-    "fragments": 0
+    "text_chars": 1145,
+    "fragments": 1
    },
    {
     "n": 11,
     "layout": "text",
     "cells": [
-     17,
-     18,
-     19,
-     20,
-     21
+     32,
+     33
     ],
-    "title": "4. Симуляции",
+    "title": "Симуляция №2: как величина истинного эффекта влияет на качество вывода",
     "section": "4. Симуляции",
-    "figures": 1,
-    "text_chars": 1709,
-    "fragments": 0
+    "figures": 0,
+    "text_chars": 788,
+    "fragments": 1
    },
    {
     "n": 12,
     "layout": "text",
     "cells": [
-     22,
-     23,
-     24,
-     25,
-     26,
-     27
+     39,
+     40
     ],
-    "title": "Симуляция №2: как величина истинного эффекта влияет на качество вывода",
+    "title": "Симуляция №3: фильтр значимости и проклятие победителя",
     "section": "4. Симуляции",
-    "figures": 1,
-    "text_chars": 1839,
-    "fragments": 0
+    "figures": 0,
+    "text_chars": 1195,
+    "fragments": 1
    },
    {
     "n": 13,
     "layout": "text",
     "cells": [
-     28,
-     29,
-     30
+     43,
+     44
     ],
-    "title": "Симуляция №3: фильтр значимости и проклятие победителя",
-    "section": "4. Симуляции",
-    "figures": 1,
-    "text_chars": 1909,
-    "fragments": 0
+    "title": "5. Как это использовать в реальном A/B-тесте",
+    "section": "5. Как это использовать в реальном A/B-тесте",
+    "figures": 0,
+    "text_chars": 905,
+    "fragments": 1
    },
    {
     "n": 14,
     "layout": "text",
     "cells": [
-     31,
-     32,
-     33,
-     34,
-     35
+     50
     ],
-    "title": "5. Как это использовать в реальном A/B-тесте",
+    "title": "6. Примеры из статьи Gelman & Carlin",
     "section": "5. Как это использовать в реальном A/B-тесте",
     "figures": 0,
-    "text_chars": 1920,
+    "text_chars": 559,
     "fragments": 0
    },
    {
     "n": 15,
     "layout": "text",
     "cells": [
-     36,
-     37,
-     38
+     53
     ],
-    "title": "6. Примеры из статьи Gelman & Carlin",
-    "section": "6. Примеры из статьи Gelman & Carlin",
+    "title": "Что показывают оба кейса",
+    "section": "5. Как это использовать в реальном A/B-тесте",
     "figures": 0,
-    "text_chars": 2627,
+    "text_chars": 519,
     "fragments": 0
    },
    {
     "n": 16,
     "layout": "text",
     "cells": [
-     39,
-     40,
-     41
+     54,
+     55
     ],
     "title": "7. Что делать на практике",
     "section": "7. Что делать на практике",
     "figures": 0,
-    "text_chars": 1214,
-    "fragments": 0
+    "text_chars": 1275,
+    "fragments": 1
    },
    {
     "n": 17,
-    "layout": "columns",
+    "layout": "text",
     "cells": [
-     42,
-     43,
-     44,
-     45,
-     46
+     59
     ],
     "title": "7.2. Не верить значимой оценке как есть: сжатие и репликация",
     "section": "7. Что делать на практике",
-    "figures": 2,
-    "text_chars": 3653,
+    "figures": 0,
+    "text_chars": 675,
     "fragments": 0
    },
    {
     "n": 18,
-    "layout": "title",
+    "layout": "text",
     "cells": [
-     47
+     64,
+     68
     ],
     "title": "7.3. Чего делать не стоит",
     "section": "7. Что делать на практике",
     "figures": 0,
-    "text_chars": 387,
-    "fragments": 0
+    "text_chars": 781,
+    "fragments": 1
    },
    {
     "n": 19,
     "layout": "text",
     "cells": [
-     48,
-     49,
-     50
+     69
     ],
     "title": "Облако оценок и ошибка знака (S): что отбирает значимость",
     "section": "7. Что делать на практике",
-    "figures": 1,
-    "text_chars": 1106,
+    "figures": 0,
+    "text_chars": 625,
     "fragments": 0
    },
    {
     "n": 20,
     "layout": "title",
     "cells": [
-     51
+     70
     ],
     "title": "8. Выводы",
     "section": "8. Выводы",
     "figures": 0,
     "text_chars": 1044,
-    "fragments": 0
-   },
-   {
-    "n": 21,
-    "layout": "title",
-    "cells": [
-     52
-    ],
-    "title": "Источники",
-    "section": "Источники",
-    "figures": 0,
-    "text_chars": 529,
     "fragments": 0
    }
   ]

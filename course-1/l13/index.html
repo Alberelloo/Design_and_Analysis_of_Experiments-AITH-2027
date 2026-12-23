@@ -2568,7 +2568,12 @@ sampler_kwargs = {'chains': 4, 'cores': 1, 'tune': 1000, 'draws': 1000, 'random_
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="">Байесовская статистика<a class="anchor-link" href="#">¶</a></h2>
+<ul>
+<li><strong>Частотный тест</strong> отвечает, насколько неожиданны данные при верной <span class="arithmatex">\(H_0\)</span>: p-value — вероятность данных не менее экстремальных, чем наблюдённые, а не вероятность гипотезы.</li>
+<li><strong>Байесовский анализ</strong> строит апостериорное распределение <span class="arithmatex">\(P(\theta \mid D)\)</span> и отвечает на вопрос «какова вероятность, что B лучше A» — но только при выбранных модели и приоре.</li>
+<li>В регулярной модели с фиксированным числом параметров и приором, положительным около истины, апостериор на больших выборках близок к нормальному с центром в оценке максимального правдоподобия (теорема Бернштейна — фон Мизеса).</li>
+<li>Поэтому при широком приоре и большой выборке выводы подходов численно близки, а различия важны на малых выборках и при информативном приоре.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -2579,12 +2584,39 @@ sampler_kwargs = {'chains': 4, 'cores': 1, 'tune': 1000, 'draws': 1000, 'random_
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="">Теоретическая справка<a class="anchor-link" href="#">¶</a></h3>
+<h2 id="">Байесовская статистика<a class="anchor-link" href="#">¶</a></h2>
 </div>
 </div>
 </div>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell007">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="">Теоретическая справка<a class="anchor-link" href="#">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Теорема Байеса:</strong> <span class="arithmatex">\(p(\theta\mid D) = \frac{p(D\mid\theta)\,p(\theta)}{p(D)}\)</span>; априор <span class="arithmatex">\(p(\theta)\)</span> — знания до данных, правдоподобие <span class="arithmatex">\(p(D\mid\theta)\)</span> — сила объяснения, постериор <span class="arithmatex">\(p(\theta\mid D)\)</span> — обновлённое распределение.</li>
+<li><strong>Сопряжённый приор</strong> даёт постериор по формуле: для бета-приора <span class="arithmatex">\(\mathrm{Beta}(\alpha_0, \beta_0)\)</span> и <span class="arithmatex">\(x\)</span> успехов из <span class="arithmatex">\(n\)</span> — <span class="arithmatex">\(\mathrm{Beta}(\alpha_0 + x, \beta_0 + n - x)\)</span>; иначе нужны MCMC, вариационный вывод или метод Лапласа.</li>
+<li><strong>Достоверный интервал</strong> читается как «95% вероятность, что <span class="arithmatex">\(\theta\)</span> лежит в данном интервале»; доверительный — «при многократном сэмплировании 95% таких интервалов покрывают <span class="arithmatex">\(\theta\)</span>».</li>
+<li>Утверждение о достоверном интервале верно при условии приора и модели; с широким приором и большой выборкой он численно совпадает с доверительным.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell009">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2619,7 +2651,7 @@ p(\theta\mid D) = \frac{p(D\mid \theta)\,p(\theta)}{p(D)} = \frac{p(D\mid \theta
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell010">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2677,7 +2709,7 @@ p(D\mid \theta) \propto \theta^{x} (1 - \theta)^{n - x}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell009">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell011">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2688,7 +2720,7 @@ p(D\mid \theta) \propto \theta^{x} (1 - \theta)^{n - x}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell010">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2709,7 +2741,7 @@ p(D\mid \theta) \propto \theta^{x} (1 - \theta)^{n - x}
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell011">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell013">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2832,7 +2864,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell014">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2846,7 +2878,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell013">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell015">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2889,7 +2921,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell014">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2901,8 +2933,26 @@ plt.show()</div>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell017">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Кейс: байесовская калибровка весов</strong></p>
+<ul>
+<li><strong>Кейс MM Manufacturing:</strong> каждый месяц обновляют бета-распределение доли правильно откалиброванных весов; при априоре <span class="arithmatex">\(\mathrm{Beta}(\alpha_0, \beta_0)\)</span> и <span class="arithmatex">\(x\)</span> успехах из <span class="arithmatex">\(n\)</span> постериор — <span class="arithmatex">\(\mathrm{Beta}(\alpha_0 + x, \beta_0 + n - x)\)</span>.</li>
+<li>С <span class="arithmatex">\(\mathrm{Beta}(1, 1)\)</span> постериор практически совпадает с правдоподобием: при равномерном приоре так и должно быть (450 из 500 весов в первом месяце).</li>
+<li><strong>Приор прошлого месяца тянет оценку:</strong> при 470 из 500 во втором месяце постериор лежит между старым значением и новыми данными — он уже, но отстаёт от текущей доли.</li>
+<li>Если система изменилась, накопленный приор тянет оценку к старому значению — приор надо пересматривать.</li>
+<li>Интерактивная ячейка показывает, как постериор зависит от силы приора и объёма данных.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell015">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell018">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2975,7 +3025,7 @@ interact(beta_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2986,7 +3036,23 @@ interact(beta_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell017">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell020">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Рабочий процесс PyMC:</strong> перевести знания о предметной области в статистические предположения, проверить приоры априорной симуляцией, написать модель, отладить сходимость, сделать апостериорную предиктивную проверку, сравнить модели.</li>
+<li><strong>Проверка сходимости до результата:</strong> <span class="arithmatex">\(\hat R \le 1.01\)</span> и <span class="arithmatex">\(\mathrm{ESS} \ge 400\)</span> — практические правила (Vehtari и др., 2021), а не гарантия: при их выполнении цепи всё ещё могут не найти удалённую моду.</li>
+<li>Модель A/B-конверсии: <span class="arithmatex">\(p_v \sim \mathrm{Beta}(23, 77)\)</span> независимо для A и B, <span class="arithmatex">\(y_{dv} \sim \mathrm{Binomial}(n_{dv}, p_v)\)</span> — приор по силе примерно равен 100 прошлым посетителям с конверсией 23%.</li>
+<li>Главное допущение модели — конверсия варианта одинакова во все дни; априорная проверка показывает, что до данных приор допускает аплифты в десятки процентов в обе стороны.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell021">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2998,7 +3064,7 @@ interact(beta_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell018">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell022">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3020,7 +3086,7 @@ interact(beta_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3033,7 +3099,7 @@ interact(beta_demo,
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell020">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3092,7 +3158,7 @@ B: посетителей 14122, конверсий 3383, наблюдаемая
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell021">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell025">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3107,7 +3173,7 @@ B: посетителей 14122, конверсий 3383, наблюдаемая
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell022">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell026">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3215,7 +3281,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell027">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3233,7 +3299,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell024">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell028">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3375,7 +3441,7 @@ wf_summary.round(5)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell025">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell029">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3398,7 +3464,7 @@ wf_summary.round(5)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell026">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell030">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3502,7 +3568,7 @@ EXACT: mean_A=0.2276 mean_B=0.2395 P(B&gt;A)=0.9908
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell027">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3519,7 +3585,7 @@ EXACT: mean_A=0.2276 mean_B=0.2395 P(B&gt;A)=0.9908
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell028">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell032">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3704,7 +3770,7 @@ CALIB: доли p_ppc по децилям [0; 0.1), …, [0.9; 1]: [0.095 0.099 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell029">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3718,7 +3784,7 @@ CALIB: доли p_ppc по децилям [0; 0.1), …, [0.9; 1]: [0.095 0.099 
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell030">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell034">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3834,7 +3900,7 @@ PPC overdispersed: вариант B: p_ppc=0.000 — ВНИМАНИЕ: вне [0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell035">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3850,7 +3916,25 @@ PPC overdispersed: вариант B: p_ppc=0.000 — ВНИМАНИЕ: вне [0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell032">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell036">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Что показал прогон в PyMC</strong></p>
+<ul>
+<li><strong>Сверка с точным ответом:</strong> MCMC совпал с сопряжённым апостериором в пределах допусков; точные средние — 0.2276 для A и 0.2395 для B, точная <span class="arithmatex">\(P(p_B &gt; p_A \mid D) = 0.9908\)</span>.</li>
+<li><strong>На однородных данных проверка пройдена:</strong> <span class="arithmatex">\(p_{ppc}\)</span> = 0.956 для A и 0.111 для B — разброс дневной конверсии не противоречит модели.</li>
+<li><strong>Проверка ловит сверхдисперсию:</strong> при дневных колебаниях <span class="arithmatex">\(p_{ppc}\)</span> = 0.000 для A и 0.000 для B — модель с постоянной <span class="arithmatex">\(p_v\)</span> занижает неопределённость и даёт слишком узкие интервалы.</li>
+<li><strong>Статистика проверки — разброс дневной конверсии</strong>, а не сумма конверсий: сумма — достаточная статистика, модель подгоняет её напрямую, и проверка по ней ничего не поймает.</li>
+<li>Это один генератор и один seed — иллюстрация, а не доказательство: другой seed даст другие числа; пороги R-hat и ESS — практические правила.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell037">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3861,7 +3945,23 @@ PPC overdispersed: вариант B: p_ppc=0.000 — ВНИМАНИЕ: вне [0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell038">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Параметры — случайные величины:</strong> совместный постериор позволяет напрямую считать вероятности утверждений; базовый критерий — <span class="arithmatex">\(P(\theta_B &gt; \theta_A \mid D) \ge 1 - \alpha\)</span>.</li>
+<li><strong>Единой формулы</strong> для MDE, ошибок и размера выборки у байесовского A/B нет: длительность выбирают симуляцией на исторических или синтетических данных; для сопряжённой модели с широким приором можно ориентироваться на частотный расчёт.</li>
+<li><strong>Деньги:</strong> ожидаемый прирост выручки от раскатки B на <span class="arithmatex">\(N\)</span> пользователей — <span class="arithmatex">\(\text{Monetization} = v \times N \times \delta - c\)</span>; подставив сэмплы <span class="arithmatex">\(p(\delta \mid X)\)</span>, получаем распределение и вероятность окупиться.</li>
+<li><strong>Ожидаемые потери</strong> учитывают размер ошибки, а не только её вероятность: <span class="arithmatex">\(L(B) = \mathbb{E}[\max(\theta_A - \theta_B, 0) \mid D]\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell039">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3886,7 +3986,7 @@ P(\theta_B &gt; \theta_A \mid D) \ge 1 - \alpha
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell034">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell040">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3897,7 +3997,7 @@ P(\theta_B &gt; \theta_A \mid D) \ge 1 - \alpha
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell035">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell041">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3908,7 +4008,23 @@ P(\theta_B &gt; \theta_A \mid D) \ge 1 - \alpha
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell036">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell042">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Модель конверсии:</strong> <span class="arithmatex">\(\theta_A, \theta_B \sim \mathrm{Beta}(\alpha, \beta)\)</span> независимо, <span class="arithmatex">\(y_A \sim \mathrm{Binomial}(N_A, \theta_A)\)</span>, <span class="arithmatex">\(y_B \sim \mathrm{Binomial}(N_B, \theta_B)\)</span>; бета сопряжена с биномиальной формой, поэтому MCMC не нужна — её показывают, чтобы сверить с точным ответом.</li>
+<li><strong>Цель — относительный аплифт:</strong> <span class="arithmatex">\(\text{reluplift}_B = \theta_B / \theta_A - 1\)</span>.</li>
+<li><strong>Слабый приор</strong> (<span class="arithmatex">\(\alpha = \beta = 1\)</span> — равномерный) допускает широкое распределение аплифта, <strong>сильный</strong> — узкое; приор должен быть центрирован на реальном уровне метрики: <span class="arithmatex">\(\mathrm{Beta}(5000, 5000)\)</span> при конверсии 10% сдвигает оценки к 50%.</li>
+<li><strong>94% HDI</strong> — самый узкий интервал, содержащий 94% сэмплов; на рисунках аплифта красная линия — ноль, зелёная полоса — HDI.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell043">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3941,7 +4057,7 @@ y_A \sim \text{Binomial}(n=N_A, p=\theta_A), y_B \sim \text{Binomial}(n=N_B, p=\
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell037">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell044">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4066,7 +4182,7 @@ def uplift_panel(ax, values, title: str, hdi_prob: float = 0.94) -&gt; None:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell038">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell045">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4077,7 +4193,7 @@ def uplift_panel(ax, values, title: str, hdi_prob: float = 0.94) -&gt; None:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell039">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell046">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4093,7 +4209,7 @@ def uplift_panel(ax, values, title: str, hdi_prob: float = 0.94) -&gt; None:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell040">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell047">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4105,7 +4221,7 @@ def uplift_panel(ax, values, title: str, hdi_prob: float = 0.94) -&gt; None:
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell041">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell048">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4192,7 +4308,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell042">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell049">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4205,7 +4321,24 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell043">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell050">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Слабый и сильный приор</strong></p>
+<ul>
+<li><strong>Сила приора видна до данных:</strong> при слабом <span class="arithmatex">\(\mathrm{Beta}(23, 77)\)</span> 94% HDI априорного аплифта B к A — [−48%, +54%], при сильном <span class="arithmatex">\(\mathrm{Beta}(2300, 7700)\)</span> — [−5%, +5%].</li>
+<li>Сильный приор страхует от случайно больших оценок на малых данных, но сжимает реальные эффекты к нулю и требует больше данных; слабый приор даёт больший вес наблюдаемым данным.</li>
+<li>Приор <span class="arithmatex">\(\mathrm{Beta}(5000, 5000)\)</span> при конверсии 10% сдвигает оценки к 50% — центр приора должен совпадать с реальным уровнем метрики.</li>
+<li>Информативный приор на аплифт из корпуса прошлых тестов ставится на <span class="arithmatex">\(\theta\)</span> в параметризации <span class="arithmatex">\(\ln p_B = \ln p_A + \theta\)</span>, а не на уровни <span class="arithmatex">\(p_A, p_B\)</span>: <span class="arithmatex">\(\theta \sim N(0.01243, 0.02265^2)\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell051">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4232,7 +4365,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell044">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4393,7 +4526,7 @@ aa_fit = fit_two_priors([0.23, 0.23])</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell045">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell053">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4409,7 +4542,7 @@ aa_fit = fit_two_priors([0.23, 0.23])</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell046">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell054">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4532,7 +4665,7 @@ aa_fit = fit_two_priors([0.23, 0.23])</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell047">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell055">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4543,7 +4676,24 @@ aa_fit = fit_two_priors([0.23, 0.23])</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell048">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell056">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>A/A и истинный эффект</strong></p>
+<ul>
+<li><strong>A/A-тест:</strong> истинный аплифт 0% лежит в 94% HDI при обоих приорах — [−0.9%, +2.3%] при слабом и [−0.9%, +2.1%] при сильном; решение — не катить.</li>
+<li>При <span class="arithmatex">\(n = 100\,000\)</span> данные намного сильнее приора, и оба приора дают почти одинаковый ответ.</li>
+<li><strong>Истинный эффект 8.7%:</strong> 94% HDI в обоих случаях значительно выше 0; слабый приор даёт оценку 9.3%, сильный — 8.5%: сильный приор сжимает эффект к нулю.</li>
+<li>Выбор приора зависит от контекста компании: слабый даёт больший вес наблюдаемым данным, сильный — прошлому опыту.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell057">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4556,7 +4706,7 @@ aa_fit = fit_two_priors([0.23, 0.23])</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell049">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell058">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4845,7 +4995,7 @@ pd.DataFrame(rows).set_index('Конверсии').round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell050">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell059">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4856,7 +5006,24 @@ pd.DataFrame(rows).set_index('Конверсии').round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell051">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell060">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Проверка MCMC и связь с p-value</strong></p>
+<ul>
+<li><strong>Точная формула против MCMC:</strong> при бета-приорах <span class="arithmatex">\(P(\theta_B &gt; \theta_A)\)</span> считается точно; MCMC совпадает с формулой с точностью до шума сэмплирования.</li>
+<li><strong>Плоский приор:</strong> <span class="arithmatex">\(P(B &gt; A)\)</span> практически равно <span class="arithmatex">\(1 - p\)</span> одностороннего z-теста — совпадение до третьего знака: 0.225 и 0.225, 0.934 и 0.934.</li>
+<li>Значит, правило <span class="arithmatex">\(P(B &gt; A) &gt; 0.95\)</span> при плоском приоре — тот же односторонний тест с <span class="arithmatex">\(\alpha = 5\%\)</span>, что соответствует двустороннему тесту с <span class="arithmatex">\(\alpha = 10\%\)</span>.</li>
+<li>Разница между подходами здесь — в интерпретации, а не в решении.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell061">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -4873,7 +5040,7 @@ pd.DataFrame(rows).set_index('Конверсии').round(3)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell052">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell062">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5102,7 +5269,7 @@ peeking.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell053">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell063">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5113,7 +5280,7 @@ peeking.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell054">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell064">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5130,7 +5297,25 @@ peeking.round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell055">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell065">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Подглядывание: два разных вопроса</strong></p>
+<ul>
+<li><strong>Правило:</strong> «останавливаемся, как только <span class="arithmatex">\(P(B &gt; A) &gt; 0.95\)</span>». Вопрос 1 — A/A: как часто ошибочно запустим вариант? Вопрос 2 — откалиброванность: какая доля запусков действительно лучше контроля?</li>
+<li><strong>На A/A ошибка растёт:</strong> при одном взгляде ложных запусков 5.1%, при 10 взглядах 17%, при 200 взглядах 34% — та же инфляция, что у частотного теста с подглядыванием.</li>
+<li><strong>С верным приором вероятность откалибрована:</strong> доля верных запусков держится на 95–99% при любом числе взглядов — постериор не зависит от правила остановки.</li>
+<li><strong>С неверным (плоским) приором калибровки нет:</strong> он допускает намного большие эффекты, чем есть на самом деле, и доля верных запусков падает с 97% до 77%.</li>
+<li>Гарантия звучит так: «если приор верен, то вероятность верна при любой остановке»; контроль ошибки I рода она не обещает.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell066">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5147,7 +5332,7 @@ L(B) = \mathbb{E}\big[\max(\theta_A - \theta_B,\ 0) \mid D\big]
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell056">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell067">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5248,7 +5433,7 @@ pd.DataFrame({
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell057">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell068">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5259,7 +5444,24 @@ pd.DataFrame({
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell058">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell069">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Ожидаемые потери</strong></p>
+<ul>
+<li><strong>Вероятность не учитывает размер ошибки:</strong> можно быть на 95% уверенными в варианте, но в оставшихся 5% случаев потерять много; ожидаемые потери <span class="arithmatex">\(L(B) = \mathbb{E}[\max(\theta_A - \theta_B, 0) \mid D]\)</span> это учитывают.</li>
+<li>Вариант запускают, если потери ниже порога безразличия <span class="arithmatex">\(\varepsilon\)</span>, например 0.01% конверсии; потери считаются по выборке из постериора, MCMC здесь не нужен.</li>
+<li><strong>Мало данных</strong> (110 из 1000 против 125 из 1000): <span class="arithmatex">\(P(B &gt; A) = 0.84\)</span>, потери выбора B — 0.11% конверсии — запускать рано.</li>
+<li><strong>Много данных</strong> (11 000 из 100 000 против 11 250 из 100 000): <span class="arithmatex">\(P(B &gt; A) = 0.96\)</span>, потери упали до 0.002% — при <span class="arithmatex">\(\varepsilon = 0.01\%\)</span> можно запускать.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell070">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5270,7 +5472,23 @@ pd.DataFrame({
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell059">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell071">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Выручка не бета-биномиальна:</strong> <span class="arithmatex">\(\text{Revenue}_i = \text{Bernoulli}(\theta)_i \times \text{Exponential}(\lambda)_i\)</span>; доля покупателей и средний чек моделируются отдельно: <span class="arithmatex">\(c \sim \text{Binomial}(N, \theta)\)</span>, <span class="arithmatex">\(r \sim \text{Gamma}(c, \lambda)\)</span>, <span class="arithmatex">\(\lambda\)</span> — обратная величина среднего чека.</li>
+<li><strong>Приоры:</strong> <span class="arithmatex">\(\theta \sim \mathrm{Beta}(100, 900)\)</span> (конверсия около 10%) и <span class="arithmatex">\(\lambda \sim \mathrm{Gamma}(100, 1000)\)</span> (средний чек около 10).</li>
+<li><strong>Средний доход на посетителя</strong> <span class="arithmatex">\(\mu = \theta / \lambda\)</span> включает и тех, кто не купил; <span class="arithmatex">\(\text{reluplift}_B = \mu_B / \mu_A - 1\)</span>.</li>
+<li>Варианты могут менять долю покупателей и средний чек в разные стороны — поэтому нужны и графики компонентов.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell072">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5306,7 +5524,7 @@ r_A \sim \text{Gamma}(c_A, \lambda_A), r_B \sim \text{Gamma}(c_B, \lambda_B) \\
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell060">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell073">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5467,7 +5685,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell061">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell074">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5488,7 +5706,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell062">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell075">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5622,7 +5840,7 @@ _ = run_revenue_scenario([0.1, 0.1], [10, 10])</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell063">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell076">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5633,7 +5851,7 @@ _ = run_revenue_scenario([0.1, 0.1], [10, 10])</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell064">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell077">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5645,7 +5863,7 @@ _ = run_revenue_scenario([0.1, 0.1], [10, 10])</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell065">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell078">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5735,7 +5953,7 @@ scenario_value_2 = run_revenue_scenario([0.1, 0.08], [10, 12.5])</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell066">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell079">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5752,7 +5970,7 @@ scenario_value_2 = run_revenue_scenario([0.1, 0.08], [10, 12.5])</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell067">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell080">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5807,7 +6025,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell068">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell081">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5818,7 +6036,7 @@ plt.show()</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell069">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell082">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5830,7 +6048,7 @@ plt.show()</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell070">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell083">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5914,7 +6132,7 @@ _ = run_revenue_scenario([0.1, 0.11], [10, 10.5])</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell071">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell084">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5927,7 +6145,25 @@ _ = run_revenue_scenario([0.1, 0.11], [10, 10.5])</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell072">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell085">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Выручка: три сценария</strong></p>
+<ul>
+<li><strong>Равные условия:</strong> истинный доход на посетителя (RPV) 1.0; у обоих 94% HDI накрывает ноль — данных выбрать вариант нет.</li>
+<li><strong>Та же выручка при разных компонентах</strong> (конверсия 0.08 против 0.10, чек 12.5 против 10): в этом запуске 94% HDI для B чуть выше 0, аплифт 4.4%, <span class="arithmatex">\(P(&gt; 0) = 0.98\)</span> — это ложный сигнал, а не ошибка модели.</li>
+<li><strong>Компоненты гасят друг друга:</strong> аплифт конверсии B — истинный −20% (94% HDI целиком ниже нуля), среднего чека — +25%; 0.08 · 12.5 = 0.10 · 10.</li>
+<li><strong>Выше конверсия и чек</strong> (0.11 против 0.10, 10.5 против 10): 94% HDI для B выше 0 — аплифт около 17% при истинных 16%.</li>
+<li>Выручка шумит сильнее конверсии: один запуск ничего не доказывает, а один HDI может промахнуться.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell086">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5938,7 +6174,23 @@ _ = run_revenue_scenario([0.1, 0.11], [10, 10.5])</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell073">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell087">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Два подхода:</strong> сравнивать каждый вариант с контролем A или с лучшим из остальных (для каждого варианта — с <span class="arithmatex">\(\max\)</span> других).</li>
+<li>Подход 1 прост, но не отвечает, какой из B и C лучше; подход 2 ищет явного победителя или проигравшего среди всех вариантов.</li>
+<li><strong>Против A</strong> относительный аплифт B и C — примерно 7–8% (94% HDI значительно выше 0); перекрытие маргинальных HDI не означает отсутствия разницы — нужна совместная апостериорная, например <span class="arithmatex">\(P(p_B &gt; p_C)\)</span>.</li>
+<li><strong>Best of rest:</strong> A явно проигрывает (94% HDI ниже 0), а у B и C HDI пересекает 0 — явного победителя нет, нужна выборка больше; аплифт к контролю оценивается приблизительно — «насколько A хуже двух других».</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell088">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -5959,7 +6211,7 @@ _ = run_revenue_scenario([0.1, 0.11], [10, 10.5])</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell074">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell089">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6071,7 +6323,7 @@ run_abc_scenario([0.21, 0.23, 0.228], 'compare_to_control')</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell075">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell090">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6088,7 +6340,7 @@ run_abc_scenario([0.21, 0.23, 0.228], 'compare_to_control')</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell076">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell091">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6179,7 +6431,7 @@ run_abc_scenario([0.21, 0.23, 0.228], 'best_of_rest')</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell077">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell092">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6199,7 +6451,7 @@ run_abc_scenario([0.21, 0.23, 0.228], 'best_of_rest')</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell078">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell093">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6210,7 +6462,24 @@ run_abc_scenario([0.21, 0.23, 0.228], 'best_of_rest')</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell079">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell094">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Что оцениваем:</strong> частотный подход — неизвестные постоянные, байесовский — случайные величины с распределением; результат — решение по p-value против вероятности утверждения и распределения эффекта.</li>
+<li><strong>Риск:</strong> ошибка I рода против ожидаемых потерь при условии приора; прошлое метрик нужно для размера групп или может стать приором.</li>
+<li><strong>Подглядывание:</strong> частотному нужны последовательные методы; байесовская вероятность откалибрована только при верном приоре, а ошибка I рода на A/A растёт так же.</li>
+<li><strong>Два мифа:</strong> «байесовский тест быстрее и чувствительнее» и «можно смотреть в любой момент»; с широким приором он численно совпадает с частотным, приор лишь перераспределяет ошибки I и II рода.</li>
+<li>Сложность вычислений выше, если модель не сопряжённая; наблюдений нужно примерно столько же, меньше — только за счёт верной априорной информации.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell095">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -6280,7 +6549,25 @@ run_abc_scenario([0.21, 0.23, 0.228], 'best_of_rest')</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell080">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell096">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Заключение</strong></p>
+<ul>
+<li><strong>Ответ зависит от модели и приора:</strong> байесовский подход отвечает на вопрос «какова вероятность, что B лучше», но эта вероятность — при выбранных модели и приоре.</li>
+<li><strong>Сопряжённые приоры</strong> дают постериор по формуле, MCMC нужен для сложных моделей; работа с моделью — цикл: априорная проверка, обучение, диагностика сходимости, предиктивная проверка, анализ чувствительности.</li>
+<li>Приор нужно центрировать на реальном уровне метрики и следить за масштабом параметров.</li>
+<li><strong><span class="arithmatex">\(P(B &gt; A) \ge 0.95\)</span> при широком приоре</strong> близко к одностороннему тесту с <span class="arithmatex">\(\alpha = 5\%\)</span>.</li>
+<li>Байесовский тест не отменяет подглядывание и не даёт бесплатной чувствительности, зато удобен для решений в деньгах и ожидаемых потерях.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell097">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

@@ -2334,6 +2334,22 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>A/B-тест</strong> сравнивает две версии — Treatment и Control — по ключевой метрике (CTR, среднее время, конверсия).</li>
+<li>Классический z- или t-тест при правильном проведении держит ошибку I рода не выше <span class="arithmatex">\(\alpha\)</span>: при отсутствии разницы значимое отличие встречается не чаще чем в 5% случаев.</li>
+<li><strong>Сбалансированный A/B-тест</strong> распределяет трафик поровну и фиксированно: пока вариант явно выигрывает, трафик всё равно тратится на контроль, чтобы получить значимость.</li>
+<li>Значит, A/B-тест оптимизирован под вывод после эксперимента, а не под выигрыш во время него.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell006">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>На веб-сайтах сегодня постоянно происходит проверка разного рода гипотез. Какой должна быть кнопка "Купить": красной или синей? Какой заголовок привлекает больше всего кликов к этой новостной статье? На какую версию рекламы больше кликают?</p>
 <p>Чтобы определить оптимальный ответ на эти вопросы, используют A/B-тесты - статистически обоснованный метод сравнения версий A и B.</p>
 <p>По сути, в ходе тестирования аналитик пытается определить, совпадают ли значения некой величины в группах А и В, или различие в ней на самом деле случайность?</p>
@@ -2351,7 +2367,7 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell006">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell007">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2362,7 +2378,23 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell007">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Дилемма exploration–exploitation:</strong> исследовать варианты, чтобы уточнить их потенциал, или эксплуатировать известные хорошие варианты ради немедленной отдачи.</li>
+<li>Аллегория зала игровых автоматов: неизвестно, какая ручка щедрая; выбрать нужно с учётом ограниченного числа попыток.</li>
+<li><strong>MAB отказывается от деления на фазу исследования и фазу эксплуатации:</strong> учится на лету, смещая трафик к перспективным ручкам, но никогда не прекращая исследование.</li>
+<li>Задача MAB — не оценка параметров, как в A/B, а оптимизация процесса принятия решений в условиях неопределённости.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell009">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2377,7 +2409,7 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell010">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2388,7 +2420,23 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell009">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell011">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Бернуллиевский бандит</strong> — пара <span class="arithmatex">\((A, R)\)</span>: <span class="arithmatex">\(K\)</span> ручек с неизвестными вероятностями выигрыша <span class="arithmatex">\((\theta_1, \dots, \theta_K)\)</span>.</li>
+<li>На шаге <span class="arithmatex">\(t\)</span> выбираем действие <span class="arithmatex">\(a_t\)</span> (показываем баннер) и получаем награду <span class="arithmatex">\(r_t \in \{0, 1\}\)</span> с вероятностью <span class="arithmatex">\(Q(a_t) = \theta_i\)</span>; стоимость клика одинакова, поэтому <span class="arithmatex">\(r_t\)</span> — это 0 или 1.</li>
+<li><strong>Цель</strong> — максимизировать суммарный выигрыш за <span class="arithmatex">\(T\)</span> шагов: <span class="arithmatex">\(\max \sum_{t=1}^{T} r_t\)</span>, то есть находить ручку с максимальным <span class="arithmatex">\(\theta^* = \max_{1\le i\le K}\theta_i\)</span>.</li>
+<li>Потери из-за неверно выбранной ручки измеряют накопленным сожалением — его разбирает следующий слайд.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2399,7 +2447,7 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell010">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell013">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2424,7 +2472,24 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell011">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell014">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Сожаление (regret)</strong></p>
+<ul>
+<li><strong>Сожаление</strong> <span class="arithmatex">\(L_T = \mathbb{E}\left[\sum_{t=1}^{T}(\theta^* - Q(a_t))\right]\)</span> — разница между тем, что получили бы, всегда выбирая лучшую ручку, и тем, что получили на самом деле.</li>
+<li><strong>Цель MAB</strong> — максимизировать выигрыш за <span class="arithmatex">\(T\)</span> шагов и минимизировать сожаление; это оптимизация процесса принятия решений, а не оценка параметров.</li>
+<li>Стратегия, которая продолжает исследовать с постоянной вероятностью, платит <strong>линейным</strong> сожалением; у хороших стратегий оно растёт логарифмически.</li>
+<li>Поэтому стратегии сравнивают по кривой накопленного сожаления и доле выбора лучшей ручки.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell015">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2435,7 +2500,23 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Четыре семейства стратегий:</strong> <span class="arithmatex">\(\varepsilon\)</span>-greedy, Softmax, Upper Confidence Bounds (UCB) и Thompson Sampling.</li>
+<li><strong>ε-greedy</strong> и Softmax оценивают ручку средним выигрышем и добавляют случайность; <strong>UCB</strong> считает верхнюю доверительную границу; <strong>Thompson Sampling</strong> сэмплирует из апостериорного распределения.</li>
+<li>Для ε-greedy и Softmax непоказанная ручка получает оптимистическую оценку 1 — она выглядит не хуже любой показанной.</li>
+<li>UCB1, Bayesian UCB и Thompson Sampling оптимистической оценкой не пользуются.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell017">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2446,7 +2527,22 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell013">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Оценка действия:</strong> <span class="arithmatex">\(\hat Q_t(a) = \frac{1}{N_t(a)}\sum_{\tau=1}^{t} r_\tau \mathbb{I}(a_\tau = a)\)</span> — среднее вознаграждение ручки по наблюдениям до шага <span class="arithmatex">\(t\)</span>; пока ручку не показывали, оценка не определена, и в коде ей приписывается оптимистическая единица.</li>
+<li><strong>Правило:</strong> с вероятностью <span class="arithmatex">\(\varepsilon\)</span> выбираем случайную ручку, с вероятностью <span class="arithmatex">\(1-\varepsilon\)</span> — лучшую по текущей оценке.</li>
+<li>Простота — главное достоинство; при постоянном <span class="arithmatex">\(\varepsilon\)</span> доля <span class="arithmatex">\(\varepsilon\)</span> показов всегда тратится на случайные ручки, поэтому сожаление растёт линейно.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2465,7 +2561,7 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell014">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell020">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2476,7 +2572,23 @@ PURPLE, ORANGE = '#8172B3', '#DD8452'</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell015">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell021">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Взвешенное исследование:</strong> вероятность выбора руки <span class="arithmatex">\(P_t(a) = \dfrac{\exp\left(\hat Q_t(a)/\tau\right)}{\sum_{b=1}^{K}\exp\left(\hat Q_t(b)/\tau\right)}\)</span> растёт экспоненциально с оценкой — перспективные ручки проверяются чаще, но ни одна не исключается полностью.</li>
+<li><strong>Температура <span class="arithmatex">\(\tau &gt; 0\)</span>:</strong> при высокой температуре вероятности выравниваются (активное исследование), при низкой — масса уходит текущему лидеру (эксплуатация).</li>
+<li>Температура задаётся в единицах награды: при вероятностях около 0.1 разница оценок мала, и <span class="arithmatex">\(\tau = 1\)</span> почти не отличается от случайного выбора.</li>
+<li>На практике <span class="arithmatex">\(\tau_t\)</span> уменьшают со временем, например <span class="arithmatex">\(\tau_t = 1/\ln(t+1)\)</span> или <span class="arithmatex">\(\tau_t = c/\sqrt{t}\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell022">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2527,7 +2639,7 @@ P_t(a) = \dfrac{\exp\left(\dfrac{\hat{Q}_t(a)}{\tau_t}\right)}{\sum_{b=1}^{K} \e
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2538,7 +2650,23 @@ P_t(a) = \dfrac{\exp\left(\dfrac{\hat{Q}_t(a)}{\tau_t}\right)}{\sum_{b=1}^{K} \e
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell017">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell024">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Идея UCB:</strong> выбирать ручку с максимальной верхней доверительной границей <span class="arithmatex">\(\hat Q_t(a) + \hat U_t(a)\)</span>; граница растёт для редко пробованных ручек и сжимается с числом попыток.</li>
+<li><strong>Граница Хёффдинга</strong> не требует предположений о распределении награды: для наград из <span class="arithmatex">\([0,1]\)</span> вероятность превышения границы <span class="arithmatex">\(\hat U_t(a)\)</span> не больше <span class="arithmatex">\(e^{-2N_t(a)\hat U_t(a)^2}\)</span>.</li>
+<li><strong>UCB1:</strong> выбрав <span class="arithmatex">\(p = t^{-4}\)</span>, получаем <span class="arithmatex">\(\hat U_t(a) = \sqrt{2\ln t / N_t(a)}\)</span> и правило <span class="arithmatex">\(a_t^{UCB1} = \arg\max_a \left(\hat Q_t(a) + \sqrt{2\ln t / N_t(a)}\right)\)</span>.</li>
+<li>Расплата за универсальность — широкая граница: для бернуллиевских наград можно строить более точную <strong>байесовскую UCB</strong> по бета-постериору.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell025">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2555,7 +2683,7 @@ P_t(a) = \dfrac{\exp\left(\dfrac{\hat{Q}_t(a)}{\tau_t}\right)}{\sum_{b=1}^{K} \e
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell018">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell026">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2585,7 +2713,7 @@ P_t(a) = \dfrac{\exp\left(\dfrac{\hat{Q}_t(a)}{\tau_t}\right)}{\sum_{b=1}^{K} \e
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell027">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2599,7 +2727,23 @@ P_t(a) = \dfrac{\exp\left(\dfrac{\hat{Q}_t(a)}{\tau_t}\right)}{\sum_{b=1}^{K} \e
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell020">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell028">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Байесовская UCB и UCB1</strong></p>
+<ul>
+<li><strong>Bayes-UCB</strong> использует знание бернуллиевской модели: априорное и апостериорное распределение вероятности выигрыша — бета-распределение, параметры обновляются счётчиками успехов и неудач.</li>
+<li>Упрощённый вариант из лекции: <span class="arithmatex">\(a_t = \arg\max_a \hat Q_t(a) + c\cdot\sigma(\mathrm{Beta}_a)\)</span>, где <span class="arithmatex">\(c = 2\)</span> или <span class="arithmatex">\(c = 3\)</span>; в исходном Bayes-UCB граница — квантиль постериора.</li>
+<li><strong>UCB1</strong> не делает предположений о распределении награды и платит за это широкой границей Хёффдинга.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell029">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2610,7 +2754,23 @@ P_t(a) = \dfrac{\exp\left(\dfrac{\hat{Q}_t(a)}{\tau_t}\right)}{\sum_{b=1}^{K} \e
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell021">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell030">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Идея Thompson Sampling:</strong> выбирать действие <span class="arithmatex">\(a\)</span> с вероятностью того, что оно оптимально, <span class="arithmatex">\(\pi(a\mid h_t) = P[Q(a) &gt; Q(a'), \forall a'\ne a \mid h_t]\)</span>.</li>
+<li>Для бернуллиевского бандита <span class="arithmatex">\(Q(a)\)</span> моделируется бета-распределением <span class="arithmatex">\(\mathrm{Beta}(\alpha, \beta)\)</span>: <span class="arithmatex">\(\alpha = 1, \beta = 1\)</span> — равномерный приор, <span class="arithmatex">\(\mathrm{Beta}(1000, 9000)\)</span> — уверенность в вероятности выигрыша 10%.</li>
+<li>На каждом шаге сэмплируем <span class="arithmatex">\(\hat Q_t(a)\)</span> из текущих постериоров, выбираем <span class="arithmatex">\(\arg\max_a \hat Q_t(a)\)</span>, наблюдаем награду и обновляем <span class="arithmatex">\(\alpha_i \leftarrow \alpha_i + r_t\)</span>, <span class="arithmatex">\(\beta_i \leftarrow \beta_i + (1-r_t)\)</span> для выбранной ручки.</li>
+<li>Оценки сэмплируются из постериоров, поэтому каждая ручка выбирается ровно с той вероятностью, с какой она оптимальна при наблюдаемой истории.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2635,7 +2795,7 @@ P_t(a) = \dfrac{\exp\left(\dfrac{\hat{Q}_t(a)}{\tau_t}\right)}{\sum_{b=1}^{K} \e
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell022">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell032">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2646,7 +2806,23 @@ P_t(a) = \dfrac{\exp\left(\dfrac{\hat{Q}_t(a)}{\tau_t}\right)}{\sum_{b=1}^{K} \e
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Много независимых прогонов:</strong> один прогон бандита очень шумный, поэтому стратегии запускают на сотнях прогонов и усредняют кривые сожаления и долю выбора лучшей ручки.</li>
+<li>Каждая стратегия получает матрицы числа показов и выигрышей (прогоны × ручки) и возвращает выбранную ручку для каждого прогона.</li>
+<li><strong>Сравнение:</strong> <span class="arithmatex">\(\varepsilon\)</span>-greedy, Softmax, UCB1, Bayesian UCB и Thompson Sampling — две ситуации: сильно различающиеся ручки и близкие.</li>
+<li><strong>Интерактивная ячейка</strong> <code>bandit_demo</code> позволяет задать базу, разницу между ручками, <span class="arithmatex">\(\varepsilon\)</span> и <span class="arithmatex">\(\tau\)</span> и увидеть кривые сожаления.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell034">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2658,7 +2834,7 @@ P_t(a) = \dfrac{\exp\left(\dfrac{\hat{Q}_t(a)}{\tau_t}\right)}{\sum_{b=1}^{K} \e
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell024">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell035">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2937,7 +3113,7 @@ def compare_policies(probabilities: list, horizon: int, title: str) -&gt; pd.Dat
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell025">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell036">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2949,7 +3125,7 @@ def compare_policies(probabilities: list, horizon: int, title: str) -&gt; pd.Dat
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell026">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell037">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3049,7 +3225,7 @@ def compare_policies(probabilities: list, horizon: int, title: str) -&gt; pd.Dat
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell027">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell038">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3060,7 +3236,25 @@ def compare_policies(probabilities: list, horizon: int, title: str) -&gt; pd.Dat
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell028">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell039">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Далеко различающиеся ручки: что показал прогон</strong></p>
+<ul>
+<li><strong>Условия:</strong> 10 ручек с вероятностями от 1% до 95%: лучшая — 95%, вторая — 91%; горизонт 10 000 шагов.</li>
+<li><strong>Bayesian UCB и Thompson Sampling</strong> почти не ошибаются: сожаление 34.384 и 35.112, лучшая ручка в конце выбирается в 99% случаев.</li>
+<li><strong>UCB1</strong> хуже (292): его граница Хёффдинга рассчитана на любое распределение на <span class="arithmatex">\([0,1]\)</span> и слишком широка.</li>
+<li><strong>ε-greedy с <span class="arithmatex">\(\varepsilon = 0.1\)</span></strong> тратит 10% показов на случайные ручки — сожаление 617.146; с <span class="arithmatex">\(\varepsilon = 0.01\)</span> — 156.154, но к концу лучшая ручка выбирается лишь в 79% случаев: стратегия иногда застревает на ручке с вероятностью 91%.</li>
+<li><strong>Softmax с <span class="arithmatex">\(\tau = 0.05\)</span></strong> плохо отличает 95% от 91% (сожаление 141.385); оптимистическая инициализация единицей заставляет ε-greedy и Softmax проверять непоказанные ручки независимо от <span class="arithmatex">\(\varepsilon\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell040">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3072,7 +3266,7 @@ def compare_policies(probabilities: list, horizon: int, title: str) -&gt; pd.Dat
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell029">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell041">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3172,7 +3366,7 @@ def compare_policies(probabilities: list, horizon: int, title: str) -&gt; pd.Dat
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell030">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell042">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3183,7 +3377,25 @@ def compare_policies(probabilities: list, horizon: int, title: str) -&gt; pd.Dat
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell043">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Близкие ручки: стратегии требуют настройки</strong></p>
+<ul>
+<li><strong>Условия:</strong> 3 ручки с конверсиями 4%, 5% и 6%, горизонт 30 000 шагов — типичная продуктовая ситуация, когда конверсии низкие, а различия малы.</li>
+<li><strong>Thompson Sampling и Bayesian UCB снова лучшие:</strong> сожаление 45.700 и 45.456, лучшая ручка в конце — 0.966 и 0.946.</li>
+<li><strong>ε-greedy с <span class="arithmatex">\(\varepsilon = 0.1\)</span> лучше, чем с <span class="arithmatex">\(\varepsilon = 0.01\)</span></strong> (70.189 против 136.492): на близких ручках маленькое <span class="arithmatex">\(\varepsilon\)</span> застревает на неудачном лидере.</li>
+<li><strong>Softmax с той же <span class="arithmatex">\(\tau = 0.05\)</span> становится почти случайным</strong> (сожаление 260.894, лучшая ручка в 40% случаев): при конверсиях около 5% разность оценок намного меньше температуры; UCB1 тоже страдает (216.138).</li>
+<li><strong>Вывод:</strong> настраиваемые стратегии требуют подбора под масштаб наград, а Thompson Sampling работает без настройки.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell044">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3194,8 +3406,25 @@ def compare_policies(probabilities: list, horizon: int, title: str) -&gt; pd.Dat
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell045">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Попробуйте сами: интерактивный эксперимент</strong></p>
+<ul>
+<li><strong>Ячейка <code>bandit_demo</code></strong> сравнивает <span class="arithmatex">\(\varepsilon\)</span>-greedy, Softmax, UCB1 и Thompson Sampling на двух ручках с заданной базой и разницей; горизонт — 5000 шагов, 100 прогонов.</li>
+<li><strong>Ползунки:</strong> <code>base_percent</code> (по умолчанию 5%, от 1 до 50), <code>gap_percent</code> (1%, от 0.2 до 10), <code>eps</code> (0.01) и <code>tau</code> (0.05).</li>
+<li><strong>Что смотреть:</strong> как меняется накопленное сожаление, если ручки почти равны или сильно различаются; что настраиваемые стратегии чувствительны к масштабу наград, а Thompson Sampling — нет.</li>
+<li>Статичные версии обоих сценариев показаны на слайдах выше; интерактив доступен в чтении.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell032">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell046">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3266,7 +3495,7 @@ interact(bandit_demo,
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell047">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3278,8 +3507,24 @@ interact(bandit_demo,
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell048">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Бандит и A/B-тест решают разные задачи:</strong> бандит минимизирует потери во время эксперимента, A/B-тест даёт корректный вывод об эффекте после него.</li>
+<li>Сравнение — на двух ручках с конверсиями 5% и 6%; A/B-тест здесь стратегия <strong>explore-then-commit</strong>: сначала равное деление трафика на рассчитанный размер выборки, затем весь трафик победителю.</li>
+<li><strong>Explore-then-commit</strong> похож на бандита, но фаза исследования фиксирована: половина трафика всё время уходит худшему варианту.</li>
+<li>Бандит обучается на лету и смещает трафик к перспективной ручке, но платит за это смещением оценок.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell034">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell049">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3436,7 +3681,7 @@ pd.DataFrame(rows).T.rename_axis('Всего пользователей').round(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell035">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell050">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3448,7 +3693,24 @@ pd.DataFrame(rows).T.rename_axis('Всего пользователей').round(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell036">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell051">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Бандит против A/B: сожаление и цена вывода</strong></p>
+<ul>
+<li><strong>Размер группы A/B-теста</strong> при конверсиях 5% и 6%, <span class="arithmatex">\(\alpha = 0.05\)</span> и мощности 80% — 8159 пользователей на группу.</li>
+<li><strong>Thompson Sampling выигрывает по сожалению при любом горизонте:</strong> 25.335 против 81.590 при 16318 пользователях и 43.366 против 376.293 при 163180.</li>
+<li><strong>Причины две:</strong> A/B-тест всё время отдаёт половину трафика худшему варианту; к тому же он останавливается на правиле значимости — лучший вариант запускается только в 80% случаев (0.799), а в остальных мы остаёмся на контроле.</li>
+<li><strong>Но A/B-тест отвечает на другой вопрос:</strong> даёт корректную оценку эффекта и контроль ошибки, нужные для долгосрочного решения.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3461,7 +3723,7 @@ pd.DataFrame(rows).T.rename_axis('Всего пользователей').round(
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell037">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell053">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3583,7 +3845,24 @@ pd.DataFrame({'A/B: равное деление': adaptive_inference(EqualSplit(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell038">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell054">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Выводы на адаптивных данных: оценки смещены</strong></p>
+<ul>
+<li><strong>Данные бандита собраны адаптивно:</strong> ручка получает новые показы, когда её оценка высока, и теряет их, когда оценка случайно упала, поэтому среднее по ручке смещено.</li>
+<li><strong>A/A-проверка</strong> (<span class="arithmatex">\(p = 0.05\)</span> на обеих ручках, Thompson Sampling, горизонт 20 000 показов, 5000 прогонов): среднее у лидера 0.0506, у отстающей — 0.0458 вместо 0.05; при равном делении обе — 0.0499.</li>
+<li><strong>Доля показов отстающей ручки</strong> у Thompson Sampling — 0.2601, у равного деления — 0.4972; неудачное начало лишает ручку показов и шансов исправить оценку.</li>
+<li><strong>Обычный z-тест на данных бандита</strong> даёт 11.2% ложных срабатываний вместо 5%: ошибка первого рода завышена, для выводов по данным бандита нужны специальные методы.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell055">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3641,7 +3920,25 @@ pd.DataFrame({'A/B: равное деление': adaptive_inference(EqualSplit(
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell039">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell056">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Заключение</strong></p>
+<ul>
+<li><strong>A/B-тест</strong> — для долгосрочного решения и оценки эффекта, медленно накапливаемых метрик и анализа по срезам; <strong>бандит</strong> — для короткого горизонта, многих вариантов с дорогой ценой ошибки и постоянного подбора.</li>
+<li><strong>С бандитом осторожно</strong>, если отклик приходит с большой задержкой (оценки устаревают) или метрика меняется во времени (распределение трафика смешивается с сезонностью).</li>
+<li>Задача бандита — минимизировать потери во время обучения, цель A/B-теста — корректный вывод об эффекте; по сожалению Thompson Sampling выигрывает у A/B-теста.</li>
+<li><strong>Стратегии:</strong> ε-greedy прост, но при постоянном ε даёт линейное сожаление; Softmax чувствителен к масштабу наград; UCB исследует неопределённость, а его граница следует из неравенства Хёффдинга; Thompson Sampling выбирает ручку с вероятностью того, что она лучшая, и работает без настройки.</li>
+<li><strong>Обычные тесты на данных бандита некорректны:</strong> оценки смещены, а ошибка первого рода завышена.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell057">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

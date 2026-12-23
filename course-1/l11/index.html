@@ -2171,6 +2171,39 @@ ALPHA = 0.05</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>SUTVA</strong> — условие на потенциальные исходы: <span class="arithmatex">\(Y_i(Z_1, \dots, Z_n) = Y_i(Z_i)\)</span>, исход единицы зависит только от её собственного воздействия.</li>
+<li>Нарушение SUTVA — <strong>сетевой эффект (интерференция)</strong>: в такси тестовая цена забирает водителей у контроля, и разница групп смещена.</li>
+<li><strong>Цена укрупнения единицы:</strong> наблюдения внутри одного ключа рандомизации положительно коррелируют, обычная стандартная ошибка занижена.</li>
+<li><strong>Последствия:</strong> смещение оценки, завышенная значимость (FPR не контролируется), потеря мощности и трудная интерпретация.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell006">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Когда водителей мало: A/B-тест показывает эффект, которого нет</strong></p>
+<ul>
+<li>В симуляции зоны с общим пулом водителей при 80 водителях на 200 пассажиров настоящий эффект равен нулю, а A/B-тест даёт +7.3 п.п.</li>
+<li>При 120 водителях настоящий эффект 2.5 п.п., а A/B-тест показывает 10.8 п.п.</li>
+<li>Switchback в обоих случаях попадает в настоящий эффект; при 160 водителях и больше методы совпадают.</li>
+<li>Это систематическое смещение, а не шум: рост выборки его не лечит.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell007">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>В основе валидности классического A/B-тестирования лежит условие <strong>Stable Unit Treatment Value Assumption (SUTVA)</strong>. Оно состоит из двух частей: исход единицы зависит только от её собственного воздействия, а у воздействия нет скрытых разных версий. Формально <span class="arithmatex">\(Y_i(Z_1, \dots, Z_n) = Y_i(Z_i)\)</span>. Иными словами, изменение затрагивает только ту группу, к которой применено, и не влияет на единицы других групп.</p>
 <p>Обратите внимание: SUTVA — это условие на <strong>потенциальные исходы</strong>, а не статистическая независимость наблюдений. Нарушение SUTVA называют <strong>сетевым эффектом</strong> или <strong>интерференцией</strong>, и главная проблема здесь — <strong>смещение</strong> оценки эффекта. Пример мы посмотрим ниже.</p>
 <p>Есть и вторая, отдельная проблема: когда мы боремся с интерференцией укрупнением единицы рандомизации, наблюдения внутри единицы получают одно и то же воздействие и начинают коррелировать. Это <strong>раздувает дисперсию</strong>. Покажем её источник с помощью <strong>атомов Хорвица–Томпсона (HT)</strong>.</p>
@@ -2208,7 +2241,7 @@ A_i := \left( \frac{Z_i}{q_i} - \frac{1 - Z_i}{1 - q_i} \right) Y_i
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell006">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2232,7 +2265,7 @@ A_i := \left( \frac{Z_i}{q_i} - \frac{1 - Z_i}{1 - q_i} \right) Y_i
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell007">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell009">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2259,7 +2292,7 @@ A_i := \left( \frac{Z_i}{q_i} - \frac{1 - Z_i}{1 - q_i} \right) Y_i
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell008">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell010">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2278,7 +2311,7 @@ A_i := \left( \frac{Z_i}{q_i} - \frac{1 - Z_i}{1 - q_i} \right) Y_i
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell009">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell011">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2459,7 +2492,7 @@ curves.loc[[80, 120, 160, 200]].round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell010">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell012">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2471,7 +2504,7 @@ curves.loc[[80, 120, 160, 200]].round(3)</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell011">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell013">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2483,7 +2516,7 @@ curves.loc[[80, 120, 160, 200]].round(3)</div>
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell012">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell014">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2546,7 +2579,7 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell013">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell015">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2557,7 +2590,7 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell014">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2568,7 +2601,40 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell015">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell017">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Switchback-тестирование</strong> циклически чередует тестовую и контрольную трактовки во времени.</li>
+<li><strong>Единица рандомизации</strong> — пара «географическая зона × временной интервал»: вся зона в окне получает одно воздействие.</li>
+<li>Эффект оценивается на «локациях-времени», а не на отдельных пользователях или заказах.</li>
+<li>Рандомизация по времени и геозонам сокращает взаимодействие групп, но не устраняет сетевой эффект полностью.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell018">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Как switchback борется с сетевыми эффектами</strong></p>
+<ul>
+<li><strong>Гео-хроно-сплитование:</strong> весь кластер в интервале получает одну трактовку — взаимодействий между группами меньше.</li>
+<li><strong>Автономные кластеры:</strong> границы вдоль рек и магистралей, максимальная доля заказов внутри одного кластера.</li>
+<li><strong>Переключение во времени:</strong> каждый кластер побывает в обеих группах, внешние факторы усредняются.</li>
+<li>Сетевой эффект сохраняется на границах кластеров и при переключениях, но сильно сокращается.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2583,7 +2649,7 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell016">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell020">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2602,7 +2668,7 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell017">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell021">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2651,7 +2717,24 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell018">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell022">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Эффективность теста</strong></p>
+<ul>
+<li><strong>Короткое окно</strong> — много юнитов и меньше дисперсия, но выше риск carryover: эффект предыдущей трактовки не успевает исчезнуть.</li>
+<li><strong>Длинное окно</strong> — carryover меньше, но юнитов мало, дисперсия и риск не найти эффект растут.</li>
+<li>Ориентир — средняя длительность целевого действия; окно берут в несколько раз больше.</li>
+<li><strong>География:</strong> маленькие зоны снижают предельную погрешность, но усиливают перелив на границах и выбросы; большие — автономнее.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2662,7 +2745,91 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell019">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell024">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Модель потенциальных исходов:</strong> <span class="arithmatex">\(Y_t(W_{t-m:t})\)</span> — исход зависит от последних <span class="arithmatex">\(m+1\)</span> назначений периода.</li>
+<li><strong>Non-anticipating:</strong> исход в момент <span class="arithmatex">\(t\)</span> не зависит от будущих назначений; <strong>bounded</strong> — потенциальные исходы ограничены.</li>
+<li><strong>Цель</strong> — средний эффект постоянно применяемой политики с лагом <span class="arithmatex">\(p\)</span>: <span class="arithmatex">\(\tau_p(Y)\)</span>.</li>
+<li><span class="arithmatex">\(m\)</span> — порядок carryover, задаётся предметным знанием: при недооценке <span class="arithmatex">\(m\)</span> оценка смещена, при переоценке — несмещена, но дисперсия больше.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell025">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Оценка Хорвица–Томпсона</strong></p>
+<ul>
+<li><span class="arithmatex">\(\hat\tau_p\)</span> усредняет исходы периодов с постоянным окном воздействия, взвешивая каждое наблюдение обратной вероятностью пути назначения.</li>
+<li>Обратные веса дают несмещённую оценку <span class="arithmatex">\(\tau_p\)</span> при известном дизайне <span class="arithmatex">\(\eta_{T,Q}\)</span>.</li>
+<li>В оптимальном дизайне при <span class="arithmatex">\(q=1/2\)</span> вероятность окна из <span class="arithmatex">\(m+1\)</span> одинаковых назначений равна <span class="arithmatex">\(2^{-c_t}\)</span>, где <span class="arithmatex">\(c_t\)</span> — число пересечённых эпох.</li>
+<li>HT чувствительна к уровню метрики и малым вероятностям; на практике исходы центрируют и добавляют регрессионные поправки.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell026">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Мощность и A/A-проверка</strong></p>
+<ul>
+<li>Мощность растёт с отношением <span class="arithmatex">\(T/m\)</span> — числом независимых рандомизаций — и с величиной эффекта.</li>
+<li>Переоценка <span class="arithmatex">\(m\)</span> не смещает оценку, но увеличивает дисперсию; недооценка <span class="arithmatex">\(m\)</span> смещает оценку.</li>
+<li><strong>A/A-тесты</strong> на исторических данных: при корректном тесте p-value равномерны, FPR контролируется порогом.</li>
+<li>Отклонение распределения p-value от равномерного — сигнал, что тест невалиден.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell027">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Доверительные интервалы: что подходит</strong></p>
+<ul>
+<li>Обычный <span class="arithmatex">\(t\)</span>-тест по юнитам не подходит: наблюдения внутри юнита зависимы, а соседние периоды коррелируют.</li>
+<li><strong>Кластеризованные ошибки</strong> с фиксированными эффектами зоны и времени опираются на асимптотику по числу зон.</li>
+<li><strong>Точный рандомизационный тест</strong> проверяет sharp null, переставляя пути назначений.</li>
+<li><strong>Асимптотический вывод:</strong> HT-оценка нормальна при большом <span class="arithmatex">\(T/m\)</span>; интервал <span class="arithmatex">\(\hat\tau_m \pm z_{1-\alpha/2}\sqrt{\hat\sigma_U^2}\)</span>.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell028">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Практические рекомендации и оптимальный дизайн</strong></p>
+<ul>
+<li>Окно — несколько длительностей carryover; данные сразу после переключения («периоды сжигания») исключают из анализа.</li>
+<li>Кластеры максимально автономны, а рандомизация покрывает разное время суток, дни недели и зоны.</li>
+<li>До запуска — A/A-тесты: проверка платформы, распределения p-value и чувствительности.</li>
+<li><strong>Оптимальный дизайн</strong> при <span class="arithmatex">\(T=nm\)</span>, <span class="arithmatex">\(n\ge4\)</span>: точки рандомизации <span class="arithmatex">\(\{1, 2m+1, \dots, (n-2)m+1\}\)</span>, первая и последняя эпохи по <span class="arithmatex">\(2m\)</span>, вероятность назначения <span class="arithmatex">\(1/2\)</span>. Частота рандомизации определяется длительностью carryover.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell029">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2690,7 +2857,7 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell020">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell030">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2708,7 +2875,7 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell021">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2727,7 +2894,7 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell022">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell032">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2792,7 +2959,7 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell023">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2830,7 +2997,7 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell024">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell034">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -2841,8 +3008,92 @@ interact(interference_demo, supply=IntSlider(value=100, min=60, max=200, step=10
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell035">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Расписание:</strong> матрица «зона × период», внутри окна длиной <code>window</code> группа не меняется.</li>
+<li><strong>Модель метрики:</strong> уровень зоны, суточная сезонность, автокоррелированный шум и эффект с задержкой carryover.</li>
+<li><strong>Оценка:</strong> фиксированные эффекты зоны и периода, стандартная ошибка кластеризована по зоне.</li>
+<li>A/A-проверка и рандомизационный тест проверяют, контролирует ли анализ ошибку первого рода.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell036">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Как выбрать окно переключения</strong></p>
+<ul>
+<li>Без отбрасывания периодов переноса окно 1 час занижает эффект: смещение −0.67 при истинном 1.0; даже окно 24 часа даёт −0.045.</li>
+<li>С отбрасыванием периодов переноса смещение почти исчезает уже при окне 3–4 часа, а RMSE выходит на 0.045 с окна 6 часов.</li>
+<li>В этой модели разброс при большом окне почти не растёт: шум коррелирует несколько часов.</li>
+<li>В реальных данных цену длинного окна надо проверять на своих исторических данных.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell037">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>A/A-проверка: какому тесту можно верить</strong></p>
+<ul>
+<li>Обычный t-тест по юнитам даёт 53% ложных срабатываний вместо 5%.</li>
+<li>Кластеризованная ошибка — 5.3%, рандомизационный тест — 4.0% на 300 экспериментах.</li>
+<li>Агрегация до юнита не спасает: анализ обязан учитывать структуру рандомизации.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell038">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Оценка Хорвица–Томпсона в оптимальном дизайне</strong></p>
+<ul>
+<li>Проверка на одной зоне: средняя HT-оценка 1.01 при истинном эффекте 1.0.</li>
+<li>Покрытие 95% интервала — 95.4%: консервативная оценка дисперсии работает.</li>
+<li>Разброс оценки 3.9 почти вчетверо больше эффекта: HT умножает исход на большие веса.</li>
+<li>На практике исходы центрируют, используют регрессионные поправки или много зон.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell039">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Заключение</strong></p>
+<ul>
+<li>SUTVA — условие на потенциальные исходы: общий ресурс (водители, курьеры) смещает обычный A/B-тест.</li>
+<li>Switchback рандомизирует пару «зона–время»: вся зона в окне получает одно воздействие.</li>
+<li>Короткое окно смещает оценку из-за переноса, длинное уменьшает число рандомизаций; периоды переноса разумно отбрасывать.</li>
+<li>Единицы одной рандомизации коррелируют — обычный t-тест завышает FPR; перед запуском нужна A/A-проверка.</li>
+<li>Для анализа — кластеризованные ошибки, рандомизационный тест или HT с консервативной дисперсией.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell025">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cell040">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3011,7 +3262,7 @@ def randomization_pvalue(outcome: np.ndarray, treatment: np.ndarray, window: int
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell026">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell041">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3024,7 +3275,7 @@ def randomization_pvalue(outcome: np.ndarray, treatment: np.ndarray, window: int
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell027">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell042">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3129,7 +3380,7 @@ print(f'Рандомизационный тест, p = {randomization_pvalue(out
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell028">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell043">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3142,7 +3393,7 @@ print(f'Рандомизационный тест, p = {randomization_pvalue(out
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell029">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell044">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3388,7 +3639,7 @@ study.pivot(index='Окно', columns='Анализ', values=['Смещение'
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell030">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell045">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3405,7 +3656,7 @@ study.pivot(index='Окно', columns='Анализ', values=['Смещение'
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell031">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell046">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3418,7 +3669,7 @@ study.pivot(index='Окно', columns='Анализ', values=['Смещение'
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell032">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell047">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3551,7 +3802,7 @@ aa_pvalues.apply(lambda column: (column.dropna() &lt;= ALPHA).mean()).round(3).t
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell033">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell048">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3562,7 +3813,7 @@ aa_pvalues.apply(lambda column: (column.dropna() &lt;= ALPHA).mean()).round(3).t
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell034">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell049">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3575,7 +3826,7 @@ aa_pvalues.apply(lambda column: (column.dropna() &lt;= ALPHA).mean()).round(3).t
 </div>
 </div>
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell">
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell035">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cell050">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3769,7 +4020,7 @@ ht_study().round(3).to_frame('Значение')</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell036">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell051">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -3788,7 +4039,7 @@ ht_study().round(3).to_frame('Значение')</div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell037">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cell052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
