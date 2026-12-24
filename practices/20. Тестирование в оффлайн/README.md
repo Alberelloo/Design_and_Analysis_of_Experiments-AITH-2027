@@ -1,0 +1,38 @@
+# П3. Тестирование в оффлайн
+
+## Обзор
+Сквозной кейс: сеть дрогери проверяет бьюти-зону с консультантом. История продаж синтетическая: её порождает генератор, калиброванный по агрегатам открытых данных ритейла, а пилот вшит прямо в неё, поэтому в конце выводы сверяются с правдой. На A/A по истории измеряем цену неверной единицы анализа, сравниваем дизайны и считаем мощность инъекцией эффекта. Первая волна идёт со случайным назначением внутри пар: эффект значим, но окупаемость не доказана. Во второй волне магазины выбрал бизнес, и наивный DiD обещает +6.6%, из которых больше половины составляет сезон. Заканчиваем проверкой групп, каннибализацией, переносом на сеть, решением и регламентом для команды. Главный вывод: в оффлайне основная работа делается до старта, а значимость не отвечает на вопрос, окупится ли изменение.
+
+## Цели занятия
+- Выбирать единицу анализа и понимать, почему магазино-дни нельзя считать независимыми.
+- Проверять методы на истории: A/A и инъекция эффекта.
+- Планировать пилот: понимать, что мощность покупается магазинами, а не неделями.
+- Проводить анализ по парам, раскладывать выручку на трафик и чек, сравнивать интервал с порогом окупаемости.
+- Узнавать неслучайный отбор и понимать, какие методы от него защищают, а какие нет.
+- Проверять сопоставимость групп, учитывать каннибализацию и переносить результат на сеть.
+
+## Две пары
+- **Пара 1:** 0. Подготовка; 1. Данные и отбор магазинов; 2. Цена неверной единицы анализа; 3. Дизайн: что на самом деле снижает разброс; 4. Мощность: инъекция эффекта вместо формулы; 5. Первая волна: случайно внутри пар
+- **Пара 2:** 6. Вторая волна: магазины выбрал бизнес; 7. Проверка сопоставимости групп; 8. Ловушки оффлайна; 9. Решение
+
+## Материалы
+- [Практика](practice.ipynb): задания со свёрнутыми решениями (раскрываются кликом в Colab, Jupyter и VS Code).
+- Данные: сборка практического комплекта по единой схеме данных — [data/assignments.csv](data/assignments.csv), [data/orders.csv](data/orders.csv), [data/plan.json](data/plan.json), [data/sessions.csv](data/sessions.csv). Генератор данных, ключ истины и манифест данных остаются в исходном репозитории и в материалы для чтения не входят.
+
+## Источники
+### Основные источники
+1. [Наша методология A/B-тестирования (X5)](https://habr.com/ru/post/466349)
+2. [Подход к A/B-тестам в офлайне (М.Видео)](https://habr.com/ru/post/697282)
+3. [Офлайн А/Б-тесты (Бургер Кинг)](https://habr.com/p/902778)
+4. [Тестирование в оффлайне от МТС](https://habr.com/ru/companies/ru_mts/articles/648063/): adversarial validation для проверки групп.
+5. [Эксперимент с наружной рекламой от Amazon](https://www.amazon.science/blog/a-first-of-its-kind-experiment-to-measure-the-impact-of-out-of-home-advertising)
+6. [Bertrand, Duflo, Mullainathan — How Much Should We Trust Differences-in-Differences Estimates? (QJE, 2004)](https://www.nber.org/system/files/working_papers/w8841/w8841.pdf)
+7. [Imai, King, Nall — The Essential Role of Pair Matching in Cluster-Randomized Experiments (Statistical Science, 2009)](https://gking.harvard.edu/files/cluster.pdf)
+8. [Bruhn, McKenzie — In Pursuit of Balance: Randomization in Practice in Development Field Experiments (AEJ: Applied, 2009)](https://conference.iza.org/ELMPDC2009/mckenzie_d2795.pdf)
+9. [Chen, Longfils, Remy — Trimmed Match Design for Randomized Paired Geo Experiments (2021)](https://arxiv.org/abs/2105.07060)
+
+### Дополнительные материалы
+1. [Видео #1](https://www.youtube.com/watch?v=OZ1Ywpm4kIY)
+2. [Видео #2](https://www.youtube.com/watch?v=jC20dtKoUGU&t=1811s)
+3. [От A/B-тестирования к Causal Inference в офлайн ритейле (X5 Tech)](https://habr.com/ru/companies/X5Tech/articles/768008/)
+4. [Abadie, Zhao — Synthetic Controls for Experimental Design](https://arxiv.org/abs/2108.02196)
