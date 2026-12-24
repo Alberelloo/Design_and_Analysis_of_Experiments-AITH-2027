@@ -16,7 +16,7 @@
    "notebook": {
     "path": "notebooks/l01/lecture.ipynb",
     "name": "lecture.ipynb",
-    "sha256": "e89bec30955c41add422793ad1f3c488adc5ce735132f199f0400846d8060411"
+    "sha256": "6542b24f2b895f602f6d0ee448613b5337c73e2b0e1ef430c325ffdaaf104284"
    },
    "split": "marked",
    "cells": 119,
@@ -147,7 +147,7 @@
    "groups": [],
    "data": {
     "path": "data/l01.json",
-    "sha256": "beb94d536dd921491e5d59114dbeb1d208490dc285cb4f6b37a7c5d12f97e126"
+    "sha256": "84dc2d149b67f4989fd03b7b922de27c866061f71e38ef417ecb6bf77ff0b9ad"
    },
    "notes": {
     "path": "notes/l01.json",
@@ -193,7 +193,7 @@
    "notebook": {
     "path": "notebooks/l02/lecture.ipynb",
     "name": "lecture.ipynb",
-    "sha256": "6d3a7e9d1bf57cc2d2c007f037755ee622d7c8a3e86ccb4036f3ae1409894404"
+    "sha256": "093864fc41205fc7aa00950cf41460ced454e9fff5f3fef1faca6e1c7f65bb49"
    },
    "split": "marked",
    "cells": 172,
@@ -387,7 +387,7 @@
    ],
    "data": {
     "path": "data/l02.json",
-    "sha256": "b3002f8694b8a32c3559b5f6f637ed26f6f6dec87f097c85d680acb1adc7e052"
+    "sha256": "9c7ea2b06ada1f5f89480e3d5f4a801326f374450753802431ff73a6ee79afae"
    },
    "notes": {
     "path": "notes/l02.json",
@@ -660,7 +660,7 @@
    "notebook": {
     "path": "notebooks/l04/lecture.ipynb",
     "name": "lecture.ipynb",
-    "sha256": "9579f047df6b28dcb8faba42d0a02b35b10f3804429e5f746124f139ef10135b"
+    "sha256": "b8d719a334d485a5d460fad9369cf79014ad312e636f701ea7fd227bf3e9f926"
    },
    "split": "marked",
    "cells": 107,
@@ -788,7 +788,7 @@
    ],
    "data": {
     "path": "data/l04.json",
-    "sha256": "fb5b4d9e1df6e1f081ad49d756c45107f51587a80dcc3e8d3f47aa1c3170c958"
+    "sha256": "54dd9fada2bffc32201ad62cb066ed1e923343790362b3b15d254458cc6c5e46"
    },
    "notes": {
     "path": "notes/l04.json",
