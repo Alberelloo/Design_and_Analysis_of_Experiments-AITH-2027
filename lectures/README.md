@@ -2,7 +2,7 @@
 
 Полное описание курса, формат практик, сдача и оценивание — в [корневом README](../README.md).
 
-Практики находятся в приватном `Alberelloo/Teacher-AITH-2027`; здесь только лекции и их README.
+Практики находятся в приватном `Alberelloo/Design_and_Analysis_of_Experiments-AITH-2027-Teacher-version`; здесь только лекции и их README.
 
 ## Маршрут
 
